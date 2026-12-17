@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Research seminar illustration">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#0f2167"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="1060" cy="500" r="180" fill="#a5b4fc" opacity=".2"/>
+  <g transform="translate(600 300)" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="40" opacity=".9"/>
+    <circle cx="-160" cy="-60" r="28" opacity=".7"/>
+    <circle cx="160" cy="-60" r="28" opacity=".7"/>
+    <circle cx="-120" cy="120" r="28" opacity=".7"/>
+    <circle cx="120" cy="120" r="28" opacity=".7"/>
+    <path d="M-140-40l100 30M140-40l-100 30M-100 100l70-70M100 100l-70-70" opacity=".55"/>
+    <path d="M-40-8h80M0-40v64" opacity=".8"/>
+  </g>
+  <g fill="#fff" opacity=".2"><text x="110" y="150" font-family="Arial" font-size="40" letter-spacing="4">RECHERCHE</text><text x="850" y="560" font-family="Arial" font-size="40" letter-spacing="4">EAU &amp; ÉNERGIE</text></g>
+</svg>

@@ -1,0 +1,15 @@
+import { Suspense } from "react";
+import { getMessages } from "@/lib/i18n";
+import ProgramsView from "./view";
+
+export const instant = false;
+
+export default async function AdminProgramsPage({ params }) {
+  const { locale } = await params;
+  const messages = getMessages(locale);
+  return (
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-white" />}>
+      <ProgramsView locale={locale} messages={messages} />
+    </Suspense>
+  );
+}

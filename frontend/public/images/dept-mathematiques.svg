@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Mathematics illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#3730a3"/>
+    </linearGradient>
+    <pattern id="dots" width="52" height="52" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#fff" fill-opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#dots)"/>
+  <circle cx="1080" cy="640" r="230" fill="#a5b4fc" opacity=".18"/>
+  <circle cx="120" cy="120" r="170" fill="#312e81" opacity=".4"/>
+  <g transform="translate(600 375)" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+    <path d="M-170-100c60-80 150-80 210 0s150 80 210 0" opacity=".8"/>
+    <path d="M-170 20c60-80 150-80 210 0s150 80 210 0" opacity=".55"/>
+    <path d="M-170 140c60-80 150-80 210 0s150 80 210 0" opacity=".35"/>
+    <path d="M-40-190v380" opacity=".55"/>
+  </g>
+  <g fill="#fff" opacity=".2" font-family="Georgia, serif" font-size="54">
+    <text x="110" y="660">π</text>
+    <text x="1000" y="180">∑</text>
+    <text x="210" y="200">√x</text>
+    <text x="900" y="620">∫ f(x) dx</text>
+  </g>
+</svg>
