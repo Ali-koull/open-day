@@ -1,10 +1,10 @@
 {
   "meta": {
-    "siteName": "Portail Portes Ouvertes",
+    "siteName": "Portail de la Faculté des Sciences",
     "faculty": "Faculté des Sciences",
     "university": "Université M'Hamed Bougara de Boumerdès",
-    "defaultTitle": "Journée portes ouvertes — Faculté des Sciences, UMBB",
-    "defaultDescription": "Découvrez la Faculté des Sciences de l'UMBB, ses six départements, ses formations et sa journée portes ouvertes."
+    "defaultTitle": "Faculté des Sciences — Université M'Hamed Bougara de Boumerdès",
+    "defaultDescription": "Découvrez la Faculté des Sciences de l'UMBB : 8 départements, 59 spécialités, 12 819 étudiants et toutes les informations pratiques."
   },
   "nav": {
     "home": "Accueil",

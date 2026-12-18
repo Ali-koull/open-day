@@ -1,10 +1,10 @@
 {
   "meta": {
-    "siteName": "Open Day Portal",
+    "siteName": "Faculty of Sciences Portal",
     "faculty": "Faculty of Sciences",
     "university": "University M'Hamed Bougara of Boumerdès",
-    "defaultTitle": "Open Day — Faculty of Sciences, UMBB",
-    "defaultDescription": "Discover the Faculty of Sciences of UMBB, its six departments, its programs and its Open Day."
+    "defaultTitle": "Faculty of Sciences — University M'Hamed Bougara of Boumerdès",
+    "defaultDescription": "Discover the Faculty of Sciences of UMBB: 8 departments, 59 specialities, 12,819 students and practical information."
   },
   "nav": {
     "home": "Home",
