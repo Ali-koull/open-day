@@ -35,10 +35,10 @@ export default function FaqExplorer({ faqs, locale, messages }) {
             onClick={() => setCategory(item)}
             aria-pressed={category === item}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors",
+              "inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
               category === item
-                ? "border-brand-700 bg-brand-700 text-white"
-                : "border-slate-300 bg-white text-slate-600 hover:border-brand-400 hover:text-brand-800",
+                ? "focus-on-gold border-gold-500 bg-gold-500 text-brand-950"
+                : "border-line bg-surface text-muted hover:border-gold-400 hover:text-brand-950",
             )}
           >
             {t(messages, `faq.categories.${item}`)}

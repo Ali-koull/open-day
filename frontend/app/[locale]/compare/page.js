@@ -50,7 +50,7 @@ async function CompareContent({ searchParams, locale, messages }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-xs font-medium text-slate-500">{t(messages, "compare.max")}</p>
+      <p className="text-xs font-medium text-muted">{t(messages, "compare.max")}</p>
       <CompareTable programs={programs} departments={departments} locale={locale} messages={messages} />
     </div>
   );

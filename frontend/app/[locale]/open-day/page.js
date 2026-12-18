@@ -37,12 +37,15 @@ export default async function OpenDayPage({ params }) {
         subtitle={t(messages, "openDay.subtitle")}
         breadcrumbs={[{ label: t(messages, "nav.openDay") }]}
       >
-        <Badge tone="accent">{t(messages, "openDay.dateTbd")}</Badge>
+        <Badge tone="gold">{t(messages, "openDay.dateTbd")}</Badge>
       </PageHeader>
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
         <section id="schedule" aria-labelledby="schedule-title">
-          <h2 id="schedule-title" className="text-xl font-extrabold text-brand-950">
+          <h2
+            id="schedule-title"
+            className="font-serif text-2xl font-bold tracking-tight text-brand-950"
+          >
             {t(messages, "openDay.schedule")}
           </h2>
           <div className="mt-4">
@@ -65,10 +68,15 @@ export default async function OpenDayPage({ params }) {
         </section>
 
         <section id="stands" aria-labelledby="stands-title">
-          <h2 id="stands-title" className="text-xl font-extrabold text-brand-950">
+          <h2
+            id="stands-title"
+            className="font-serif text-2xl font-bold tracking-tight text-brand-950"
+          >
             {t(messages, "openDay.standsTitle")}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">{t(messages, "openDay.standsSubtitle")}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">
+            {t(messages, "openDay.standsSubtitle")}
+          </p>
           {visibleStands.length === 0 ? (
             <EmptyState
               className="mt-5"
@@ -82,13 +90,13 @@ export default async function OpenDayPage({ params }) {
                 return (
                   <li
                     key={stand.id}
-                    className="dept-scope rounded-2xl border border-slate-200 bg-white p-5"
+                    className="dept-scope rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
                     style={{ "--accent": department.accentColor }}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <Link
                         href={`/${locale}/departments/${department.slug}`}
-                        className="text-base font-bold text-brand-950 hover:text-[var(--accent)]"
+                        className="font-serif text-base font-bold text-brand-950 transition-colors hover:text-[var(--accent)]"
                       >
                         {localized(department.name, locale)}
                       </Link>
@@ -96,12 +104,12 @@ export default async function OpenDayPage({ params }) {
                         {String.fromCharCode(65 + department.order - 1)}
                       </Badge>
                     </div>
-                    <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-slate-600">
-                      <MapPin aria-hidden="true" className="size-3.5" />
+                    <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted">
+                      <MapPin aria-hidden="true" className="size-3.5 text-gold-700" />
                       {localized(stand.location, locale)}
                     </p>
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500">
-                      <Clock aria-hidden="true" className="size-3.5" />
+                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-muted">
+                      <Clock aria-hidden="true" className="size-3.5 text-gold-700" />
                       <span dir="ltr">{stand.hours}</span>
                     </p>
                   </li>

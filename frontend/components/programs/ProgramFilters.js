@@ -5,13 +5,19 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Filter, Search, SlidersHorizontal, X } from "lucide-react";
 import ProgramCard from "@/components/programs/ProgramCard";
 import CompareBar from "@/components/programs/CompareBar";
+import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
 import Pagination from "@/components/ui/Pagination";
 import { useDebounce } from "@/hooks/useDebounce";
 import { localized, t } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
+
+const controlClass =
+  "min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink placeholder:text-muted/70 transition-colors hover:border-brand-300 focus-visible:border-brand-400";
+
+const labelClass =
+  "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-gold-700 rtl:tracking-normal rtl:normal-case";
 
 export default function ProgramCatalogue({ programs, departments, locale, messages }) {
   const router = useRouter();
@@ -76,33 +82,36 @@ export default function ProgramCatalogue({ programs, departments, locale, messag
 
   return (
     <div>
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="rounded-3xl border border-line bg-surface p-4 shadow-[var(--shadow-card)] sm:p-6">
         <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div>
-            <label htmlFor="program-search" className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
+            <label htmlFor="program-search" className={labelClass}>
               {t(messages, "common.search")}
             </label>
             <div className="relative">
-              <Search aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+              />
               <input
                 id="program-search"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t(messages, "programs.searchPlaceholder")}
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pe-3 ps-9 text-sm text-slate-800 placeholder:text-slate-400"
+                className={`${controlClass} ps-9`}
               />
             </div>
           </div>
           <div>
-            <label htmlFor="program-department" className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
+            <label htmlFor="program-department" className={labelClass}>
               {t(messages, "common.department")}
             </label>
             <select
               id="program-department"
               value={department}
               onChange={(event) => setDepartment(event.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800"
+              className={controlClass}
             >
               <option value="">{t(messages, "common.allDepartments")}</option>
               {departments.map((item) => (
@@ -113,14 +122,14 @@ export default function ProgramCatalogue({ programs, departments, locale, messag
             </select>
           </div>
           <div>
-            <label htmlFor="program-level" className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
+            <label htmlFor="program-level" className={labelClass}>
               {t(messages, "common.level")}
             </label>
             <select
               id="program-level"
               value={level}
               onChange={(event) => setLevel(event.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800"
+              className={controlClass}
             >
               <option value="">{t(messages, "common.allLevels")}</option>
               <option value="licence">{t(messages, "programs.levelLicence")}</option>
@@ -129,16 +138,16 @@ export default function ProgramCatalogue({ programs, departments, locale, messag
             </select>
           </div>
         </div>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span className="inline-flex items-center gap-1.5 text-slate-500">
-            <SlidersHorizontal aria-hidden="true" className="size-4" />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-sm">
+          <span className="inline-flex items-center gap-1.5 font-medium text-muted">
+            <SlidersHorizontal aria-hidden="true" className="size-4 text-gold-700" />
             {t(messages, "common.resultsCount", { count: filtered.length })}
           </span>
           {hasFilters ? (
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-bold text-gold-700 transition-colors hover:bg-ivory hover:text-brand-950"
             >
               <X aria-hidden="true" className="size-3.5" />
               {t(messages, "common.reset")}
@@ -147,7 +156,7 @@ export default function ProgramCatalogue({ programs, departments, locale, messag
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-8">
         {paged.length === 0 ? (
           <EmptyState
             icon={Filter}
@@ -155,13 +164,9 @@ export default function ProgramCatalogue({ programs, departments, locale, messag
             description={t(messages, "common.noResultsText")}
             action={
               hasFilters ? (
-                <button
-                  type="button"
-                  onClick={reset}
-                  className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800"
-                >
+                <Button type="button" variant="secondary" onClick={reset}>
                   {t(messages, "common.reset")}
-                </button>
+                </Button>
               ) : null
             }
           />
@@ -169,7 +174,7 @@ export default function ProgramCatalogue({ programs, departments, locale, messag
           <>
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {paged.map((program) => (
-                <li key={program.slug} className={cn("h-full")}>
+                <li key={program.slug} className="h-full">
                   <ProgramCard
                     program={program}
                     department={departmentMap.get(program.department)}
@@ -179,7 +184,7 @@ export default function ProgramCatalogue({ programs, departments, locale, messag
                 </li>
               ))}
             </ul>
-            <div className="mt-8">
+            <div className="mt-10">
               <Pagination
                 page={safePage}
                 totalPages={totalPages}

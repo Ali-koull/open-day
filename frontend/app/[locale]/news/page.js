@@ -37,34 +37,37 @@ export default async function NewsPage({ params }) {
           <EmptyState title={t(messages, "common.empty")} description={t(messages, "common.emptyText")} />
         ) : (
           <>
-            <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <article className="overflow-hidden rounded-3xl border border-line bg-surface shadow-[var(--shadow-card)]">
               <Link
                 href={`/${locale}/news/${published[0].slug}`}
-                className="grid gap-0 md:grid-cols-[1.1fr_1fr]"
+                className="group grid gap-0 md:grid-cols-[1.1fr_1fr]"
               >
-                <div className="relative aspect-[16/9] bg-slate-100 md:aspect-auto md:min-h-[280px]">
+                <div className="relative aspect-[16/9] bg-surface-muted md:aspect-auto md:min-h-[280px]">
                   <Image
                     src={published[0].coverImage}
                     alt=""
                     fill
                     unoptimized
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-col justify-center p-6 sm:p-8">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700 rtl:tracking-normal rtl:normal-case">
                     {t(messages, "news.publishedOn")} {formatDate(published[0].publishDate, locale)}
                   </p>
-                  <h2 className="mt-2 text-2xl font-extrabold leading-snug text-brand-950">
+                  <h2 className="mt-2 font-serif text-2xl font-bold leading-snug tracking-tight text-brand-950 sm:text-3xl">
                     {localized(published[0].title, locale)}
                   </h2>
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">
                     {localized(published[0].summary, locale)}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-gold-700 transition-colors group-hover:text-brand-950">
                     {t(messages, "common.readMore")}
-                    <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                    />
                   </span>
                 </div>
               </Link>

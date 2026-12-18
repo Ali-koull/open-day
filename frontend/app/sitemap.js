@@ -1,7 +1,9 @@
 import { news, programs, departments } from "@/lib/mock-data";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portal.umbb.dz";
-const lastUpdated = new Date("2026-11-11T00:00:00.000Z");
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://fs.univ-boumerdes.dz"
+).replace(/\/$/, "");
+const lastUpdated = new Date();
 
 export default function sitemap() {
   const locales = ["fr", "ar", "en"];

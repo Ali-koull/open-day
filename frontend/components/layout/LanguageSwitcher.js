@@ -18,7 +18,7 @@ const tones = {
 };
 
 const sizes = {
-  sm: "min-h-8 min-w-8 px-2 text-xs",
+  sm: "min-h-11 min-w-11 px-2.5 text-xs",
   lg: "min-h-11 min-w-12 px-3 text-sm",
 };
 

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import PageHeader from "@/components/layout/PageHeader";
+import Button from "@/components/ui/Button";
 import { getMessages, t } from "@/lib/i18n";
 
 export async function generateMetadata({ params }) {
@@ -30,27 +30,28 @@ export default async function PrivacyPage({ params }) {
         breadcrumbs={[{ label: t(messages, "privacy.title") }]}
       />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
-          <span className="grid size-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
+        <div className="rounded-3xl border border-line bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <span className="grid size-11 place-items-center rounded-xl border border-gold-200 bg-gold-50 text-gold-700">
             <ShieldCheck aria-hidden="true" className="size-6" />
           </span>
-          <p className="mt-4 text-sm leading-relaxed text-slate-700">{t(messages, "privacy.intro")}</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+            {t(messages, "privacy.intro")}
+          </p>
 
           <div className="mt-6 space-y-5">
             {sections.map((section) => (
               <section key={section.title}>
-                <h2 className="text-sm font-extrabold text-brand-950">{t(messages, section.title)}</h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{t(messages, section.text)}</p>
+                <h2 className="font-serif text-base font-bold text-brand-950">
+                  {t(messages, section.title)}
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(messages, section.text)}</p>
               </section>
             ))}
           </div>
 
-          <Link
-            href={`/${locale}/contact`}
-            className="mt-6 inline-block rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800"
-          >
+          <Button href={`/${locale}/contact`} className="mt-6">
             {t(messages, "privacy.contactCta")}
-          </Link>
+          </Button>
         </div>
       </div>
     </>

@@ -7,10 +7,10 @@ export default function QuestionStep({ question, selected, onChange, locale, mes
 
   return (
     <fieldset>
-      <legend className="text-lg font-extrabold leading-snug text-brand-950 sm:text-xl">
+      <legend className="font-serif text-lg font-bold leading-snug text-brand-950 sm:text-xl">
         {localized(question.question, locale)}
       </legend>
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="mt-1 text-sm text-muted">
         {multiple ? t(messages, "orientation.selectMany") : t(messages, "orientation.selectOne")}
       </p>
       <div className="mt-5 grid gap-2.5">
@@ -20,10 +20,10 @@ export default function QuestionStep({ question, selected, onChange, locale, mes
             <label
               key={option.id}
               className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-sm transition-colors",
+                "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-sm transition-colors",
                 checked
-                  ? "border-brand-500 bg-brand-50 text-brand-950"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-brand-300",
+                  ? "border-gold-500 bg-gold-50 text-brand-950"
+                  : "border-line bg-surface text-ink hover:border-gold-400 hover:bg-ivory",
               )}
             >
               <input
@@ -35,9 +35,9 @@ export default function QuestionStep({ question, selected, onChange, locale, mes
                 className="sr-only"
               />
               {checked ? (
-                <CheckCircle2 aria-hidden="true" className="size-5 shrink-0 text-brand-600" />
+                <CheckCircle2 aria-hidden="true" className="size-5 shrink-0 text-gold-700" />
               ) : (
-                <Circle aria-hidden="true" className="size-5 shrink-0 text-slate-300" />
+                <Circle aria-hidden="true" className="size-5 shrink-0 text-muted/50" />
               )}
               <span className="font-medium">{localized(option.label, locale)}</span>
             </label>

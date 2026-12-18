@@ -37,16 +37,20 @@ export default async function ContactPage({ params }) {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.25fr]">
           <aside className="space-y-4">
-            <div className="rounded-3xl border border-slate-200 bg-brand-950 p-6 text-brand-50">
-              <h2 className="text-lg font-extrabold text-white">{t(messages, "contact.directTitle")}</h2>
-              <ul className="mt-4 space-y-4">
+            <div className="on-dark rounded-3xl border border-brand-800 bg-brand-950 p-6 text-brand-50 shadow-[var(--shadow-elevated)]">
+              <h2 className="font-serif text-xl font-bold tracking-tight text-white">
+                {t(messages, "contact.directTitle")}
+              </h2>
+              <ul className="mt-4 space-y-3">
                 {details.map((item) => (
                   <li key={item.label} className="flex items-start gap-3">
-                    <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-white/10 text-white">
+                    <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-gold-300">
                       <item.Icon aria-hidden="true" className="size-4" />
                     </span>
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-brand-200">{item.label}</p>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-300 rtl:tracking-normal rtl:normal-case">
+                        {item.label}
+                      </p>
                       <p className="mt-0.5 text-sm leading-relaxed text-brand-50" dir={item.ltr ? "ltr" : undefined}>
                         {item.value}
                       </p>
@@ -55,9 +59,13 @@ export default async function ContactPage({ params }) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-3xl border border-slate-200 bg-white p-6">
-              <h2 className="text-sm font-bold text-brand-950">{t(messages, "contact.responseTitle")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(messages, "contact.responseText")}</p>
+            <div className="rounded-3xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
+              <h2 className="font-serif text-base font-bold text-brand-950">
+                {t(messages, "contact.responseTitle")}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {t(messages, "contact.responseText")}
+              </p>
             </div>
           </aside>
 

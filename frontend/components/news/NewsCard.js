@@ -23,13 +23,13 @@ export default function NewsCard({ item, locale, href, readMoreLabel }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         {date ? (
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-gold-700">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-gold-700">
             <CalendarDays aria-hidden="true" className="size-3.5" />
             {date}
           </p>
         ) : null}
         <h3 className="mt-2.5 font-serif text-lg font-bold leading-snug text-brand-950">
-          <Link href={href} className="transition-colors hover:text-brand-700">
+          <Link href={href} className="transition-colors hover:text-gold-700">
             {title}
           </Link>
         </h3>
@@ -42,7 +42,7 @@ export default function NewsCard({ item, locale, href, readMoreLabel }) {
         )}
         <Link
           href={href}
-          className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand-700 transition-colors hover:text-brand-950"
+          className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-gold-700 transition-colors hover:text-brand-950"
         >
           {readMoreLabel}
           <ArrowRight

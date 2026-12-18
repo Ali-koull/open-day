@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ExternalLink, Scale, X } from "lucide-react";
+import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
 import { useCompareSelection } from "@/hooks/useCompareSelection";
 import { localized, t } from "@/lib/i18n";
@@ -28,12 +29,9 @@ export default function CompareTable({ programs, departments, locale, messages }
         title={t(messages, "compare.emptyTitle")}
         description={t(messages, "compare.emptyText")}
         action={
-          <Link
-            href={`/${locale}/programs`}
-            className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800"
-          >
+          <Button href={`/${locale}/programs`}>
             {t(messages, "compare.goToCatalogue")}
-          </Link>
+          </Button>
         }
       />
     );
@@ -84,7 +82,7 @@ export default function CompareTable({ programs, departments, locale, messages }
         <div>
           <p>{localized(program.accessConditions, locale) || "—"}</p>
           {program.accessUpdated ? (
-            <p className="mt-1.5 text-[11px] text-slate-400">
+            <p className="mt-1.5 text-[11px] text-muted">
               {t(messages, "common.lastUpdated")}: {formatDate(program.accessUpdated, locale)}
             </p>
           ) : null}
@@ -102,17 +100,16 @@ export default function CompareTable({ programs, departments, locale, messages }
       render: (program) => localized(program.furtherStudies, locale) || "—",
     },
   ];
+  const headCellClass =
+    "sticky start-0 z-10 w-44 border-b border-line bg-ivory p-4 text-start text-[11px] font-bold uppercase tracking-[0.12em] text-gold-700 rtl:tracking-normal rtl:normal-case";
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-x-auto rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)]">
       <table className="w-full min-w-[720px] border-collapse text-sm">
         <caption className="sr-only">{t(messages, "compare.title")}</caption>
         <thead>
           <tr>
-            <th
-              scope="col"
-              className="sticky start-0 z-10 w-44 border-b border-slate-200 bg-slate-50 p-4 text-start text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
+            <th scope="col" className={headCellClass}>
               {t(messages, "compare.criteria")}
             </th>
             {programs.map((program) => {
@@ -121,13 +118,13 @@ export default function CompareTable({ programs, departments, locale, messages }
                 <th
                   key={program.slug}
                   scope="col"
-                  className="min-w-[220px] border-b border-slate-200 bg-white p-4 text-start align-top"
-                  style={{ borderTop: `3px solid ${department?.accentColor || "#2551eb"}` }}
+                  className="min-w-[220px] border-b border-line bg-surface p-4 text-start align-top"
+                  style={{ borderTop: `3px solid ${department?.accentColor || "var(--color-brand-900)"}` }}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <Link
                       href={`/${locale}/programs/${program.slug}`}
-                      className="font-bold text-brand-950 hover:text-brand-700"
+                      className="font-serif text-base font-bold leading-snug text-brand-950 transition-colors hover:text-gold-700"
                     >
                       {localized(program.title, locale)}
                     </Link>
@@ -135,7 +132,7 @@ export default function CompareTable({ programs, departments, locale, messages }
                       type="button"
                       onClick={() => handleRemove(program.slug)}
                       aria-label={t(messages, "compare.removeProgram")}
-                      className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-red-600"
+                      className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700"
                     >
                       <X aria-hidden="true" className="size-4" />
                     </button>
@@ -145,9 +142,9 @@ export default function CompareTable({ programs, departments, locale, messages }
                       href={program.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:underline"
+                      className="mt-1 inline-flex min-h-11 items-center gap-1 text-[11px] font-bold text-gold-700 transition-colors hover:text-brand-950"
                     >
-                      <ExternalLink aria-hidden="true" className="size-3" />
+                      <ExternalLink aria-hidden="true" className="size-3.5" />
                       {t(messages, "common.source")}
                     </a>
                   ) : null}
@@ -158,15 +155,15 @@ export default function CompareTable({ programs, departments, locale, messages }
         </thead>
         <tbody>
           {rows.map((row, rowIndex) => (
-            <tr key={row.key} className={rowIndex % 2 ? "bg-slate-50/60" : "bg-white"}>
+            <tr key={row.key} className={rowIndex % 2 ? "bg-ivory/60" : "bg-surface"}>
               <th
                 scope="row"
-                className="sticky start-0 z-10 border-b border-slate-100 bg-inherit p-4 text-start text-xs font-bold uppercase tracking-wide text-slate-500"
+                className="sticky start-0 z-10 border-b border-line/70 bg-inherit p-4 text-start text-[11px] font-bold uppercase tracking-[0.12em] text-gold-700 rtl:tracking-normal rtl:normal-case"
               >
                 {row.label}
               </th>
               {programs.map((program) => (
-                <td key={program.slug} className="border-b border-slate-100 p-4 align-top leading-relaxed text-slate-600">
+                <td key={program.slug} className="border-b border-line/70 p-4 align-top leading-relaxed text-muted">
                   {row.render(program)}
                 </td>
               ))}

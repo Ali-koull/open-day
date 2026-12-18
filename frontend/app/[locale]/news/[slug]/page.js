@@ -47,20 +47,20 @@ export default async function NewsDetailPage({ params }) {
         ]}
       />
       <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted">
           <span className="inline-flex items-center gap-1.5">
-            <CalendarDays aria-hidden="true" className="size-3.5" />
+            <CalendarDays aria-hidden="true" className="size-3.5 text-gold-700" />
             {t(messages, "news.publishedOn")} {formatDate(item.publishDate, locale)}
           </span>
           {item.author ? (
             <span className="inline-flex items-center gap-1.5">
-              <User aria-hidden="true" className="size-3.5" />
+              <User aria-hidden="true" className="size-3.5 text-gold-700" />
               {item.author}
             </span>
           ) : null}
         </div>
 
-        <div className="relative mt-5 aspect-[16/8] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+        <div className="relative mt-5 aspect-[16/8] overflow-hidden rounded-2xl border border-line bg-surface-muted shadow-[var(--shadow-card)]">
           <Image
             src={item.coverImage}
             alt=""
@@ -72,7 +72,7 @@ export default async function NewsDetailPage({ params }) {
           />
         </div>
 
-        <p className="mt-6 text-lg font-medium leading-relaxed text-slate-700">
+        <p className="mt-6 text-lg font-medium leading-relaxed text-ink">
           {localized(item.summary, locale)}
         </p>
 
@@ -81,10 +81,10 @@ export default async function NewsDetailPage({ params }) {
           dangerouslySetInnerHTML={{ __html: sanitizeHtml(localized(item.body, locale)) }}
         />
 
-        <div className="mt-8 border-t border-slate-200 pt-6">
+        <div className="mt-8 border-t border-line pt-4">
           <Link
             href={`/${locale}/news`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-gold-700 transition-colors hover:text-brand-950"
           >
             <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
             {t(messages, "news.backToNews")}
@@ -93,7 +93,9 @@ export default async function NewsDetailPage({ params }) {
 
         {related.length ? (
           <section className="mt-10">
-            <h2 className="text-lg font-extrabold text-brand-950">{t(messages, "news.related")}</h2>
+            <h2 className="font-serif text-xl font-bold tracking-tight text-brand-950">
+              {t(messages, "news.related")}
+            </h2>
             <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((entry) => (
                 <li key={entry.id}>

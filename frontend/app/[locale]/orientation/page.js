@@ -18,6 +18,7 @@ export default async function OrientationPage({ params }) {
     getDepartmentsData(locale),
     getProgramsData(locale),
   ]);
+  const intro = localized(questionnaire.intro, locale);
 
   return (
     <>
@@ -31,9 +32,9 @@ export default async function OrientationPage({ params }) {
       />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
         <Disclaimer messages={messages} className="mb-6" />
-        <p className="mb-4 text-sm leading-relaxed text-slate-600">
-          {localized(questionnaire.intro, locale)}
-        </p>
+        {intro ? (
+          <p className="mb-4 text-sm leading-relaxed text-muted sm:text-base">{intro}</p>
+        ) : null}
         <OrientationWizard
           questionnaire={questionnaire}
           departments={departments}

@@ -61,30 +61,30 @@ export default function ContactForm({ departments, locale, messages }) {
 
   if (status === "success") {
     return (
-      <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-white text-emerald-600">
+      <div className="rounded-3xl border border-gold-200 bg-gold-50 p-8 text-center shadow-[var(--shadow-card)]">
+        <span className="mx-auto grid size-14 place-items-center rounded-full border border-gold-200 bg-white text-gold-700">
           <CheckCircle2 aria-hidden="true" className="size-7" />
         </span>
-        <h2 className="mt-4 text-xl font-extrabold text-emerald-900">
+        <h2 className="mt-4 font-serif text-xl font-bold tracking-tight text-brand-950">
           {t(messages, "contact.successTitle")}
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-emerald-800">
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
           {t(messages, "contact.successText")}
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-5 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
-        >
+        <Button type="button" variant="secondary" onClick={() => setStatus("idle")} className="mt-5">
           {t(messages, "contact.sendAnother")}
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <p className="text-xs text-slate-500">{t(messages, "common.mandatory")}</p>
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="rounded-3xl border border-line bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8"
+    >
+      <p className="text-xs text-muted">{t(messages, "common.mandatory")}</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Field
           id="contact-name"
@@ -176,7 +176,7 @@ export default function ContactForm({ departments, locale, messages }) {
         />
       </div>
 
-      <p className="mt-4 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-500">
+      <p className="mt-4 rounded-xl border border-line bg-ivory p-3 text-xs leading-relaxed text-muted">
         {t(messages, "contact.privacyNotice")}
       </p>
 
@@ -200,15 +200,15 @@ function Field({ id, label, required, optionalLabel, error, hint, children }) {
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-xs font-bold uppercase tracking-wide text-slate-600">
-          {label} {required ? <span className="text-red-500">*</span> : null}
-          {optionalLabel ? <span className="font-normal normal-case text-slate-400"> ({optionalLabel})</span> : null}
+        <label htmlFor={id} className="text-xs font-bold text-ink">
+          {label} {required ? <span className="text-red-700">*</span> : null}
+          {optionalLabel ? <span className="font-normal text-muted"> ({optionalLabel})</span> : null}
         </label>
-        {hint ? <span className="text-[11px] text-slate-400">{hint}</span> : null}
+        {hint ? <span className="text-[11px] text-muted">{hint}</span> : null}
       </div>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-1 text-xs font-medium text-red-600">
+        <p id={`${id}-error`} role="alert" className="mt-1 text-xs font-medium text-red-700">
           {error}
         </p>
       ) : null}
@@ -218,7 +218,7 @@ function Field({ id, label, required, optionalLabel, error, hint, children }) {
 
 function inputClass(error) {
   return cn(
-    "w-full rounded-xl border bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400",
-    error ? "border-red-400" : "border-slate-300",
+    "min-h-11 w-full rounded-xl border bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus-visible:border-gold-500",
+    error ? "border-red-400" : "border-line hover:border-gold-400",
   );
 }

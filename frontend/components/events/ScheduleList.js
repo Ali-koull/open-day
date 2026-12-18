@@ -26,7 +26,7 @@ export default function ScheduleList({ events, departments, days, locale, messag
 
   return (
     <div>
-      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label={t(messages, "openDay.day")}>
           {days.map((item) => {
             const active = item === day;
@@ -38,10 +38,10 @@ export default function ScheduleList({ events, departments, days, locale, messag
                 aria-selected={active}
                 onClick={() => setDay(item)}
                 className={cn(
-                  "rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
+                  "inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
                   active
-                    ? "bg-brand-700 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-800",
+                    ? "focus-on-gold bg-gold-500 text-brand-950"
+                    : "bg-ivory text-muted hover:bg-surface-muted hover:text-brand-950",
                 )}
               >
                 {formatDate(item, locale, "EEEE d MMMM")}
@@ -57,7 +57,7 @@ export default function ScheduleList({ events, departments, days, locale, messag
             id="event-department"
             value={department}
             onChange={(event) => setDepartment(event.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 sm:w-64"
+            className="min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink transition-colors hover:border-gold-400 sm:w-64"
           >
             <option value="">{t(messages, "common.allDepartments")}</option>
             {departments.map((item) => (

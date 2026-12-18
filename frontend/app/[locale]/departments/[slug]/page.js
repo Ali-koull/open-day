@@ -17,6 +17,7 @@ import LastUpdatedBadge from "@/components/programs/LastUpdatedBadge";
 import ProgramCard from "@/components/programs/ProgramCard";
 import EventCard from "@/components/events/EventCard";
 import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
 import {
   getCareersData,
@@ -37,9 +38,13 @@ export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
   const department = await getDepartmentData(slug, locale);
   if (!department) return {};
+  const messages = getMessages(locale);
   return {
     title: localized(department.name, locale),
-    description: localized(department.description, locale),
+    description:
+      localized(department.description, locale) ||
+      localized(department.tagline, locale) ||
+      t(messages, "departments.subtitle"),
   };
 }
 
@@ -59,7 +64,9 @@ export default async function DepartmentDetailPage({ params }) {
   const programs = allPrograms.filter(
     (program) => program.department === slug && program.status === "published",
   );
-  const departmentCareers = careers.filter((career) => career.departments.includes(slug));
+  const departmentCareers = careers.filter(
+    (career) => career.departments.includes(slug) && career.status === "published",
+  );
   const departmentEvents = events.filter(
     (event) => event.department === slug && event.status === "published",
   );
@@ -74,27 +81,34 @@ export default async function DepartmentDetailPage({ params }) {
   ].filter((group) => group.items.length > 0);
 
   const sourceUrl = department.pageUrl || department.sourceUrl || "";
+  const tagline = localized(department.tagline, locale);
+  const description = localized(department.description, locale);
   const hasManager = Boolean(department.manager);
-  const hasDescription = Boolean(localized(department.description, locale));
   const hasDomains = department.domains.length > 0;
-  const hasOrganization = Boolean(localized(department.organization, locale));
+  const organization = localized(department.organization, locale);
   const hasSkills = department.skills.length > 0;
   const hasActivities = department.activities.length > 0;
-  const hasContacts = Boolean(
-    department.contacts.email || department.contacts.phone || department.contacts.office,
-  );
+  const contacts = department.contacts || {};
+  const hasContacts = Boolean(contacts.email || contacts.phone || contacts.office);
 
   const navItems = [
-    { id: "presentation", label: t(messages, "departments.domainsTitle") },
+    { id: "presentation", label: t(messages, "departments.eyebrow") },
     { id: "programs", label: t(messages, "departments.programsTitle") },
-    ...(hasOrganization || hasSkills
+    ...(organization || hasSkills
       ? [{ id: "organization", label: t(messages, "departments.organizationTitle") }]
+      : []),
+    ...(department.labs.length || hasActivities
+      ? [{ id: "labs", label: t(messages, "departments.labsTitle") }]
       : []),
     ...(departmentCareers.length
       ? [{ id: "careers", label: t(messages, "departments.careersTitle") }]
       : []),
-    ...(department.labs.length ? [{ id: "labs", label: t(messages, "departments.labsTitle") }] : []),
-    ...(departmentEvents.length ? [{ id: "events", label: t(messages, "departments.eventsTitle") }] : []),
+    ...(departmentResources.length
+      ? [{ id: "resources", label: t(messages, "departments.downloadsTitle") }]
+      : []),
+    ...(departmentEvents.length
+      ? [{ id: "events", label: t(messages, "departments.eventsTitle") }]
+      : []),
     ...(hasContacts ? [{ id: "contacts", label: t(messages, "departments.contactsTitle") }] : []),
   ];
 
@@ -105,7 +119,7 @@ export default async function DepartmentDetailPage({ params }) {
         messages={messages}
         eyebrow={t(messages, "departments.eyebrow")}
         title={localized(department.name, locale)}
-        subtitle={localized(department.tagline, locale)}
+        subtitle={tagline || description || undefined}
         breadcrumbs={[
           { label: t(messages, "nav.departments"), href: `/${locale}/departments` },
           { label: localized(department.name, locale) },
@@ -113,20 +127,30 @@ export default async function DepartmentDetailPage({ params }) {
         accentColor={department.accentColor}
       >
         <div className="flex flex-wrap items-center gap-2">
+          {department.order ? (
+            <Badge tone="gold">
+              {String(department.order).padStart(2, "0")}
+            </Badge>
+          ) : null}
           {hasManager ? (
             <Badge tone="accent" style={{ "--accent": department.accentColor }}>
               {t(messages, "departments.manager")} : {department.manager}
             </Badge>
           ) : null}
-          <Badge tone="neutral">{programs.length} {t(messages, "faculty.programs")}</Badge>
+          <Badge tone="neutral">
+            {t(messages, "common.resultsCount", { count: programs.length })}
+          </Badge>
         </div>
       </PageHeader>
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1fr_280px]">
-          <div className="dept-scope space-y-12" style={{ "--accent": department.accentColor }}>
-            <section id="presentation" className="scroll-mt-24">
-              <div className="relative aspect-[21/9] overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <div
+            className="dept-scope min-w-0 space-y-14"
+            style={{ "--accent": department.accentColor }}
+          >
+            <section id="presentation" className="scroll-mt-28">
+              <div className="relative aspect-[21/9] overflow-hidden rounded-3xl border border-line bg-surface-muted shadow-[var(--shadow-card)]">
                 <Image
                   src={department.coverImage}
                   alt={localized(department.name, locale)}
@@ -135,61 +159,80 @@ export default async function DepartmentDetailPage({ params }) {
                   sizes="(max-width: 1024px) 100vw, 70vw"
                   className="object-cover"
                 />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-950/60 to-transparent"
+                />
               </div>
-              {hasDescription || hasDomains ? (
-                <>
-                  <h2 className="mt-6 text-xl font-extrabold text-brand-950">
-                    {t(messages, "departments.domainsTitle")}
+              {description || hasDomains ? (
+                <div className="mt-7">
+                  <p className="eyebrow">{t(messages, "departments.domainsTitle")}</p>
+                  <h2 className="mt-2 font-serif text-2xl font-bold tracking-tight text-brand-950">
+                    {t(messages, "home.facultyPresentationTitle")}
                   </h2>
-                  {hasDescription ? (
-                    <p className="mt-2 text-base leading-relaxed text-slate-600">
-                      {localized(department.description, locale)}
+                  {description ? (
+                    <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">
+                      {description}
                     </p>
                   ) : null}
                   {hasDomains ? (
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {department.domains.map((domain) => (
                         <li key={localized(domain, locale)}>
-                          <span
-                            className="inline-flex rounded-full border px-3 py-1 text-xs font-semibold"
-                            style={{
-                              color: department.accentColor,
-                              borderColor: `${department.accentColor}55`,
-                              backgroundColor: `${department.accentColor}0f`,
-                            }}
-                          >
+                          <span className="inline-flex rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-ink">
                             {localized(domain, locale)}
                           </span>
                         </li>
                       ))}
                     </ul>
                   ) : null}
-                </>
+                </div>
+              ) : null}
+              {sourceUrl ? (
+                <div className="mt-5">
+                  <LastUpdatedBadge
+                    date={department.updatedAt}
+                    locale={locale}
+                    messages={messages}
+                    sourceUrl={sourceUrl}
+                  />
+                </div>
               ) : null}
             </section>
 
-            <section id="programs" className="scroll-mt-24">
+            <section id="programs" className="scroll-mt-28">
               <div className="flex flex-wrap items-end justify-between gap-3">
-                <h2 className="text-xl font-extrabold text-brand-950">
-                  {t(messages, "departments.programsTitle")}
-                </h2>
+                <div>
+                  <p className="eyebrow">{t(messages, "programs.eyebrow")}</p>
+                  <h2 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-brand-950">
+                    {t(messages, "departments.programsTitle")}
+                  </h2>
+                </div>
                 <Link
                   href={`/${locale}/programs?department=${department.slug}`}
-                  className="text-sm font-semibold text-brand-700 hover:text-brand-900"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-gold-700 transition-colors hover:text-brand-950"
                 >
                   {t(messages, "common.viewAll")}
+                  <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
                 </Link>
               </div>
               {groups.length === 0 ? (
-                <EmptyState className="mt-4" title={t(messages, "common.empty")} description={t(messages, "common.emptyText")} />
+                <EmptyState
+                  className="mt-5"
+                  title={t(messages, "common.empty")}
+                  description={t(messages, "common.emptyText")}
+                />
               ) : (
-                <div className="mt-4 space-y-6">
+                <div className="mt-5 space-y-8">
                   {groups.map((group) => (
                     <div key={group.level}>
-                      <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">
+                      <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700 rtl:tracking-normal rtl:normal-case">
                         {group.label}
+                        <span className="ms-2 font-sans text-[11px] font-semibold normal-case text-muted">
+                          ({group.items.length})
+                        </span>
                       </h3>
-                      <ul className="grid gap-4 sm:grid-cols-2">
+                      <ul className="mt-3 grid gap-4 sm:grid-cols-2">
                         {group.items.map((program) => (
                           <li key={program.slug} className="h-full">
                             <ProgramCard
@@ -207,27 +250,28 @@ export default async function DepartmentDetailPage({ params }) {
               )}
             </section>
 
-            {hasOrganization || hasSkills ? (
-              <section id="organization" className="scroll-mt-24 grid gap-4 sm:grid-cols-2">
-                {hasOrganization ? (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <h2 className="text-base font-bold text-brand-950">
+            {organization || hasSkills ? (
+              <section id="organization" className="scroll-mt-28 grid gap-4 sm:grid-cols-2">
+                {organization ? (
+                  <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
+                    <h2 className="font-serif text-lg font-bold text-brand-950">
                       {t(messages, "departments.organizationTitle")}
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {localized(department.organization, locale)}
-                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{organization}</p>
                   </div>
                 ) : null}
                 {hasSkills ? (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <h2 className="text-base font-bold text-brand-950">
+                  <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
+                    <h2 className="font-serif text-lg font-bold text-brand-950">
                       {t(messages, "departments.skillsTitle")}
                     </h2>
-                    <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
+                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-muted">
                       {department.skills.map((skill) => (
                         <li key={localized(skill, locale)} className="flex items-start gap-2">
-                          <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                          />
                           {localized(skill, locale)}
                         </li>
                       ))}
@@ -237,61 +281,89 @@ export default async function DepartmentDetailPage({ params }) {
               </section>
             ) : null}
 
-            <LastUpdatedBadge date={department.updatedAt} locale={locale} messages={messages} sourceUrl={sourceUrl} />
-
             {departmentCareers.length ? (
-              <section id="careers" className="scroll-mt-24">
-                <h2 className="text-xl font-extrabold text-brand-950">
+              <section id="careers" className="scroll-mt-28">
+                <p className="eyebrow">{t(messages, "careers.title")}</p>
+                <h2 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-brand-950">
                   {t(messages, "departments.careersTitle")}
                 </h2>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                   {departmentCareers.map((career) => (
-                    <li key={career.id} className="rounded-xl border border-slate-200 bg-white p-4">
+                    <li
+                      key={career.id}
+                      className="rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
+                    >
                       <div className="flex items-center gap-2">
-                        <Briefcase aria-hidden="true" className="size-4" style={{ color: department.accentColor }} />
-                        <p className="text-sm font-bold text-brand-950">{localized(career.title, locale)}</p>
+                        <Briefcase aria-hidden="true" className="size-4 text-[var(--accent)]" />
+                        <p className="text-sm font-bold text-brand-950">
+                          {localized(career.title, locale)}
+                        </p>
                       </div>
-                      <p className="mt-1 text-xs font-semibold" style={{ color: department.accentColor }}>
+                      <p className="mt-1 text-xs font-semibold text-gold-700">
                         {localized(career.sector, locale)}
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
                         {localized(career.description, locale)}
                       </p>
-                      <p className="mt-2 text-xs text-slate-500">
-                        {t(messages, "programs.furtherStudies")} : {localized(career.furtherStudies, locale)}
-                      </p>
+                      {localized(career.furtherStudies, locale) ? (
+                        <p className="mt-2 text-xs text-muted">
+                          {t(messages, "programs.furtherStudies")} :{" "}
+                          {localized(career.furtherStudies, locale)}
+                        </p>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
               </section>
             ) : null}
 
-            {department.labs.length ? (
-              <section id="labs" className="scroll-mt-24">
-                <h2 className="text-xl font-extrabold text-brand-950">
+            {department.labs.length || hasActivities ? (
+              <section id="labs" className="scroll-mt-28">
+                <p className="eyebrow">{t(messages, "faculty.eyebrow")}</p>
+                <h2 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-brand-950">
                   {t(messages, "departments.labsTitle")}
                 </h2>
-                <div className={hasActivities ? "mt-4 grid gap-4 sm:grid-cols-2" : "mt-4"}>
-                  <div className="rounded-xl border border-slate-200 bg-white p-5">
-                    <p className="flex items-center gap-2 text-sm font-bold text-brand-950">
-                      <FlaskConical aria-hidden="true" className="size-4" style={{ color: department.accentColor }} />
-                      {t(messages, "faculty.infrastructuresTitle")}
-                    </p>
-                    <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
-                      {department.labs.map((lab) => (
-                        <li key={localized(lab, locale)}>• {localized(lab, locale)}</li>
-                      ))}
-                    </ul>
-                  </div>
+                <div
+                  className={
+                    hasActivities
+                      ? "mt-5 grid gap-4 sm:grid-cols-2"
+                      : "mt-5"
+                  }
+                >
+                  {department.labs.length ? (
+                    <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
+                      <p className="flex items-center gap-2 font-serif text-base font-bold text-brand-950">
+                        <FlaskConical aria-hidden="true" className="size-4 text-[var(--accent)]" />
+                        {t(messages, "faculty.infrastructuresTitle")}
+                      </p>
+                      <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+                        {department.labs.map((lab) => (
+                          <li key={localized(lab, locale)} className="flex items-start gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                            />
+                            <span>{localized(lab, locale)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                   {hasActivities ? (
-                    <div className="rounded-xl border border-slate-200 bg-white p-5">
-                      <p className="flex items-center gap-2 text-sm font-bold text-brand-950">
-                        <GraduationCap aria-hidden="true" className="size-4" style={{ color: department.accentColor }} />
+                    <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
+                      <p className="flex items-center gap-2 font-serif text-base font-bold text-brand-950">
+                        <GraduationCap aria-hidden="true" className="size-4 text-[var(--accent)]" />
                         {t(messages, "faculty.studentLifeTitle")}
                       </p>
-                      <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
+                      <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
                         {department.activities.map((activity) => (
-                          <li key={localized(activity, locale)}>• {localized(activity, locale)}</li>
+                          <li key={localized(activity, locale)} className="flex items-start gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                            />
+                            <span>{localized(activity, locale)}</span>
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -301,21 +373,26 @@ export default async function DepartmentDetailPage({ params }) {
             ) : null}
 
             {departmentResources.length ? (
-              <section>
-                <h2 className="text-xl font-extrabold text-brand-950">
+              <section id="resources" className="scroll-mt-28">
+                <p className="eyebrow">{t(messages, "resources.eyebrow")}</p>
+                <h2 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-brand-950">
                   {t(messages, "departments.downloadsTitle")}
                 </h2>
-                <ul className="mt-4 space-y-2">
+                <ul className="mt-4 space-y-2.5">
                   {departmentResources.map((resource) => (
                     <li key={resource.id}>
                       <a
                         href={resource.url}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm hover:border-brand-300"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 text-sm transition-colors hover:border-gold-400"
                       >
-                        <span className="font-semibold text-brand-950">{localized(resource.title, locale)}</span>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700">
+                        <span className="font-semibold text-brand-950">
+                          {localized(resource.title, locale)}
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-gold-700">
                           <Download aria-hidden="true" className="size-3.5" />
-                          {t(messages, "common.download")}
+                          {t(messages, "resources.openResource")}
                         </span>
                       </a>
                     </li>
@@ -325,57 +402,74 @@ export default async function DepartmentDetailPage({ params }) {
             ) : null}
 
             {departmentEvents.length ? (
-              <section id="events" className="scroll-mt-24">
-                <h2 className="text-xl font-extrabold text-brand-950">
+              <section id="events" className="scroll-mt-28">
+                <p className="eyebrow">{t(messages, "openDay.eyebrow")}</p>
+                <h2 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-brand-950">
                   {t(messages, "departments.eventsTitle")}
                 </h2>
-                <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                   {departmentEvents.map((event) => (
                     <li key={event.id}>
-                      <EventCard event={event} locale={locale} messages={messages} department={department} />
+                      <EventCard
+                        event={event}
+                        locale={locale}
+                        messages={messages}
+                        department={department}
+                      />
                     </li>
                   ))}
                 </ul>
               </section>
             ) : null}
 
-            <section id="contacts" className="scroll-mt-24">
-              <h2 className="text-xl font-extrabold text-brand-950">
-                {t(messages, "departments.contactsTitle")}
-              </h2>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-                <li className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm">
-                  <Mail aria-hidden="true" className="mt-0.5 size-4" style={{ color: department.accentColor }} />
-                  <a href={`mailto:${department.contacts.email}`} className="break-all hover:underline" dir="ltr">
-                    {department.contacts.email}
-                  </a>
-                </li>
-                <li className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm">
-                  <Phone aria-hidden="true" className="mt-0.5 size-4" style={{ color: department.accentColor }} />
-                  <span dir="ltr">{department.contacts.phone}</span>
-                </li>
-                <li className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm">
-                  <MapPin aria-hidden="true" className="mt-0.5 size-4" style={{ color: department.accentColor }} />
-                  {department.contacts.office}
-                </li>
-              </ul>
-            </section>
+            {hasContacts ? (
+              <section id="contacts" className="scroll-mt-28">
+                <p className="eyebrow">{t(messages, "contact.eyebrow")}</p>
+                <h2 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-brand-950">
+                  {t(messages, "departments.contactsTitle")}
+                </h2>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                  {contacts.email ? (
+                    <li className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-4 text-sm">
+                      <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--accent)]" />
+                      <a href={`mailto:${contacts.email}`} className="break-all hover:underline" dir="ltr">
+                        {contacts.email}
+                      </a>
+                    </li>
+                  ) : null}
+                  {contacts.phone ? (
+                    <li className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-4 text-sm">
+                      <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--accent)]" />
+                      <a href={`tel:${contacts.phone}`} dir="ltr" className="hover:underline">
+                        {contacts.phone}
+                      </a>
+                    </li>
+                  ) : null}
+                  {contacts.office ? (
+                    <li className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-4 text-sm">
+                      <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--accent)]" />
+                      <span>{contacts.office}</span>
+                    </li>
+                  ) : null}
+                </ul>
+              </section>
+            ) : null}
 
             <CompareBar programs={allPrograms} locale={locale} messages={messages} />
           </div>
 
           <aside className="hidden lg:block">
-            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+            <div className="sticky top-28 rounded-2xl border border-line bg-surface p-4 shadow-[var(--shadow-card)]">
+              <p className="px-2 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-700 rtl:tracking-normal rtl:normal-case">
                 {t(messages, "common.menu")}
               </p>
-              <nav aria-label={t(messages, "common.menu")} className="mt-3">
-                <ul className="space-y-1">
+              <nav aria-label={t(messages, "common.menu")} className="mt-2">
+                <ul className="space-y-0.5">
                   {navItems.map((item) => (
                     <li key={item.id}>
                       <a
                         href={`#${item.id}`}
-                        className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-800"
+                        className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted transition-colors hover:bg-ivory hover:text-brand-950"
                       >
                         {item.label}
                       </a>
@@ -383,13 +477,16 @@ export default async function DepartmentDetailPage({ params }) {
                   ))}
                 </ul>
               </nav>
-              <Link
-                href={`/${locale}/contact?department=${department.slug}`}
-                className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-800"
-              >
-                {t(messages, "common.contacts")}
-                <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
-              </Link>
+              <div className="mt-3 border-t border-line pt-4">
+                <Button
+                  href={`/${locale}/contact?department=${department.slug}`}
+                  variant="primary"
+                  className="w-full"
+                >
+                  {t(messages, "common.contacts")}
+                  <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+                </Button>
+              </div>
             </div>
           </aside>
         </div>

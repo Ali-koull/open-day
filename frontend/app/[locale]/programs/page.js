@@ -30,8 +30,8 @@ export default async function ProgramsPage({ params }) {
         <Suspense
           fallback={
             <div>
-              <div className="h-40 animate-pulse rounded-2xl bg-slate-100" />
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="h-44 animate-pulse rounded-3xl bg-surface-muted" />
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, index) => (
                   <CardSkeleton key={index} />
                 ))}

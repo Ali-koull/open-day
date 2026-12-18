@@ -29,11 +29,14 @@ export default async function LegalPage({ params }) {
         breadcrumbs={[{ label: t(messages, "legal.title") }]}
       />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="space-y-6">
+        <div className="space-y-4">
           {sections.map((section) => (
-            <section key={section.title} className="rounded-2xl border border-slate-200 bg-white p-6">
-              <h2 className="text-base font-extrabold text-brand-950">{section.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{section.text}</p>
+            <section
+              key={section.title}
+              className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]"
+            >
+              <h2 className="font-serif text-lg font-bold text-brand-950">{section.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{section.text}</p>
             </section>
           ))}
         </div>
