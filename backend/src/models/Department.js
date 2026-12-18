@@ -38,7 +38,7 @@ const departmentSchema = new Schema(
       location: { type: String, trim: true, default: "", maxlength: 200 },
     },
     managerId: { type: Schema.Types.ObjectId, ref: "User", default: null },
-    order: { type: Number, min: 1, max: 6, default: 1 },
+    order: { type: Number, min: 1, max: 8, default: 1 },
     ...statusFields,
   },
   { timestamps: true, minimize: false }

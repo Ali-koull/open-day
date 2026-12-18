@@ -31,7 +31,7 @@ export default function ResourceExplorer({ resources, departments, locale, messa
         .filter((resource) => resource.status === "published")
         .filter((resource) => (department ? resource.department === department : true))
         .filter((resource) => (type ? resource.type === type : true))
-        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+        .sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))),
     [resources, department, type],
   );
 
@@ -103,9 +103,11 @@ export default function ResourceExplorer({ resources, departments, locale, messa
                   <p className="mt-2 flex-1 text-xs text-slate-500">
                     {t(messages, "resources.usageRights")} : {localized(resource.usageRights, locale)}
                   </p>
-                  <p className="mt-2 text-[11px] text-slate-400">
-                    {t(messages, "resources.updatedOn")} {formatDate(resource.updatedAt, locale)}
-                  </p>
+                  {resource.updatedAt ? (
+                    <p className="mt-2 text-[11px] text-slate-400">
+                      {t(messages, "resources.updatedOn")} {formatDate(resource.updatedAt, locale)}
+                    </p>
+                  ) : null}
                   <a
                     href={resource.url}
                     target={isExternal ? "_blank" : undefined}

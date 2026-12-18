@@ -3,13 +3,19 @@ import { t } from "@/lib/i18n";
 import { formatDate } from "@/lib/utils";
 
 export default function LastUpdatedBadge({ date, locale, messages, sourceUrl }) {
+  const hasDate = Boolean(date);
+  const hasSource = Boolean(sourceUrl);
+  if (!hasDate && !hasSource) return null;
+
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
-      <span className="inline-flex items-center gap-1.5">
-        <CalendarCheck2 aria-hidden="true" className="size-4 text-brand-500" />
-        {t(messages, "common.lastUpdated")} : <strong>{formatDate(date, locale)}</strong>
-      </span>
-      {sourceUrl ? (
+      {hasDate ? (
+        <span className="inline-flex items-center gap-1.5">
+          <CalendarCheck2 aria-hidden="true" className="size-4 text-brand-500" />
+          {t(messages, "common.lastUpdated")} : <strong>{formatDate(date, locale)}</strong>
+        </span>
+      ) : null}
+      {hasSource ? (
         <a
           href={sourceUrl}
           target="_blank"

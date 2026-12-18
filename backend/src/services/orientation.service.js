@@ -123,10 +123,10 @@ async function submitOrientation(answers, langValue = "fr") {
     .sort((a, b) => b[1] - a[1]);
 
   if (!rankedDepartments.length && !rankedPrograms.length) {
-    const six = await Department.find({ status: "published" }).sort("order").select("slug name").limit(6).lean();
+    const fallbackDepartments = await Department.find({ status: "published" }).sort("order").select("slug name").limit(8).lean();
     await recordOrientationCompletion(lang);
     return {
-      departments: six.map((department) => ({
+      departments: fallbackDepartments.map((department) => ({
         slug: department.slug,
         name: pickLocalized(department.name, lang),
         score: 0,

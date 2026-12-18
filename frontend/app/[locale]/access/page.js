@@ -19,7 +19,7 @@ export default async function AccessPage({ params }) {
     { Icon: Bus, title: t(messages, "access.transportTitle"), text: localized(faculty.access.transport, locale) },
     { Icon: Car, title: t(messages, "access.parkingTitle"), text: localized(faculty.access.parking, locale) },
     { Icon: Clock, title: t(messages, "access.hoursTitle"), text: localized(faculty.access.hours, locale) },
-  ];
+  ].filter((item) => item.text);
 
   return (
     <>
@@ -46,27 +46,41 @@ export default async function AccessPage({ params }) {
             <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:col-span-2">
               <h2 className="text-sm font-bold text-brand-950">{t(messages, "access.contactsTitle")}</h2>
               <ul className="mt-3 grid gap-2 text-sm text-slate-600 sm:grid-cols-3">
-                <li>
-                  <a href={`mailto:${faculty.contacts.email}`} className="inline-flex items-center gap-1.5 hover:text-brand-800">
-                    <Mail aria-hidden="true" className="size-4" />
-                    <span dir="ltr" className="break-all">{faculty.contacts.email}</span>
-                  </a>
-                </li>
-                <li className="inline-flex items-center gap-1.5">
-                  <Phone aria-hidden="true" className="size-4" />
-                  <span dir="ltr">{faculty.contacts.phone}</span>
-                </li>
-                <li>
-                  <a
-                    href={faculty.access.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900"
-                  >
-                    <ExternalLink aria-hidden="true" className="size-4" />
-                    {t(messages, "access.openMap")}
-                  </a>
-                </li>
+                {faculty.contacts.email ? (
+                  <li>
+                    <a
+                      href={`mailto:${faculty.contacts.email}`}
+                      className="inline-flex items-center gap-1.5 hover:text-brand-800"
+                    >
+                      <Mail aria-hidden="true" className="size-4" />
+                      <span dir="ltr" className="break-all">{faculty.contacts.email}</span>
+                    </a>
+                  </li>
+                ) : null}
+                {faculty.contacts.phone ? (
+                  <li>
+                    <a
+                      href={`tel:${faculty.contacts.phone}`}
+                      className="inline-flex items-center gap-1.5 hover:text-brand-800"
+                    >
+                      <Phone aria-hidden="true" className="size-4" />
+                      <span dir="ltr">{faculty.contacts.phone}</span>
+                    </a>
+                  </li>
+                ) : null}
+                {faculty.access.mapUrl ? (
+                  <li>
+                    <a
+                      href={faculty.access.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900"
+                    >
+                      <ExternalLink aria-hidden="true" className="size-4" />
+                      {t(messages, "access.openMap")}
+                    </a>
+                  </li>
+                ) : null}
               </ul>
             </div>
           </div>

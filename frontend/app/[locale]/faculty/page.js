@@ -36,9 +36,11 @@ export default async function FacultyPage({ params }) {
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               {localized(faculty.intro, locale)}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
-              {localized(faculty.mission, locale)}
-            </p>
+            {localized(faculty.mission, locale) ? (
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                {localized(faculty.mission, locale)}
+              </p>
+            ) : null}
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href={`/${locale}/departments`}>
                 {t(messages, "nav.departments")}
@@ -61,71 +63,90 @@ export default async function FacultyPage({ params }) {
           </div>
         </section>
 
-        <section aria-labelledby="figures-title">
-          <h2 id="figures-title" className="text-xl font-extrabold text-brand-950">
-            {t(messages, "faculty.keyFigures")}
-          </h2>
-          <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {faculty.figures.map((figure) => (
-              <div key={figure.value} className="rounded-2xl border border-slate-200 bg-white p-5">
-                <dd className="text-3xl font-black text-brand-800">{figure.value}</dd>
-                <dt className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  {localized(figure.label, locale)}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="grid gap-5 md:grid-cols-2">
-          <InfoBlock
-            Icon={Building2}
-            title={t(messages, "faculty.infrastructuresTitle")}
-            text={localized(faculty.infrastructures, locale)}
-          />
-          <InfoBlock
-            Icon={Users}
-            title={t(messages, "faculty.studentLifeTitle")}
-            text={localized(faculty.studentLife, locale)}
-          />
-          <InfoBlock
-            Icon={BookOpen}
-            title={t(messages, "faculty.historyTitle")}
-            text={localized(faculty.history, locale)}
-          />
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-700">
-              <Award aria-hidden="true" className="size-5" />
-            </span>
-            <h2 className="mt-3 text-lg font-bold text-brand-950">{t(messages, "faculty.valuesTitle")}</h2>
-            <ul className="mt-3 grid gap-2 text-sm text-slate-600">
-              {faculty.values.map((value) => (
-                <li key={localized(value, locale)} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
-                  {localized(value, locale)}
-                </li>
+        {faculty.figures.length ? (
+          <section aria-labelledby="figures-title">
+            <h2 id="figures-title" className="text-xl font-extrabold text-brand-950">
+              {t(messages, "faculty.keyFigures")}
+            </h2>
+            <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {faculty.figures.map((figure) => (
+                <div key={figure.value} className="rounded-2xl border border-slate-200 bg-white p-5">
+                  <dd className="text-3xl font-black text-brand-800">{figure.value}</dd>
+                  <dt className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {localized(figure.label, locale)}
+                  </dt>
+                </div>
               ))}
-            </ul>
-          </div>
-        </section>
+            </dl>
+          </section>
+        ) : null}
 
-        <section className="rounded-3xl border border-brand-100 bg-brand-50 p-6 sm:p-8">
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
-            {t(messages, "faculty.deanTitle")}
-          </h2>
-          <div className="mt-4 grid gap-6 lg:grid-cols-[auto_1fr] lg:items-start">
-            <span className="grid size-16 place-items-center rounded-2xl bg-brand-700 text-lg font-black text-white">
-              {initials(faculty.deanName)}
-            </span>
-            <div>
-              <p className="text-base italic leading-relaxed text-brand-950">
-                “{localized(faculty.deanMessage, locale)}”
-              </p>
-              <p className="mt-3 text-sm font-bold text-brand-950">{faculty.deanName}</p>
-              <p className="text-xs text-slate-500">{t(messages, "home.deanRole")}</p>
+        {(() => {
+          const infoBlocks = [
+            {
+              Icon: Building2,
+              title: t(messages, "faculty.infrastructuresTitle"),
+              text: localized(faculty.infrastructures, locale),
+            },
+            {
+              Icon: Users,
+              title: t(messages, "faculty.studentLifeTitle"),
+              text: localized(faculty.studentLife, locale),
+            },
+            {
+              Icon: BookOpen,
+              title: t(messages, "faculty.historyTitle"),
+              text: localized(faculty.history, locale),
+            },
+          ].filter((block) => block.text);
+          const hasValues = faculty.values.length > 0;
+          if (!infoBlocks.length && !hasValues) return null;
+          return (
+            <section className="grid gap-5 md:grid-cols-2">
+              {infoBlocks.map((block) => (
+                <InfoBlock key={block.title} {...block} />
+              ))}
+              {hasValues ? (
+                <div className="rounded-2xl border border-slate-200 bg-white p-6">
+                  <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                    <Award aria-hidden="true" className="size-5" />
+                  </span>
+                  <h2 className="mt-3 text-lg font-bold text-brand-950">{t(messages, "faculty.valuesTitle")}</h2>
+                  <ul className="mt-3 grid gap-2 text-sm text-slate-600">
+                    {faculty.values.map((value) => (
+                      <li key={localized(value, locale)} className="flex items-center gap-2">
+                        <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
+                        {localized(value, locale)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </section>
+          );
+        })()}
+
+        {localized(faculty.deanMessage, locale) || faculty.deanName ? (
+          <section className="rounded-3xl border border-brand-100 bg-brand-50 p-6 sm:p-8">
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
+              {t(messages, "faculty.deanTitle")}
+            </h2>
+            <div className="mt-4 grid gap-6 lg:grid-cols-[auto_1fr] lg:items-start">
+              <span className="grid size-16 place-items-center rounded-2xl bg-brand-700 text-lg font-black text-white">
+                {initials(faculty.deanName)}
+              </span>
+              <div>
+                {localized(faculty.deanMessage, locale) ? (
+                  <p className="text-base italic leading-relaxed whitespace-pre-line text-brand-950">
+                    “{localized(faculty.deanMessage, locale)}”
+                  </p>
+                ) : null}
+                <p className="mt-3 text-sm font-bold text-brand-950">{faculty.deanName}</p>
+                <p className="text-xs text-slate-500">{t(messages, "home.deanRole")}</p>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         <section>
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -154,9 +175,11 @@ export default async function FacultyPage({ params }) {
                   </span>
                   <div>
                     <p className="text-sm font-bold text-brand-950">{localized(department.name, locale)}</p>
-                    <p className="line-clamp-1 text-xs text-slate-500">
-                      {localized(department.tagline, locale)}
-                    </p>
+                    {localized(department.tagline, locale) ? (
+                      <p className="line-clamp-1 text-xs text-slate-500">
+                        {localized(department.tagline, locale)}
+                      </p>
+                    ) : null}
                   </div>
                 </Link>
               </li>

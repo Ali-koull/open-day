@@ -9,6 +9,7 @@
     "seed:admin": "node src/seed/seedAdmin.js",
     "seed:departments": "node src/seed/seedDepartments.js",
     "seed:demo": "node src/seed/seedDemo.js",
+    "seed:faculty": "node src/seed/seedFaculty.js",
     "job:cleanup": "node src/jobs/cleanup.js",
     "test": "jest --runInBand --forceExit",
     "lint": "echo \"no linter configured\""

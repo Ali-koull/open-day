@@ -144,11 +144,11 @@
   "home": {
     "heroBadge": "Faculty of Sciences · UMBB",
     "heroTitle": "Open Day",
-    "heroSubtitle": "Explore the Faculty's six departments, discover the programs and prepare your scientific future.",
+    "heroSubtitle": "Explore the Faculty's eight departments, discover the programs and prepare your scientific future.",
     "heroCta": "Explore the Faculty",
     "heroSecondary": "See the schedule",
     "hubEyebrow": "Our Faculty",
-    "hubTitle": "One building, six departments",
+    "hubTitle": "One building, eight departments",
     "hubSubtitle": "Each department is connected to the Faculty. Choose yours to discover its programs, laboratories and careers.",
     "hubBuildingAlt": "Faculty of Sciences building, UMBB",
     "facultyLabel": "Faculty of Sciences",
@@ -199,9 +199,9 @@
     "partnersTitle": "Partners"
   },
   "departments": {
-    "eyebrow": "The six departments",
+    "eyebrow": "The eight departments",
     "title": "Departments",
-    "subtitle": "Six complementary departments covering the major fields of science.",
+    "subtitle": "Eight complementary departments covering the major fields of science.",
     "programsTitle": "Department programs",
     "careersTitle": "Careers and professions",
     "organizationTitle": "Study organisation",
@@ -235,6 +235,7 @@
     "documents": "Documents",
     "source": "Official source",
     "lastUpdated": "Last updated",
+    "officialFallback": "Detailed information for this program has not been published yet. See the official source for more information.",
     "notFound": "Program not found",
     "notFoundText": "This program does not exist or is no longer available.",
     "compareSelected": "Selected for comparison",
@@ -297,7 +298,11 @@
       "stand": "Stand",
       "other": "Other"
     },
-    "featured": "Don't miss"
+    "featured": "Don't miss",
+    "dateTbd": "Date to be confirmed",
+    "noSchedule": "The event schedule will be published once the official date is announced.",
+    "noStands": "Stands coming soon",
+    "noStandsText": "The list of stands will be published with the schedule."
   },
   "access": {
     "eyebrow": "Practical information",

@@ -28,7 +28,7 @@ export default function StatsView({ locale, messages }) {
 
   const maxVisits = Math.max(...daily.map((item) => item.visits), 1);
   const departmentName = (slug) => {
-    const found = data?.departments.find((item) => item.slug === slug);
+    const found = data?.departments?.find((item) => item.slug === slug);
     return found ? localized(found.name, locale) : slug;
   };
 
@@ -44,12 +44,19 @@ export default function StatsView({ locale, messages }) {
     URL.revokeObjectURL(url);
   };
 
-  const devices = statistics.totals.devices;
+  const devices = {
+    desktop: 0,
+    mobile: 0,
+    tablet: 0,
+    ...(statistics.totals?.devices || {}),
+  };
   const deviceItems = [
     { key: "desktop", label: t(messages, "admin.stats.desktop"), value: devices.desktop, color: "bg-brand-700" },
     { key: "mobile", label: t(messages, "admin.stats.mobile"), value: devices.mobile, color: "bg-brand-500" },
     { key: "tablet", label: t(messages, "admin.stats.tablet"), value: devices.tablet, color: "bg-brand-300" },
   ];
+  const topPageMax = Math.max(...statistics.topPages.map((page) => page.visits), 1);
+  const perDepartmentMax = Math.max(...statistics.perDepartment.map((entry) => entry.visits), 1);
 
   return (
     <>
@@ -87,7 +94,7 @@ export default function StatsView({ locale, messages }) {
           icon={TrendingUp}
           label={t(messages, "admin.stats.visits")}
           value={statistics.totals.visits.toLocaleString("fr-FR")}
-          hint={`+${statistics.totals.visitsChange}%`}
+          hint={statistics.totals.visitsChange ? `+${statistics.totals.visitsChange}%` : undefined}
         />
         <StatCard icon={Sparkles} label={t(messages, "admin.stats.orientationCompletions")} value={statistics.totals.orientation.toLocaleString("fr-FR")} />
         <StatCard icon={QrCode} label={t(messages, "admin.stats.qrScans")} value={statistics.totals.qrScans.toLocaleString("fr-FR")} />
@@ -97,21 +104,25 @@ export default function StatsView({ locale, messages }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <section className="rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.stats.visitsPerDay")}</h2>
-          <div className="mt-5 flex h-56 items-end gap-2" role="img" aria-label={t(messages, "admin.stats.visitsPerDay")}>
-            {daily.map((item) => (
-              <div key={item.date} className="flex flex-1 flex-col items-center gap-1.5">
-                <span className="text-[10px] font-semibold text-slate-500">{item.visits}</span>
-                <div
-                  className="w-full rounded-t-md bg-brand-600/85 transition-all"
-                  style={{ height: `${Math.max(6, (item.visits / maxVisits) * 100)}%` }}
-                  title={`${item.date}: ${item.visits}`}
-                />
-                <span className="text-[10px] text-slate-400" dir="ltr">
-                  {formatDate(item.date, locale).slice(0, 6)}
-                </span>
-              </div>
-            ))}
-          </div>
+          {daily.length === 0 ? (
+            <p className="mt-4 text-sm text-slate-500">{t(messages, "common.empty")}</p>
+          ) : (
+            <div className="mt-5 flex h-56 items-end gap-2" role="img" aria-label={t(messages, "admin.stats.visitsPerDay")}>
+              {daily.map((item) => (
+                <div key={item.date} className="flex flex-1 flex-col items-center gap-1.5">
+                  <span className="text-[10px] font-semibold text-slate-500">{item.visits}</span>
+                  <div
+                    className="w-full rounded-t-md bg-brand-600/85 transition-all"
+                    style={{ height: `${Math.max(6, (item.visits / maxVisits) * 100)}%` }}
+                    title={`${item.date}: ${item.visits}`}
+                  />
+                  <span className="text-[10px] text-slate-400" dir="ltr">
+                    {formatDate(item.date, locale).slice(0, 6)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -138,42 +149,50 @@ export default function StatsView({ locale, messages }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.stats.topPages")}</h2>
-          <ul className="mt-4 space-y-3">
-            {statistics.topPages.map((page) => (
-              <li key={page.path}>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-slate-600" dir="ltr">{page.path}</span>
-                  <span className="font-semibold text-slate-700">{page.visits}</span>
-                </div>
-                <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-                  <div className="h-full rounded-full bg-brand-500" style={{ width: `${(page.visits / statistics.topPages[0].visits) * 100}%` }} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          {statistics.topPages.length === 0 ? (
+            <p className="mt-4 text-sm text-slate-500">{t(messages, "common.empty")}</p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {statistics.topPages.map((page) => (
+                <li key={page.path}>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono text-slate-600" dir="ltr">{page.path}</span>
+                    <span className="font-semibold text-slate-700">{page.visits}</span>
+                  </div>
+                  <div className="mt-1 h-1.5 rounded-full bg-slate-100">
+                    <div className="h-full rounded-full bg-brand-500" style={{ width: `${(page.visits / topPageMax) * 100}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.stats.perDepartment")}</h2>
-          <ul className="mt-4 space-y-3">
-            {statistics.perDepartment.map((item) => (
-              <li key={item.department}>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-700">{departmentName(item.department)}</span>
-                  <span className="font-semibold text-slate-700">{item.visits}</span>
-                </div>
-                <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      width: `${(item.visits / Math.max(...statistics.perDepartment.map((entry) => entry.visits))) * 100}%`,
-                      backgroundColor: data?.departments.find((dept) => dept.slug === item.department)?.accentColor || "#1d4ed8",
-                    }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
+          {statistics.perDepartment.length === 0 ? (
+            <p className="mt-4 text-sm text-slate-500">{t(messages, "common.empty")}</p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {statistics.perDepartment.map((item) => (
+                <li key={item.department}>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-700">{departmentName(item.department)}</span>
+                    <span className="font-semibold text-slate-700">{item.visits}</span>
+                  </div>
+                  <div className="mt-1 h-1.5 rounded-full bg-slate-100">
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width: `${(item.visits / perDepartmentMax) * 100}%`,
+                        backgroundColor: data?.departments?.find((dept) => dept.slug === item.department)?.accentColor || "#1d4ed8",
+                      }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </div>
     </>

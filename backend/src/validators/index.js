@@ -83,7 +83,7 @@ const departmentBase = z.object({
     .partial()
     .optional(),
   managerId: c.optionalObjectId,
-  order: z.coerce.number().int().min(1).max(6),
+  order: z.coerce.number().int().min(1).max(8),
 });
 
 const departmentCreate = departmentBase;
@@ -119,7 +119,7 @@ const careerBase = z.object({
   sector: c.localizedRequired(200),
   description: c.localizedString(10000).optional(),
   furtherStudies: c.localizedString(5000).optional(),
-  departments: z.array(c.objectId).max(6).optional(),
+  departments: z.array(c.objectId).max(8).optional(),
 });
 
 const careerCreate = careerBase;

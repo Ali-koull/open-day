@@ -59,9 +59,13 @@ export default function ProgramCard({ program, department, locale, messages, sho
           {localized(program.title, locale)}
         </Link>
       </h3>
-      <p className="mt-2 line-clamp-3 flex-1 ps-2 text-sm leading-relaxed text-slate-600">
-        {localized(program.objectives, locale)}
-      </p>
+      {localized(program.objectives, locale) ? (
+        <p className="mt-2 line-clamp-3 flex-1 ps-2 text-sm leading-relaxed text-slate-600">
+          {localized(program.objectives, locale)}
+        </p>
+      ) : (
+        <div className="flex-1" />
+      )}
 
       <div className="mt-4 flex items-center justify-between gap-3 ps-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">

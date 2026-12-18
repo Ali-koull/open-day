@@ -22,7 +22,7 @@ export default async function ContactPage({ params }) {
     { Icon: Phone, label: t(messages, "contact.phoneLabel"), value: faculty.contacts.phone, ltr: true },
     { Icon: Mail, label: t(messages, "contact.emailLabel"), value: faculty.contacts.email, ltr: true },
     { Icon: Clock, label: t(messages, "access.hoursTitle"), value: localized(faculty.access.hours, locale) },
-  ];
+  ].filter((item) => item.value);
 
   return (
     <>

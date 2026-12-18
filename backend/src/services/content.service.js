@@ -381,7 +381,7 @@ async function create(name, payload, user) {
   if (name === "departments") {
     if (user.role !== "admin") throw ApiError.forbidden("Only administrators can create departments.");
     const count = await Department.countDocuments();
-    if (count >= 6) throw ApiError.conflict("The faculty already has six departments.");
+    if (count >= 8) throw ApiError.conflict("The faculty already has eight departments.");
   }
   const data = await preparePayload(name, payload, user);
   data.status = "draft";

@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Clock, MapPin } from "lucide-react";
+import { CalendarClock, Clock, MapPin } from "lucide-react";
 import PageHeader from "@/components/layout/PageHeader";
 import ScheduleList from "@/components/events/ScheduleList";
 import Badge from "@/components/ui/Badge";
+import EmptyState from "@/components/ui/EmptyState";
 import { getDepartmentsData, getEventsData, getStandsData } from "@/lib/data";
 import { getMessages, localized, t } from "@/lib/i18n";
 
@@ -21,8 +22,10 @@ export default async function OpenDayPage({ params }) {
     getStandsData(),
   ]);
 
-  const days = Array.from(new Set(events.map((event) => event.date))).sort();
+  const publishedEvents = events.filter((event) => event.status === "published");
+  const days = Array.from(new Set(publishedEvents.map((event) => event.date).filter(Boolean))).sort();
   const departmentMap = new Map(departments.map((item) => [item.slug, item]));
+  const visibleStands = stands.filter((stand) => departmentMap.has(stand.department));
 
   return (
     <>
@@ -33,7 +36,9 @@ export default async function OpenDayPage({ params }) {
         title={t(messages, "openDay.title")}
         subtitle={t(messages, "openDay.subtitle")}
         breadcrumbs={[{ label: t(messages, "nav.openDay") }]}
-      />
+      >
+        <Badge tone="accent">{t(messages, "openDay.dateTbd")}</Badge>
+      </PageHeader>
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
         <section id="schedule" aria-labelledby="schedule-title">
@@ -41,13 +46,21 @@ export default async function OpenDayPage({ params }) {
             {t(messages, "openDay.schedule")}
           </h2>
           <div className="mt-4">
-            <ScheduleList
-              events={events}
-              departments={departments}
-              days={days}
-              locale={locale}
-              messages={messages}
-            />
+            {publishedEvents.length === 0 || days.length === 0 ? (
+              <EmptyState
+                icon={CalendarClock}
+                title={t(messages, "openDay.dateTbd")}
+                description={t(messages, "openDay.noSchedule")}
+              />
+            ) : (
+              <ScheduleList
+                events={publishedEvents}
+                departments={departments}
+                days={days}
+                locale={locale}
+                messages={messages}
+              />
+            )}
           </div>
         </section>
 
@@ -56,39 +69,46 @@ export default async function OpenDayPage({ params }) {
             {t(messages, "openDay.standsTitle")}
           </h2>
           <p className="mt-1 text-sm text-slate-600">{t(messages, "openDay.standsSubtitle")}</p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {stands.map((stand) => {
-              const department = departmentMap.get(stand.department);
-              if (!department) return null;
-              return (
-                <li
-                  key={stand.id}
-                  className="dept-scope rounded-2xl border border-slate-200 bg-white p-5"
-                  style={{ "--accent": department.accentColor }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <Link
-                      href={`/${locale}/departments/${department.slug}`}
-                      className="text-base font-bold text-brand-950 hover:text-[var(--accent)]"
-                    >
-                      {localized(department.name, locale)}
-                    </Link>
-                    <Badge tone="accent" style={{ "--accent": department.accentColor }}>
-                      {String.fromCharCode(65 + department.order - 1)}
-                    </Badge>
-                  </div>
-                  <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-slate-600">
-                    <MapPin aria-hidden="true" className="size-3.5" />
-                    {localized(stand.location, locale)}
-                  </p>
-                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500">
-                    <Clock aria-hidden="true" className="size-3.5" />
-                    <span dir="ltr">{stand.hours}</span>
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
+          {visibleStands.length === 0 ? (
+            <EmptyState
+              className="mt-5"
+              title={t(messages, "openDay.noStands")}
+              description={t(messages, "openDay.noStandsText")}
+            />
+          ) : (
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleStands.map((stand) => {
+                const department = departmentMap.get(stand.department);
+                return (
+                  <li
+                    key={stand.id}
+                    className="dept-scope rounded-2xl border border-slate-200 bg-white p-5"
+                    style={{ "--accent": department.accentColor }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        href={`/${locale}/departments/${department.slug}`}
+                        className="text-base font-bold text-brand-950 hover:text-[var(--accent)]"
+                      >
+                        {localized(department.name, locale)}
+                      </Link>
+                      <Badge tone="accent" style={{ "--accent": department.accentColor }}>
+                        {String.fromCharCode(65 + department.order - 1)}
+                      </Badge>
+                    </div>
+                    <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-slate-600">
+                      <MapPin aria-hidden="true" className="size-3.5" />
+                      {localized(stand.location, locale)}
+                    </p>
+                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500">
+                      <Clock aria-hidden="true" className="size-3.5" />
+                      <span dir="ltr">{stand.hours}</span>
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </section>
       </div>
     </>

@@ -15,11 +15,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
-  const program = await getProgramData(slug, locale);
+  const [program, messages] = await Promise.all([getProgramData(slug, locale), getMessages(locale)]);
   if (!program) return {};
   return {
     title: localized(program.title, locale),
-    description: localized(program.objectives, locale),
+    description: localized(program.objectives, locale) || t(messages, "programs.subtitle"),
   };
 }
 
@@ -31,6 +31,7 @@ export default async function ProgramDetailPage({ params }) {
 
   const department = departments.find((item) => item.slug === program.department);
 
+  const accessConditions = localized(program.accessConditions, locale);
   const sections = [
     { title: t(messages, "programs.objectives"), text: localized(program.objectives, locale) },
     { title: t(messages, "programs.skills"), text: localized(program.skills, locale) },
@@ -75,23 +76,41 @@ export default async function ProgramDetailPage({ params }) {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
           <div className="dept-scope space-y-8" style={{ "--accent": department?.accentColor || "#2551eb" }}>
-            <div className="prose-portal max-w-none text-slate-600">
-              {sections.map((section) => (
-                <section key={section.title}>
-                  <h2>{section.title}</h2>
-                  <p>{section.text}</p>
-                </section>
-              ))}
+            {sections.length || accessConditions ? (
+              <div className="prose-portal max-w-none text-slate-600">
+                {sections.map((section) => (
+                  <section key={section.title}>
+                    <h2>{section.title}</h2>
+                    <p>{section.text}</p>
+                  </section>
+                ))}
 
-              <h2>{t(messages, "programs.accessConditions")}</h2>
-              <p>{localized(program.accessConditions, locale)}</p>
-              <LastUpdatedBadge
-                date={program.accessUpdated || program.updatedAt}
-                locale={locale}
-                messages={messages}
-                sourceUrl={program.sourceUrl}
-              />
-            </div>
+                {accessConditions ? (
+                  <section>
+                    <h2>{t(messages, "programs.accessConditions")}</h2>
+                    <p>{accessConditions}</p>
+                  </section>
+                ) : null}
+                <LastUpdatedBadge
+                  date={program.accessUpdated || program.updatedAt}
+                  locale={locale}
+                  messages={messages}
+                  sourceUrl={program.sourceUrl}
+                />
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600">
+                  {t(messages, "programs.officialFallback")}
+                </p>
+                <LastUpdatedBadge
+                  date={program.accessUpdated || program.updatedAt}
+                  locale={locale}
+                  messages={messages}
+                  sourceUrl={program.sourceUrl}
+                />
+              </div>
+            )}
 
             <div className="flex flex-wrap gap-3">
               <CompareToggle slug={program.slug} messages={messages} />
@@ -116,7 +135,9 @@ export default async function ProgramDetailPage({ params }) {
                   className="mt-2 block rounded-xl border border-slate-200 p-4 hover:border-brand-300"
                 >
                   <p className="text-sm font-bold text-brand-950">{localized(department.name, locale)}</p>
-                  <p className="mt-1 text-xs text-slate-500">{localized(department.tagline, locale)}</p>
+                  {localized(department.tagline, locale) ? (
+                    <p className="mt-1 text-xs text-slate-500">{localized(department.tagline, locale)}</p>
+                  ) : null}
                   <p className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
                     {t(messages, "common.discover")}
                     <ArrowRight aria-hidden="true" className="size-3 rtl:rotate-180" />

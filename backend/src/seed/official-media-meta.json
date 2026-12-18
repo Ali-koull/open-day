@@ -1,0 +1,164 @@
+{
+  "/images/departments/informatique-card.jpg": {
+    "width": 1200,
+    "height": 799,
+    "size": 89132,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/informatique-cover.jpg": {
+    "width": 1600,
+    "height": 1065,
+    "size": 127737,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/mathematiques-card.jpg": {
+    "width": 1200,
+    "height": 850,
+    "size": 85164,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/mathematiques-cover.jpg": {
+    "width": 1600,
+    "height": 1133,
+    "size": 121174,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/tronc-commun-card.jpg": {
+    "width": 1200,
+    "height": 802,
+    "size": 114389,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/tronc-commun-cover.jpg": {
+    "width": 1600,
+    "height": 1069,
+    "size": 162047,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/physique-card.jpg": {
+    "width": 1200,
+    "height": 768,
+    "size": 145195,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/physique-cover.jpg": {
+    "width": 1600,
+    "height": 951,
+    "size": 89977,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/chimie-card.jpg": {
+    "width": 1200,
+    "height": 762,
+    "size": 70012,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/chimie-cover.jpg": {
+    "width": 1600,
+    "height": 1065,
+    "size": 95235,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/biologie-card.jpg": {
+    "width": 1200,
+    "height": 799,
+    "size": 70537,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/biologie-cover.jpg": {
+    "width": 1600,
+    "height": 1600,
+    "size": 149806,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/agronomie-card.jpg": {
+    "width": 1200,
+    "height": 830,
+    "size": 75432,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/agronomie-cover.jpg": {
+    "width": 1600,
+    "height": 1600,
+    "size": 126462,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/staps-card.jpg": {
+    "width": 1200,
+    "height": 782,
+    "size": 133659,
+    "mime": "image/jpeg"
+  },
+  "/images/departments/staps-cover.jpg": {
+    "width": 1600,
+    "height": 1042,
+    "size": 189153,
+    "mime": "image/jpeg"
+  },
+  "/images/news/calendrier.jpg": {
+    "width": 1200,
+    "height": 1697,
+    "size": 154671,
+    "mime": "image/jpeg"
+  },
+  "/images/news/mobilite.jpg": {
+    "width": 1200,
+    "height": 586,
+    "size": 127809,
+    "mime": "image/jpeg"
+  },
+  "/images/news/seminaire.jpg": {
+    "width": 1200,
+    "height": 1350,
+    "size": 194957,
+    "mime": "image/jpeg"
+  },
+  "/images/news/examens.jpg": {
+    "width": 1200,
+    "height": 848,
+    "size": 86153,
+    "mime": "image/jpeg"
+  },
+  "/images/news/ats.jpg": {
+    "width": 1200,
+    "height": 900,
+    "size": 217327,
+    "mime": "image/jpeg"
+  },
+  "/images/news/enseignants.jpg": {
+    "width": 1200,
+    "height": 900,
+    "size": 216495,
+    "mime": "image/jpeg"
+  },
+  "/images/news/etudiants.jpg": {
+    "width": 1200,
+    "height": 900,
+    "size": 241286,
+    "mime": "image/jpeg"
+  },
+  "/images/news/confia.jpg": {
+    "width": 1200,
+    "height": 675,
+    "size": 75980,
+    "mime": "image/jpeg"
+  },
+  "/images/campus/campus-hero.jpg": {
+    "width": 1600,
+    "height": 683,
+    "size": 167759,
+    "mime": "image/jpeg"
+  },
+  "/images/campus/campus-dean.jpg": {
+    "width": 900,
+    "height": 1356,
+    "size": 108824,
+    "mime": "image/jpeg"
+  },
+  "/brand/fs-mark.png": {
+    "width": 360,
+    "height": 360,
+    "size": 107947,
+    "mime": "image/png"
+  }
+}

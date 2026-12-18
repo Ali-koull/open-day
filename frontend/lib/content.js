@@ -9,17 +9,40 @@ const origin = (() => {
 })();
 
 const fallbackImages = {
-  department: "/images/dept-informatique.svg",
-  news: "/images/hero.svg",
-  faculty: "/images/building.svg",
+  logo: "/brand/fs-mark.png",
+  hero: "/images/campus/campus-hero.jpg",
+  faculty: "/images/campus/campus-dean.jpg",
+  news: "/images/news/calendrier.jpg",
+  campus: "/images/campus/campus-hero.jpg",
 };
+
+const officialDepartmentSlugs = new Set([
+  "informatique",
+  "mathematiques",
+  "tronc-commun",
+  "physique",
+  "chimie",
+  "biologie",
+  "agronomie",
+  "staps",
+]);
+
+function departmentImage(slug, kind = "card") {
+  return officialDepartmentSlugs.has(slug)
+    ? `/images/departments/${slug}-${kind}.jpg`
+    : fallbackImages.campus;
+}
 
 export function mediaUrl(value, fallback = "") {
   if (!value) return fallback;
   const url = typeof value === "string" ? value : value.url;
   if (!url) return fallback;
   if (/^(https?:)?\/\//i.test(url) || url.startsWith("data:")) return url;
-  return `${origin}${url.startsWith("/") ? url : `/${url}`}`;
+  // Local public assets (official seed images, brand assets) are served by the frontend.
+  if (!url.startsWith("/uploads/")) {
+    return url.startsWith("/") ? url : `/${url}`;
+  }
+  return `${origin}${url}`;
 }
 
 function joinLocalizedList(value) {
@@ -36,8 +59,11 @@ function durationLabel(duration) {
   if (!duration) return "";
   if (typeof duration === "string") return duration;
   if (!duration.value) return "";
-  const unit = duration.unit === "semesters" ? (duration.value === 1 ? "semester" : "semesters") : duration.value === 1 ? "year" : "years";
-  return `${duration.value} ${unit}`;
+  const value = Number(duration.value);
+  if (duration.unit === "semesters") {
+    return { fr: `${value} ${value === 1 ? "semestre" : "semestres"}`, ar: "", en: "" };
+  }
+  return { fr: `${value} ${value === 1 ? "an" : "ans"}`, ar: "", en: "" };
 }
 
 export function mapFaculty(remote) {
@@ -49,13 +75,13 @@ export function mapFaculty(remote) {
     mission: "",
     deanName: "",
     deanRole: "",
-    logo: mediaUrl(remote.logo, "/images/logo.svg"),
-    heroImage: mediaUrl(remote.heroImage, "/images/hero.svg"),
+    logo: mediaUrl(remote.logo, fallbackImages.logo),
+    heroImage: mediaUrl(remote.heroImage, fallbackImages.hero),
     buildingImage: mediaUrl(remote.buildingImage, fallbackImages.faculty),
     infrastructures: (remote.infrastructures || [])
       .map((item) => item.description || item.title)
       .filter(Boolean)
-      .join(" "),
+      .join(" · "),
     social: (remote.socialLinks || []).map((link) => ({
       label: link.platform,
       url: link.url,
@@ -66,15 +92,22 @@ export function mapFaculty(remote) {
 
 export function mapDepartment(remote) {
   if (!remote) return null;
+  const slug = remote.slug || "";
   const activities = remote.activities || [];
+  const contacts = remote.contacts || {};
   return {
     ...remote,
     status: "published",
-    cardImage: mediaUrl(remote.cardImage, fallbackImages.department),
-    coverImage: mediaUrl(remote.coverImage, fallbackImages.department),
+    cardImage: mediaUrl(remote.cardImage, departmentImage(slug, "card")),
+    coverImage: mediaUrl(remote.coverImage, departmentImage(slug, "cover")),
     organization: remote.studyOrganization || "",
     labs: activities.filter((item) => item.type === "lab").map((item) => item.title),
     activities: activities.filter((item) => item.type !== "lab").map((item) => item.title),
+    contacts: {
+      email: contacts.email || "",
+      phone: contacts.phone || "",
+      office: contacts.location || "",
+    },
     manager: "",
   };
 }
@@ -113,12 +146,13 @@ export function mapEvent(remote) {
 
 export function mapResource(remote) {
   if (!remote) return null;
+  const usageRights = [remote.rights?.holder, remote.rights?.license].filter(Boolean).join(" — ");
   return {
     ...remote,
     status: "published",
     department: remote.department?.slug || remote.department || null,
     url: remote.url || mediaUrl(remote.file),
-    usageRights: remote.rights?.holder || remote.rights?.license || "",
+    usageRights: usageRights || remote.rights?.notes || "",
     updatedAt: remote.updatedDate ? String(remote.updatedDate).slice(0, 10) : "",
   };
 }
@@ -130,33 +164,40 @@ export function mapNews(remote) {
     status: "published",
     coverImage: mediaUrl(remote.coverImage, fallbackImages.news),
     publishDate: remote.publishedAt ? String(remote.publishedAt).slice(0, 10) : "",
+    author: remote.author || "Site officiel de la Faculté des Sciences",
   };
 }
 
-export function mapQuestionnaire(remote) {
+export function mapQuestionnaire(remote, fallback = null) {
   if (!remote) return null;
+  // The public API omits scoring weights; re-attach the portal's fallback
+  // weights positionally (questions and options are both sorted by order).
+  const fallbackQuestions = fallback?.questions || [];
   return {
     id: "api-questionnaire",
-    title: {
+    title: fallback?.title || {
       fr: "Questionnaire d'aide à l'orientation",
       ar: "استبيان المساعدة على التوجيه",
       en: "Orientation helper questionnaire",
     },
-    intro: {
+    intro: fallback?.intro || {
       fr: "Répondez à quelques questions pour découvrir les départements et formations qui correspondent à vos centres d'intérêt.",
       ar: "أجب عن بعض الأسئلة لاكتشاف الأقسام والتكوينات التي تناسب اهتماماتك.",
       en: "Answer a few questions to discover the departments and programs that match your interests.",
     },
-    questions: (remote.questions || []).map((question) => ({
-      id: question.id,
-      type: question.type,
-      question: question.text,
-      options: (question.options || []).map((option) => ({
-        id: option.id,
-        label: option.label,
-        weights: {},
-      })),
-    })),
+    questions: (remote.questions || []).map((question, questionIndex) => {
+      const fallbackOptions = fallbackQuestions[questionIndex]?.options || [];
+      return {
+        id: question.id,
+        type: question.type,
+        question: question.text,
+        options: (question.options || []).map((option, optionIndex) => ({
+          id: option.id,
+          label: option.label,
+          weights: fallbackOptions[optionIndex]?.weights || {},
+        })),
+      };
+    }),
   };
 }
 

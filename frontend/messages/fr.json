@@ -144,11 +144,11 @@
   "home": {
     "heroBadge": "Faculté des Sciences · UMBB",
     "heroTitle": "Journée portes ouvertes",
-    "heroSubtitle": "Explorez les six départements de la Faculté, découvrez les formations et préparez votre avenir scientifique.",
+    "heroSubtitle": "Explorez les huit départements de la Faculté, découvrez les formations et préparez votre avenir scientifique.",
     "heroCta": "Explorer la Faculté",
     "heroSecondary": "Voir le programme",
     "hubEyebrow": "Notre Faculté",
-    "hubTitle": "Un bâtiment, six départements",
+    "hubTitle": "Un bâtiment, huit départements",
     "hubSubtitle": "Chaque département est relié à la Faculté. Choisissez le vôtre pour découvrir ses formations, ses laboratoires et ses débouchés.",
     "hubBuildingAlt": "Bâtiment de la Faculté des Sciences de l'UMBB",
     "facultyLabel": "Faculté des Sciences",
@@ -199,9 +199,9 @@
     "partnersTitle": "Partenaires"
   },
   "departments": {
-    "eyebrow": "Les six départements",
+    "eyebrow": "Les huit départements",
     "title": "Départements",
-    "subtitle": "Six départements complémentaires pour couvrir les grands domaines des sciences.",
+    "subtitle": "Huit départements complémentaires pour couvrir les grands domaines des sciences.",
     "programsTitle": "Formations du département",
     "careersTitle": "Débouchés et métiers",
     "organizationTitle": "Organisation des études",
@@ -235,6 +235,7 @@
     "documents": "Documents",
     "source": "Source officielle",
     "lastUpdated": "Dernière mise à jour",
+    "officialFallback": "La fiche détaillée de cette formation n'est pas encore publiée. Consultez la source officielle pour plus d'informations.",
     "notFound": "Formation introuvable",
     "notFoundText": "Cette formation n'existe pas ou n'est plus disponible.",
     "compareSelected": "Sélectionnées pour comparaison",
@@ -297,7 +298,11 @@
       "stand": "Stand",
       "other": "Autre"
     },
-    "featured": "À ne pas manquer"
+    "featured": "À ne pas manquer",
+    "dateTbd": "Date à confirmer",
+    "noSchedule": "Le programme de la journée sera publié dès que la date officielle sera annoncée.",
+    "noStands": "Stands à venir",
+    "noStandsText": "La liste des stands sera publiée avec le programme."
   },
   "access": {
     "eyebrow": "Informations pratiques",
