@@ -6,7 +6,7 @@ import { useAdmin } from "@/components/admin/AdminProvider";
 import { t } from "@/lib/i18n";
 
 const buttonClass =
-  "grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition-colors hover:border-brand-300 hover:text-brand-800";
+  "grid size-11 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-gold-400 hover:text-brand-950";
 
 export default function StatusActions({ collection, record, messages }) {
   const { isAdmin, user, setStatus } = useAdmin();
@@ -42,7 +42,7 @@ export default function StatusActions({ collection, record, messages }) {
             title={t(messages, "admin.approve")}
             aria-label={t(messages, "admin.approve")}
             onClick={() => change("published", "admin.approve")}
-            className={`${buttonClass} hover:border-emerald-300 hover:text-emerald-700`}
+            className={`${buttonClass} hover:border-gold-400 hover:bg-gold-50 hover:text-gold-700`}
           >
             <Check aria-hidden="true" className="size-3.5" />
           </button>
@@ -51,7 +51,7 @@ export default function StatusActions({ collection, record, messages }) {
             title={t(messages, "admin.reject")}
             aria-label={t(messages, "admin.reject")}
             onClick={() => change("draft", "admin.reject")}
-            className={`${buttonClass} hover:border-amber-300 hover:text-amber-700`}
+            className={`${buttonClass} hover:border-gold-400 hover:text-gold-700`}
           >
             <Undo2 aria-hidden="true" className="size-3.5" />
           </button>
@@ -63,7 +63,7 @@ export default function StatusActions({ collection, record, messages }) {
           title={t(messages, "common.archive")}
           aria-label={t(messages, "common.archive")}
           onClick={() => change("archived", "common.archive")}
-          className={`${buttonClass} hover:border-red-300 hover:text-red-600`}
+          className={`${buttonClass} hover:border-red-300 hover:bg-red-50 hover:text-red-700`}
         >
           <Archive aria-hidden="true" className="size-3.5" />
         </button>
@@ -74,7 +74,7 @@ export default function StatusActions({ collection, record, messages }) {
           title={t(messages, "common.publish")}
           aria-label={t(messages, "common.publish")}
           onClick={() => change("published", "common.publish")}
-          className={`${buttonClass} hover:border-emerald-300 hover:text-emerald-700`}
+          className={`${buttonClass} hover:border-gold-400 hover:bg-gold-50 hover:text-gold-700`}
         >
           <RotateCcw aria-hidden="true" className="size-3.5" />
         </button>

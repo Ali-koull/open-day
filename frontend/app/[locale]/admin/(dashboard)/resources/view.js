@@ -23,7 +23,7 @@ const emptyResource = (department) => ({
   url: "",
   department: department || "",
   usageRights: emptyLocalized(),
-  updatedAt: "2026-11-11",
+  updatedAt: new Date().toISOString().slice(0, 10),
   status: "draft",
 });
 
@@ -34,7 +34,7 @@ export default function ResourcesView({ locale, messages }) {
   const [draft, setDraft] = useState(() => emptyResource(user?.department));
   const [error, setError] = useState("");
 
-  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const rows = isAdmin
     ? data.resources
@@ -85,13 +85,13 @@ export default function ResourcesView({ locale, messages }) {
       label: t(messages, "admin.table.title"),
       render: (row) => (
         <div>
-          <p className="font-semibold text-slate-800">{localized(row.title, locale)}</p>
+          <p className="font-semibold text-ink">{localized(row.title, locale)}</p>
           <a
             href={row.url}
             target="_blank"
             rel="noopener noreferrer"
             dir="ltr"
-            className="inline-flex items-center gap-1 text-[11px] text-brand-600 hover:underline"
+            className="inline-flex items-center gap-1 text-[11px] text-gold-700 hover:text-brand-950 hover:underline"
           >
             <ExternalLink aria-hidden="true" className="size-3" />
             {row.url}
@@ -102,12 +102,12 @@ export default function ResourcesView({ locale, messages }) {
     {
       key: "type",
       label: t(messages, "admin.form.type"),
-      render: (row) => <span className="text-xs uppercase text-slate-500">{row.type}</span>,
+      render: (row) => <span className="text-xs uppercase text-muted">{row.type}</span>,
     },
     {
       key: "department",
       label: t(messages, "admin.table.department"),
-      render: (row) => <span className="text-xs text-slate-600">{departmentName(row.department)}</span>,
+      render: (row) => <span className="text-xs text-muted">{departmentName(row.department)}</span>,
     },
     {
       key: "status",
@@ -123,7 +123,7 @@ export default function ResourcesView({ locale, messages }) {
             type="button"
             onClick={() => startEdit(row)}
             aria-label={t(messages, "common.edit")}
-            className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-brand-300 hover:text-brand-800"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-gold-400 hover:text-brand-950"
           >
             <Pencil aria-hidden="true" className="size-3.5" />
           </button>
@@ -133,7 +133,7 @@ export default function ResourcesView({ locale, messages }) {
               type="button"
               onClick={() => onDelete(row)}
               aria-label={t(messages, "common.delete")}
-              className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-300 hover:text-red-600"
+              className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-red-300 hover:text-red-700"
             >
               <Trash2 aria-hidden="true" className="size-3.5" />
             </button>

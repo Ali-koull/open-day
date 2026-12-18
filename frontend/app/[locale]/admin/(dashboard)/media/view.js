@@ -74,7 +74,7 @@ export default function MediaView({ locale, messages }) {
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-gold-500 px-3 py-1.5 text-xs font-semibold text-brand-950 transition-colors hover:bg-gold-400"
             >
               <ImagePlus aria-hidden="true" className="size-3.5" />
               {t(messages, "common.create")}
@@ -85,26 +85,26 @@ export default function MediaView({ locale, messages }) {
 
       {uploads.length ? (
         <div className="mb-6">
-          <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+          <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
             {t(messages, "admin.form.coverImage")} · {uploads.length}
           </h2>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
             {uploads.map((asset) => (
-              <li key={asset.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <div className="relative aspect-[4/3] bg-slate-100">
+              <li key={asset.id} className="overflow-hidden rounded-xl border border-line bg-surface">
+                <div className="relative aspect-[4/3] bg-surface-muted">
                   {/* Object URLs are client-only previews. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={asset.src} alt="" className="absolute inset-0 size-full object-cover" />
                 </div>
                 <div className="p-2">
-                  <p className="truncate text-[11px] font-semibold text-slate-700">{asset.name}</p>
+                  <p className="truncate text-[11px] font-semibold text-ink">{asset.name}</p>
                   <div className="mt-1 flex items-center justify-between">
-                    <span className="text-[10px] text-slate-400">{asset.size}</span>
+                    <span className="text-[10px] text-muted/75">{asset.size}</span>
                     <button
                       type="button"
                       onClick={() => setUploads((current) => current.filter((item) => item.id !== asset.id))}
                       aria-label={t(messages, "common.delete")}
-                      className="text-slate-400 hover:text-red-600"
+                      className="text-muted/75 hover:text-red-600"
                     >
                       <Trash2 aria-hidden="true" className="size-3.5" />
                     </button>
@@ -116,13 +116,13 @@ export default function MediaView({ locale, messages }) {
         </div>
       ) : null}
 
-      <h2 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+      <h2 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted">
         {t(messages, "admin.media")} <Badge tone="neutral">{assets.length}</Badge>
       </h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {assets.map((asset) => (
-          <li key={asset.src} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="relative aspect-[4/3] bg-slate-100">
+          <li key={asset.src} className="overflow-hidden rounded-xl border border-line bg-surface">
+            <div className="relative aspect-[4/3] bg-surface-muted">
               <Image
                 src={asset.src}
                 alt={asset.alt}
@@ -133,12 +133,12 @@ export default function MediaView({ locale, messages }) {
               />
             </div>
             <div className="p-2.5">
-              <p className="truncate text-[11px] font-semibold text-slate-700" dir="ltr">{asset.name}</p>
-              <p className="mt-0.5 line-clamp-1 text-[10px] text-slate-400">{asset.alt}</p>
+              <p className="truncate text-[11px] font-semibold text-ink" dir="ltr">{asset.name}</p>
+              <p className="mt-0.5 line-clamp-1 text-[10px] text-muted/75">{asset.alt}</p>
               <button
                 type="button"
                 onClick={() => copy(asset.src)}
-                className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-brand-600 hover:text-brand-800"
+                className="mt-1.5 inline-flex min-h-11 items-center gap-1 text-[10px] font-semibold text-gold-700 transition-colors hover:text-brand-950"
               >
                 <Copy aria-hidden="true" className="size-3" />
                 {asset.src}

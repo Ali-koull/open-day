@@ -46,7 +46,7 @@ export default function NewsView({ locale, messages }) {
   const [draft, setDraft] = useState(emptyNews);
   const [errors, setErrors] = useState({});
 
-  if (!ready || !data) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const rows = data.news.slice().sort((a, b) => (b.publishDate || "").localeCompare(a.publishDate || ""));
   const update = (field) => (next) => setDraft((current) => ({ ...current, [field]: next }));
@@ -97,15 +97,15 @@ export default function NewsView({ locale, messages }) {
       label: t(messages, "admin.table.title"),
       render: (row) => (
         <div>
-          <p className="max-w-sm font-semibold text-slate-800">{localized(row.title, locale)}</p>
-          <p className="text-[11px] text-slate-400" dir="ltr">{row.slug}</p>
+          <p className="max-w-sm font-semibold text-ink">{localized(row.title, locale)}</p>
+          <p className="text-[11px] text-muted/75" dir="ltr">{row.slug}</p>
         </div>
       ),
     },
     {
       key: "publishDate",
       label: t(messages, "admin.form.publishDate"),
-      render: (row) => <span className="text-xs text-slate-600">{formatDate(row.publishDate, locale)}</span>,
+      render: (row) => <span className="text-xs text-muted">{formatDate(row.publishDate, locale)}</span>,
     },
     {
       key: "status",
@@ -121,7 +121,7 @@ export default function NewsView({ locale, messages }) {
             type="button"
             onClick={() => startEdit(row)}
             aria-label={t(messages, "common.edit")}
-            className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-brand-300 hover:text-brand-800"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-gold-400 hover:text-brand-950"
           >
             <Pencil aria-hidden="true" className="size-3.5" />
           </button>
@@ -131,7 +131,7 @@ export default function NewsView({ locale, messages }) {
               type="button"
               onClick={() => onDelete(row)}
               aria-label={t(messages, "common.delete")}
-              className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-300 hover:text-red-600"
+              className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-red-300 hover:text-red-700"
             >
               <Trash2 aria-hidden="true" className="size-3.5" />
             </button>

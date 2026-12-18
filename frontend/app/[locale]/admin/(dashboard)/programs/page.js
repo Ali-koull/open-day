@@ -8,7 +8,7 @@ export default async function AdminProgramsPage({ params }) {
   const { locale } = await params;
   const messages = getMessages(locale);
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-white" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-surface" />}>
       <ProgramsView locale={locale} messages={messages} />
     </Suspense>
   );

@@ -40,7 +40,7 @@ export default function EventsView({ locale, messages }) {
   const [draft, setDraft] = useState(() => emptyEvent(user?.department));
   const [errors, setErrors] = useState({});
 
-  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const rows = (isAdmin
     ? data.events
@@ -104,8 +104,8 @@ export default function EventsView({ locale, messages }) {
       label: t(messages, "admin.table.title"),
       render: (row) => (
         <div>
-          <p className="font-semibold text-slate-800">{localized(row.title, locale)}</p>
-          <p className="text-[11px] text-slate-400">
+          <p className="font-semibold text-ink">{localized(row.title, locale)}</p>
+          <p className="text-[11px] text-muted/75">
             {t(messages, `openDay.eventTypes.${row.type}`)}
             {row.featured ? ` · ${t(messages, "openDay.featured")}` : ""}
           </p>
@@ -116,10 +116,10 @@ export default function EventsView({ locale, messages }) {
       key: "date",
       label: t(messages, "admin.form.date"),
       render: (row) => (
-        <span className="text-xs text-slate-600">
+        <span className="text-xs text-muted">
           {formatDate(row.date, locale)}
           <br />
-          <span dir="ltr" className="text-[11px] text-slate-400">
+          <span dir="ltr" className="text-[11px] text-muted/75">
             {row.startTime} – {row.endTime}
           </span>
         </span>
@@ -128,7 +128,7 @@ export default function EventsView({ locale, messages }) {
     {
       key: "department",
       label: t(messages, "admin.table.department"),
-      render: (row) => <span className="text-xs text-slate-600">{departmentName(row.department)}</span>,
+      render: (row) => <span className="text-xs text-muted">{departmentName(row.department)}</span>,
     },
     {
       key: "status",
@@ -144,7 +144,7 @@ export default function EventsView({ locale, messages }) {
             type="button"
             onClick={() => startEdit(row)}
             aria-label={t(messages, "common.edit")}
-            className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-brand-300 hover:text-brand-800"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-gold-400 hover:text-brand-950"
           >
             <Pencil aria-hidden="true" className="size-3.5" />
           </button>
@@ -154,7 +154,7 @@ export default function EventsView({ locale, messages }) {
               type="button"
               onClick={() => onDelete(row)}
               aria-label={t(messages, "common.delete")}
-              className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-300 hover:text-red-600"
+              className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-red-300 hover:text-red-700"
             >
               <Trash2 aria-hidden="true" className="size-3.5" />
             </button>
@@ -246,12 +246,12 @@ export default function EventsView({ locale, messages }) {
           </div>
           <LocalizedField id="event-location" label={t(messages, "admin.form.location")} value={draft.location} onChange={update("location")} error={errors.locationFr} />
           <LocalizedField id="event-description" label={t(messages, "admin.form.description")} value={draft.description} onChange={update("description")} multiline error={errors.descriptionFr} />
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+          <label className="flex items-center gap-2 text-sm font-semibold text-ink">
             <input
               type="checkbox"
               checked={Boolean(draft.featured)}
               onChange={(event) => update("featured")(event.target.checked)}
-              className="size-4 rounded border-slate-300"
+              className="size-4 rounded border-line"
             />
             {t(messages, "openDay.featured")}
           </label>

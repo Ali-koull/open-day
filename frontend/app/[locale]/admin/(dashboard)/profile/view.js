@@ -16,7 +16,7 @@ export default function ProfileView({ locale, messages }) {
   const [passwords, setPasswords] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
   const [errors, setErrors] = useState({});
 
-  if (!ready || !user) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !user) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const value = info || { name: user.name, email: user.email };
   const update = (field) => (event) => setInfo({ ...value, [field]: event.target.value });
@@ -60,7 +60,7 @@ export default function ProfileView({ locale, messages }) {
       <AdminPageHeader title={t(messages, "admin.profile.title")} subtitle={t(messages, "admin.profile.subtitle")} />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.profile.title")}</h2>
           <div className="mt-4 space-y-4">
             <Field id="profile-name" label={t(messages, "admin.profile.name")} error={errors.name}>
@@ -69,8 +69,8 @@ export default function ProfileView({ locale, messages }) {
             <Field id="profile-email" label={t(messages, "admin.profile.email")} error={errors.email}>
               <input id="profile-email" type="email" dir="ltr" value={value.email} onChange={update("email")} className={inputClass(errors.email)} />
             </Field>
-            <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-500">
-              <p className="font-semibold text-slate-700">
+            <div className="rounded-xl bg-ivory p-3 text-xs text-muted">
+              <p className="font-semibold text-ink">
                 {t(messages, "admin.users.role")} :{" "}
                 {user.role === "admin" ? t(messages, "admin.roleAdmin") : t(messages, "admin.roleManager")}
               </p>
@@ -83,7 +83,7 @@ export default function ProfileView({ locale, messages }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.profile.changePassword")}</h2>
           <div className="mt-4 space-y-4">
             <Field id="profile-current" label={t(messages, "admin.profile.currentPassword")} error={errors.currentPassword}>

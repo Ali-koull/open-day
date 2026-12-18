@@ -45,14 +45,14 @@ export default function ProgramEditor({ locale, messages, programId }) {
   const [errors, setErrors] = useState({});
 
   if (!ready || !data || !user) {
-    return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+    return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
   }
 
   if (programId && !existing) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-        <p className="text-sm font-semibold text-slate-700">{t(messages, "programs.notFound")}</p>
-        <Link href={`/${locale}/admin/programs`} className="mt-3 inline-block text-sm font-semibold text-brand-700">
+      <div className="rounded-2xl border border-line bg-surface p-8 text-center">
+        <p className="text-sm font-semibold text-ink">{t(messages, "programs.notFound")}</p>
+        <Link href={`/${locale}/admin/programs`} className="mt-3 inline-block text-sm font-semibold text-gold-700">
           {t(messages, "common.back")}
         </Link>
       </div>
@@ -123,7 +123,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
     <>
       <Link
         href={`/${locale}/admin/programs`}
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-brand-800"
+        className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted hover:text-brand-950"
       >
         <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
         {t(messages, "admin.programs")}
@@ -159,7 +159,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
       />
 
       <div className="space-y-5">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <LocalizedField
@@ -230,7 +230,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="mb-4 text-sm font-extrabold text-brand-950">{t(messages, "common.objectives")}</h2>
           <div className="space-y-4">
             <LocalizedField id="program-objectives" label={t(messages, "programs.objectives")} value={value.objectives} onChange={update("objectives")} multiline error={errors.objectivesFr} />
@@ -253,8 +253,8 @@ export default function ProgramEditor({ locale, messages, programId }) {
                             : [...(value.careers || []), career.id],
                         )
                       }
-                      className={`rounded-full border px-3 py-1 text-xs font-semibold ${
-                        active ? "border-brand-700 bg-brand-50 text-brand-800" : "border-slate-300 text-slate-600"
+                      className={`inline-flex min-h-11 items-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                        active ? "border-gold-500 bg-gold-50 text-brand-950" : "border-line text-muted hover:border-gold-400"
                       }`}
                     >
                       {career.title?.fr || career.title?.en || career.title}
@@ -267,7 +267,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="mb-4 text-sm font-extrabold text-brand-950">{t(messages, "admin.form.sourceUrl")}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="program-access-updated" label={t(messages, "admin.form.accessUpdated")}>

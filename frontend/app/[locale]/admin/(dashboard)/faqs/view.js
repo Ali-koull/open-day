@@ -31,7 +31,7 @@ export default function FaqsView({ locale, messages }) {
   const [draft, setDraft] = useState(emptyFaq);
   const [errors, setErrors] = useState({});
 
-  if (!ready || !data) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const rows = data.faqs.slice().sort((a, b) => a.order - b.order);
   const update = (field) => (next) => setDraft((current) => ({ ...current, [field]: next }));
@@ -77,19 +77,19 @@ export default function FaqsView({ locale, messages }) {
     {
       key: "question",
       label: t(messages, "admin.form.question"),
-      render: (row) => <p className="max-w-md font-semibold text-slate-800">{localized(row.question, locale)}</p>,
+      render: (row) => <p className="max-w-md font-semibold text-ink">{localized(row.question, locale)}</p>,
     },
     {
       key: "category",
       label: t(messages, "admin.form.category"),
       render: (row) => (
-        <span className="text-xs text-slate-600">{t(messages, `faq.categories.${row.category}`)}</span>
+        <span className="text-xs text-muted">{t(messages, `faq.categories.${row.category}`)}</span>
       ),
     },
     {
       key: "order",
       label: t(messages, "admin.form.order"),
-      render: (row) => <span className="text-xs text-slate-500">{row.order}</span>,
+      render: (row) => <span className="text-xs text-muted">{row.order}</span>,
     },
     {
       key: "status",
@@ -105,7 +105,7 @@ export default function FaqsView({ locale, messages }) {
             type="button"
             onClick={() => startEdit(row)}
             aria-label={t(messages, "common.edit")}
-            className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-brand-300 hover:text-brand-800"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-gold-400 hover:text-brand-950"
           >
             <Pencil aria-hidden="true" className="size-3.5" />
           </button>
@@ -115,7 +115,7 @@ export default function FaqsView({ locale, messages }) {
               type="button"
               onClick={() => onDelete(row)}
               aria-label={t(messages, "common.delete")}
-              className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-300 hover:text-red-600"
+              className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-red-300 hover:text-red-700"
             >
               <Trash2 aria-hidden="true" className="size-3.5" />
             </button>

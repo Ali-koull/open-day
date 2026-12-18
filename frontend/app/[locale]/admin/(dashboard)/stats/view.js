@@ -51,8 +51,8 @@ export default function StatsView({ locale, messages }) {
     ...(statistics.totals?.devices || {}),
   };
   const deviceItems = [
-    { key: "desktop", label: t(messages, "admin.stats.desktop"), value: devices.desktop, color: "bg-brand-700" },
-    { key: "mobile", label: t(messages, "admin.stats.mobile"), value: devices.mobile, color: "bg-brand-500" },
+    { key: "desktop", label: t(messages, "admin.stats.desktop"), value: devices.desktop, color: "bg-brand-900" },
+    { key: "mobile", label: t(messages, "admin.stats.mobile"), value: devices.mobile, color: "bg-gold-500" },
     { key: "tablet", label: t(messages, "admin.stats.tablet"), value: devices.tablet, color: "bg-brand-300" },
   ];
   const topPageMax = Math.max(...statistics.topPages.map((page) => page.visits), 1);
@@ -65,7 +65,7 @@ export default function StatsView({ locale, messages }) {
         subtitle={t(messages, "admin.dashboard")}
         actions={
           <>
-            <div className="inline-flex overflow-hidden rounded-lg border border-slate-300 bg-white">
+            <div className="inline-flex overflow-hidden rounded-lg border border-line bg-surface">
               {ranges.map((item) => (
                 <button
                   key={item.key}
@@ -73,8 +73,10 @@ export default function StatsView({ locale, messages }) {
                   onClick={() => setRange(item.key)}
                   aria-pressed={range === item.key}
                   className={cn(
-                    "px-2.5 py-1.5 text-xs font-semibold",
-                    range === item.key ? "bg-brand-700 text-white" : "text-slate-600 hover:bg-slate-50",
+                    "inline-flex min-h-11 items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors",
+                    range === item.key
+                      ? "focus-on-gold bg-gold-500 text-brand-950"
+                      : "text-muted hover:bg-ivory hover:text-brand-950",
                   )}
                 >
                   {t(messages, `admin.stats.${item.key}`)}
@@ -102,21 +104,21 @@ export default function StatsView({ locale, messages }) {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.stats.visitsPerDay")}</h2>
           {daily.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-500">{t(messages, "common.empty")}</p>
+            <p className="mt-4 text-sm text-muted">{t(messages, "common.empty")}</p>
           ) : (
             <div className="mt-5 flex h-56 items-end gap-2" role="img" aria-label={t(messages, "admin.stats.visitsPerDay")}>
               {daily.map((item) => (
                 <div key={item.date} className="flex flex-1 flex-col items-center gap-1.5">
-                  <span className="text-[10px] font-semibold text-slate-500">{item.visits}</span>
+                  <span className="text-[10px] font-semibold text-muted">{item.visits}</span>
                   <div
-                    className="w-full rounded-t-md bg-brand-600/85 transition-all"
+                    className="w-full rounded-t-md bg-gold-500/80 transition-all"
                     style={{ height: `${Math.max(6, (item.visits / maxVisits) * 100)}%` }}
                     title={`${item.date}: ${item.visits}`}
                   />
-                  <span className="text-[10px] text-slate-400" dir="ltr">
+                  <span className="text-[10px] text-muted/75" dir="ltr">
                     {formatDate(item.date, locale).slice(0, 6)}
                   </span>
                 </div>
@@ -125,7 +127,7 @@ export default function StatsView({ locale, messages }) {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.stats.devices")}</h2>
           <div className="mt-4 flex h-3 overflow-hidden rounded-full">
             {deviceItems.map((item) => (
@@ -135,11 +137,11 @@ export default function StatsView({ locale, messages }) {
           <ul className="mt-4 space-y-2">
             {deviceItems.map((item) => (
               <li key={item.key} className="flex items-center justify-between text-sm">
-                <span className="flex items-center gap-2 text-slate-600">
+                <span className="flex items-center gap-2 text-muted">
                   <span className={cn("size-2.5 rounded-full", item.color)} />
                   {item.label}
                 </span>
-                <span className="font-semibold text-slate-800">{item.value}%</span>
+                <span className="font-semibold text-ink">{item.value}%</span>
               </li>
             ))}
           </ul>
@@ -147,20 +149,20 @@ export default function StatsView({ locale, messages }) {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.stats.topPages")}</h2>
           {statistics.topPages.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-500">{t(messages, "common.empty")}</p>
+            <p className="mt-4 text-sm text-muted">{t(messages, "common.empty")}</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {statistics.topPages.map((page) => (
                 <li key={page.path}>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-slate-600" dir="ltr">{page.path}</span>
-                    <span className="font-semibold text-slate-700">{page.visits}</span>
+                    <span className="font-mono text-muted" dir="ltr">{page.path}</span>
+                    <span className="font-semibold text-ink">{page.visits}</span>
                   </div>
-                  <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-brand-500" style={{ width: `${(page.visits / topPageMax) * 100}%` }} />
+                  <div className="mt-1 h-1.5 rounded-full bg-surface-muted">
+                    <div className="h-full rounded-full bg-gold-500" style={{ width: `${(page.visits / topPageMax) * 100}%` }} />
                   </div>
                 </li>
               ))}
@@ -168,19 +170,19 @@ export default function StatsView({ locale, messages }) {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.stats.perDepartment")}</h2>
           {statistics.perDepartment.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-500">{t(messages, "common.empty")}</p>
+            <p className="mt-4 text-sm text-muted">{t(messages, "common.empty")}</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {statistics.perDepartment.map((item) => (
                 <li key={item.department}>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-700">{departmentName(item.department)}</span>
-                    <span className="font-semibold text-slate-700">{item.visits}</span>
+                    <span className="text-ink">{departmentName(item.department)}</span>
+                    <span className="font-semibold text-ink">{item.visits}</span>
                   </div>
-                  <div className="mt-1 h-1.5 rounded-full bg-slate-100">
+                  <div className="mt-1 h-1.5 rounded-full bg-surface-muted">
                     <div
                       className="h-full rounded-full"
                       style={{
@@ -201,13 +203,13 @@ export default function StatsView({ locale, messages }) {
 
 function StatCard({ icon: Icon, label, value, hint }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <span className="grid size-9 place-items-center rounded-lg bg-brand-50 text-brand-700">
+    <div className="rounded-2xl border border-line bg-surface p-5">
+      <span className="grid size-11 place-items-center rounded-xl border border-gold-200 bg-gold-50 text-gold-700">
         <Icon aria-hidden="true" className="size-4" />
       </span>
       <p className="mt-3 text-2xl font-extrabold text-brand-950">{value}</p>
-      <p className="text-xs text-slate-500">{label}</p>
-      {hint ? <p className="mt-1 text-[11px] font-semibold text-emerald-600">{hint}</p> : null}
+      <p className="text-xs text-muted">{label}</p>
+      {hint ? <p className="mt-1 text-[11px] font-semibold text-gold-700">{hint}</p> : null}
     </div>
   );
 }

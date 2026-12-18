@@ -49,7 +49,7 @@ export default function AdminShell({ locale, messages, children }) {
   }, [pathname]);
 
   if (!ready) {
-    return <div className="min-h-screen bg-slate-100" />;
+    return <div className="min-h-screen bg-ivory" />;
   }
   if (!user || !data) return null;
 
@@ -106,26 +106,28 @@ export default function AdminShell({ locale, messages, children }) {
   const isActive = (href) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <div className="min-h-screen bg-slate-100 lg:flex">
+    <div className="min-h-screen bg-ivory lg:flex">
       <aside
         className={cn(
-          "fixed inset-y-0 start-0 z-40 flex w-72 flex-col border-e border-slate-200 bg-white transition-transform lg:static lg:translate-x-0",
+          "fixed inset-y-0 start-0 z-40 flex w-72 flex-col border-e border-line bg-surface transition-transform lg:static lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full rtl:translate-x-full lg:rtl:translate-x-0",
         )}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-4">
-          <Link href={`/${locale}/admin`} className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand-700 text-sm font-black text-white">OD</span>
+        <div className="flex items-center justify-between border-b border-line px-4 py-4">
+          <Link href={`/${locale}/admin`} className="flex min-h-11 items-center gap-2.5">
+            <span className="grid size-11 place-items-center rounded-xl bg-brand-950 font-serif text-sm font-bold text-gold-300">
+              OD
+            </span>
             <span>
-              <span className="block text-sm font-extrabold text-brand-950">{t(messages, "admin.title")}</span>
-              <span className="block text-[11px] text-slate-500">UMBB · {t(messages, "meta.faculty")}</span>
+              <span className="block font-serif text-base font-bold text-brand-950">{t(messages, "admin.title")}</span>
+              <span className="block text-[11px] text-muted">UMBB · {t(messages, "meta.faculty")}</span>
             </span>
           </Link>
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label={t(messages, "common.close")}
-            className="grid size-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 lg:hidden"
+            className="grid size-11 place-items-center rounded-lg text-muted transition-colors hover:bg-ivory hover:text-ink lg:hidden"
           >
             <X aria-hidden="true" className="size-4" />
           </button>
@@ -134,7 +136,7 @@ export default function AdminShell({ locale, messages, children }) {
         <nav aria-label={t(messages, "admin.title")} className="flex-1 overflow-y-auto px-3 py-4">
           {groups.map((group) => (
             <div key={group.label} className="mb-5">
-              <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-gold-700 rtl:tracking-normal rtl:normal-case">
                 {group.label}
               </p>
               <ul className="space-y-0.5">
@@ -143,16 +145,16 @@ export default function AdminShell({ locale, messages, children }) {
                     <Link
                       href={item.href}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                        "flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                         isActive(item.href)
-                          ? "bg-brand-50 text-brand-900"
-                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
+                          ? "bg-gold-50 font-semibold text-brand-950"
+                          : "text-muted hover:bg-ivory hover:text-brand-950",
                       )}
                     >
                       <item.icon aria-hidden="true" className="size-4 shrink-0" />
                       <span className="flex-1 truncate">{item.label}</span>
                       {item.badge ? (
-                        <span className="rounded-full bg-brand-700 px-1.5 text-[10px] font-bold leading-5 text-white">
+                        <span className="rounded-full bg-brand-900 px-1.5 text-[10px] font-bold leading-5 text-white">
                           {item.badge}
                         </span>
                       ) : null}
@@ -164,23 +166,23 @@ export default function AdminShell({ locale, messages, children }) {
           ))}
         </nav>
 
-        <div className="space-y-2 border-t border-slate-200 p-3">
-          <div className="rounded-xl bg-slate-50 px-3 py-2">
-            <p className="truncate text-xs font-bold text-slate-800">{user.name}</p>
-            <p className="truncate text-[11px] text-slate-500">
+        <div className="space-y-1.5 border-t border-line p-3">
+          <div className="rounded-xl border border-line bg-ivory px-3 py-2">
+            <p className="truncate text-xs font-bold text-ink">{user.name}</p>
+            <p className="truncate text-[11px] text-muted">
               {isAdmin ? t(messages, "admin.roleAdmin") : t(messages, "admin.roleManager")}
               {user.department ? ` · ${user.department}` : ""}
             </p>
           </div>
-          <div className="flex items-center justify-between gap-2 px-2.5 py-1">
-            <span className="text-xs font-semibold text-slate-600">
+          <div className="flex min-h-11 items-center justify-between gap-2 px-2.5">
+            <span className="text-xs font-semibold text-muted">
               {t(messages, "common.language")}
             </span>
             <LanguageSwitcher locale={locale} label={t(messages, "common.language")} compact />
           </div>
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            className="flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-xs font-semibold text-muted transition-colors hover:bg-ivory hover:text-brand-950"
           >
             <ExternalLink aria-hidden="true" className="size-3.5" />
             {t(messages, "admin.backToSite")}
@@ -191,7 +193,7 @@ export default function AdminShell({ locale, messages, children }) {
               await logout();
               router.push(`/${locale}/admin/login`);
             }}
-            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+            className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50"
           >
             <LogOut aria-hidden="true" className="size-3.5 rtl:rotate-180" />
             {t(messages, "admin.logout")}
@@ -204,21 +206,21 @@ export default function AdminShell({ locale, messages, children }) {
           type="button"
           aria-label={t(messages, "common.close")}
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-30 bg-slate-950/40 lg:hidden"
+          className="fixed inset-0 z-30 bg-brand-950/50 lg:hidden"
         />
       ) : null}
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-surface/95 px-4 py-2 backdrop-blur lg:hidden">
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label={t(messages, "common.menu")}
-            className="grid size-9 place-items-center rounded-lg border border-slate-200 text-slate-600"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-gold-400 hover:text-brand-950"
           >
             <Menu aria-hidden="true" className="size-5" />
           </button>
-          <span className="text-sm font-extrabold text-brand-950">{t(messages, "admin.title")}</span>
+          <span className="font-serif text-base font-bold text-brand-950">{t(messages, "admin.title")}</span>
         </header>
         <div className="p-4 sm:p-6 lg:p-8">{children}</div>
       </div>

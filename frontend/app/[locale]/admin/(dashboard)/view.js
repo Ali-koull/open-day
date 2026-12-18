@@ -21,7 +21,7 @@ export default function DashboardView({ locale, messages }) {
   const { ready, user, data, isAdmin } = useAdmin();
 
   if (!ready || !data || !user) {
-    return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+    return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
   }
 
   const scope = (items, key = "department") =>
@@ -74,37 +74,37 @@ export default function DashboardView({ locale, messages }) {
           <Link
             key={card.label}
             href={card.href}
-            className="group rounded-2xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md"
+            className="group rounded-2xl border border-line bg-surface p-5 transition-shadow hover:shadow-md"
           >
             <div className="flex items-start justify-between">
-              <span className="grid size-9 place-items-center rounded-lg bg-brand-50 text-brand-700">
+              <span className="grid size-11 place-items-center rounded-xl border border-gold-200 bg-gold-50 text-gold-700">
                 <card.icon aria-hidden="true" className="size-4" />
               </span>
-              <ArrowUpRight aria-hidden="true" className="size-4 text-slate-300 group-hover:text-brand-600" />
+              <ArrowUpRight aria-hidden="true" className="size-4 text-muted/60 group-hover:text-gold-700" />
             </div>
             <p className="mt-4 text-2xl font-extrabold text-brand-950">{card.value}</p>
-            <p className="text-xs font-medium text-slate-500">{card.label}</p>
+            <p className="text-xs font-medium text-muted">{card.label}</p>
           </Link>
         ))}
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.pendingReviews")}</h2>
             <Badge tone="warning">{pending.length}</Badge>
           </div>
           {pending.length === 0 ? (
-            <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-500">{t(messages, "admin.noPending")}</p>
+            <p className="mt-4 rounded-xl bg-ivory p-4 text-sm text-muted">{t(messages, "admin.noPending")}</p>
           ) : (
-            <ul className="mt-3 divide-y divide-slate-100">
+            <ul className="mt-3 divide-y divide-line/70">
               {pending.slice(0, 6).map((item) => (
                 <li key={`${item.collection}-${item.id}`} className="flex items-center justify-between gap-3 py-2.5">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-800">
+                    <p className="truncate text-sm font-semibold text-ink">
                       {localized(item.title, locale)}
                     </p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-muted/75">
                       {t(messages, `admin.${item.collection === "programs" ? "programs" : item.collection}`)} ·{" "}
                       {formatDate(item.updatedAt || item.publishDate, locale)}
                     </p>
@@ -116,14 +116,14 @@ export default function DashboardView({ locale, messages }) {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.quickActions")}</h2>
           <div className="mt-3 space-y-2">
             {quickActions.map((action) => (
               <Link
                 key={action.label}
                 href={action.href}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:border-brand-300 hover:text-brand-800"
+                className="flex min-h-11 items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-gold-400 hover:text-brand-950"
               >
                 <action.icon aria-hidden="true" className="size-4" />
                 {action.label}
@@ -133,18 +133,18 @@ export default function DashboardView({ locale, messages }) {
         </section>
       </div>
 
-      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
         <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.recentActivity")}</h2>
-        <ul className="mt-3 divide-y divide-slate-100">
+        <ul className="mt-3 divide-y divide-line/70">
           {data.audit.slice(0, 6).map((entry) => (
             <li key={entry.id} className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <p className="truncate text-sm text-slate-700">
+                <p className="truncate text-sm text-ink">
                   <span className="font-semibold">{entry.user}</span> · {entry.action} ·{" "}
-                  <span className="text-slate-500">{entry.resource}</span>
+                  <span className="text-muted">{entry.resource}</span>
                 </p>
               </div>
-              <span className="shrink-0 text-[11px] text-slate-400">{formatDate(entry.date, locale)}</span>
+              <span className="shrink-0 text-[11px] text-muted/75">{formatDate(entry.date, locale)}</span>
             </li>
           ))}
         </ul>

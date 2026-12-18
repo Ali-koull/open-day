@@ -16,7 +16,7 @@ export default function FacultyView({ locale, messages }) {
   const [form, setForm] = useState(null);
   const [errors, setErrors] = useState({});
 
-  if (!ready || !data || !data.faculty) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data || !data.faculty) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const value = form || data.faculty;
   const update = (field) => (next) => setForm({ ...value, [field]: next });
@@ -63,7 +63,7 @@ export default function FacultyView({ locale, messages }) {
       />
 
       <div className="space-y-5">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <div className="space-y-4">
             <LocalizedField id="faculty-name" label={t(messages, "common.name")} value={value.name} onChange={update("name")} required error={errors.nameFr} />
             <LocalizedField id="faculty-university" label={t(messages, "meta.university")} value={value.university} onChange={update("university")} />
@@ -73,7 +73,7 @@ export default function FacultyView({ locale, messages }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="mb-4 text-sm font-extrabold text-brand-950">{t(messages, "home.deanTitle")}</h2>
           <div className="space-y-4">
             <Field id="faculty-dean-name" label={t(messages, "admin.form.title")}>
@@ -90,7 +90,7 @@ export default function FacultyView({ locale, messages }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="mb-4 text-sm font-extrabold text-brand-950">{t(messages, "common.contacts")}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="faculty-email" label={t(messages, "common.email")} error={errors.email}>
@@ -119,7 +119,7 @@ export default function FacultyView({ locale, messages }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="mb-4 text-sm font-extrabold text-brand-950">{t(messages, "nav.access")}</h2>
           <div className="space-y-4">
             <LocalizedField id="faculty-transport" label={t(messages, "access.transportTitle")} value={value.access.transport} onChange={updateAccess("transport")} multiline rows={2} />

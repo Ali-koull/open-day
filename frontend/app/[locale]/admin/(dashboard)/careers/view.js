@@ -29,7 +29,7 @@ export default function CareersView({ locale, messages }) {
   const [draft, setDraft] = useState(emptyCareer);
   const [error, setError] = useState("");
 
-  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const rows = isAdmin
     ? data.careers
@@ -91,8 +91,8 @@ export default function CareersView({ locale, messages }) {
       label: t(messages, "admin.table.title"),
       render: (row) => (
         <div>
-          <p className="font-semibold text-slate-800">{localized(row.title, locale)}</p>
-          <p className="text-[11px] text-slate-400">{localized(row.sector, locale)}</p>
+          <p className="font-semibold text-ink">{localized(row.title, locale)}</p>
+          <p className="text-[11px] text-muted/75">{localized(row.sector, locale)}</p>
         </div>
       ),
     },
@@ -102,7 +102,7 @@ export default function CareersView({ locale, messages }) {
       render: (row) => (
         <div className="flex flex-wrap gap-1">
           {row.departments.map((slug) => (
-            <span key={slug} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+            <span key={slug} className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] text-muted">
               {departmentName(slug)}
             </span>
           ))}
@@ -118,7 +118,7 @@ export default function CareersView({ locale, messages }) {
             type="button"
             onClick={() => startEdit(row)}
             aria-label={t(messages, "common.edit")}
-            className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-brand-300 hover:text-brand-800"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-gold-400 hover:text-brand-950"
           >
             <Pencil aria-hidden="true" className="size-3.5" />
           </button>
@@ -127,7 +127,7 @@ export default function CareersView({ locale, messages }) {
               type="button"
               onClick={() => onDelete(row)}
               aria-label={t(messages, "common.delete")}
-              className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-300 hover:text-red-600"
+              className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-red-300 hover:text-red-700"
             >
               <Trash2 aria-hidden="true" className="size-3.5" />
             </button>
@@ -185,8 +185,8 @@ export default function CareersView({ locale, messages }) {
                     onClick={() => toggleDepartment(department.slug)}
                     aria-pressed={active}
                     className={cn(
-                      "rounded-full border px-3 py-1 text-xs font-semibold",
-                      active ? "border-brand-700 bg-brand-50 text-brand-800" : "border-slate-300 text-slate-600",
+                      "inline-flex min-h-11 items-center rounded-full border px-3 py-1 text-xs font-semibold",
+                      active ? "border-gold-500 bg-gold-50 text-brand-950" : "border-line text-muted",
                     )}
                   >
                     {localized(department.name, locale)}

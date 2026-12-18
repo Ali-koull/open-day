@@ -26,7 +26,7 @@ export default function LocalizedField({
 
   return (
     <Field id={`${id}-${lang}`} label={label} required={required} hint={hint} error={error}>
-      <div className="mb-1.5 flex gap-1">
+      <div className="mb-2 flex gap-1.5">
         {languages.map((item) => (
           <button
             key={item.code}
@@ -34,8 +34,10 @@ export default function LocalizedField({
             onClick={() => setLang(item.code)}
             aria-pressed={lang === item.code}
             className={cn(
-              "rounded-md px-2 py-0.5 text-[11px] font-bold",
-              lang === item.code ? "bg-brand-700 text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200",
+              "min-h-11 rounded-lg border px-3 text-xs font-bold transition-colors",
+              lang === item.code
+                ? "focus-on-gold border-gold-500 bg-gold-500 text-brand-950"
+                : "border-line bg-surface text-muted hover:border-gold-400 hover:text-brand-950",
             )}
           >
             {item.label}

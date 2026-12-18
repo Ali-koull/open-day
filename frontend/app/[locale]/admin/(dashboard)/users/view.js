@@ -29,7 +29,7 @@ export default function UsersView({ locale, messages }) {
   const [draft, setDraft] = useState(emptyUser);
   const [errors, setErrors] = useState({});
 
-  if (!ready || !data) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const update = (field) => (next) => setDraft((current) => ({ ...current, [field]: next }));
 
@@ -94,8 +94,8 @@ export default function UsersView({ locale, messages }) {
       label: t(messages, "common.name"),
       render: (row) => (
         <div>
-          <p className="font-semibold text-slate-800">{row.name}</p>
-          <p className="text-[11px] text-slate-400" dir="ltr">{row.email}</p>
+          <p className="font-semibold text-ink">{row.name}</p>
+          <p className="text-[11px] text-muted/75" dir="ltr">{row.email}</p>
         </div>
       ),
     },
@@ -103,7 +103,7 @@ export default function UsersView({ locale, messages }) {
       key: "role",
       label: t(messages, "admin.users.role"),
       render: (row) => (
-        <span className="text-xs text-slate-600">
+        <span className="text-xs text-muted">
           {row.role === "admin" ? t(messages, "admin.roleAdmin") : t(messages, "admin.roleManager")}
         </span>
       ),
@@ -111,7 +111,7 @@ export default function UsersView({ locale, messages }) {
     {
       key: "department",
       label: t(messages, "admin.users.department"),
-      render: (row) => <span className="text-xs text-slate-600">{departmentName(row.department)}</span>,
+      render: (row) => <span className="text-xs text-muted">{departmentName(row.department)}</span>,
     },
     {
       key: "status",
@@ -127,7 +127,7 @@ export default function UsersView({ locale, messages }) {
             type="button"
             onClick={() => startEdit(row)}
             aria-label={t(messages, "common.edit")}
-            className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-brand-300 hover:text-brand-800"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-gold-400 hover:text-brand-950"
           >
             <Pencil aria-hidden="true" className="size-3.5" />
           </button>
@@ -136,7 +136,7 @@ export default function UsersView({ locale, messages }) {
             onClick={() => resetPassword(row)}
             aria-label={t(messages, "admin.users.resetPassword")}
             title={t(messages, "admin.users.resetPassword")}
-            className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-amber-300 hover:text-amber-700"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-gold-400 hover:text-gold-700"
           >
             <KeyRound aria-hidden="true" className="size-3.5" />
           </button>
@@ -145,7 +145,7 @@ export default function UsersView({ locale, messages }) {
             onClick={() => toggleActive(row)}
             aria-label={row.active ? t(messages, "admin.users.deactivate") : t(messages, "admin.users.active")}
             title={row.active ? t(messages, "admin.users.deactivate") : t(messages, "admin.users.active")}
-            className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-300 hover:text-red-600"
+            className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-red-300 hover:text-red-700"
           >
             <Power aria-hidden="true" className="size-3.5" />
           </button>
@@ -236,12 +236,12 @@ export default function UsersView({ locale, messages }) {
               </select>
             </Field>
           </div>
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+          <label className="flex items-center gap-2 text-sm font-semibold text-ink">
             <input
               type="checkbox"
               checked={Boolean(draft.active)}
               onChange={(event) => update("active")(event.target.checked)}
-              className="size-4 rounded border-slate-300"
+              className="size-4 rounded border-line"
             />
             {t(messages, "admin.users.active")}
           </label>

@@ -31,7 +31,7 @@ export default function ProgramsView({ locale, messages }) {
   }, [data, status, department]);
 
   if (!ready || !data || !user) {
-    return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+    return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
   }
 
   const departmentName = (slug) => {
@@ -50,20 +50,20 @@ export default function ProgramsView({ locale, messages }) {
       label: t(messages, "admin.table.title"),
       render: (row) => (
         <div>
-          <p className="font-semibold text-slate-800">{localized(row.title, locale)}</p>
-          <p className="text-[11px] text-slate-400" dir="ltr">{row.slug}</p>
+          <p className="font-semibold text-ink">{localized(row.title, locale)}</p>
+          <p className="text-[11px] text-muted/75" dir="ltr">{row.slug}</p>
         </div>
       ),
     },
     {
       key: "department",
       label: t(messages, "admin.table.department"),
-      render: (row) => <span className="text-xs text-slate-600">{departmentName(row.department)}</span>,
+      render: (row) => <span className="text-xs text-muted">{departmentName(row.department)}</span>,
     },
     {
       key: "level",
       label: t(messages, "admin.table.level"),
-      render: (row) => <span className="text-xs text-slate-600">{levelLabel(row.level)}</span>,
+      render: (row) => <span className="text-xs text-muted">{levelLabel(row.level)}</span>,
     },
     {
       key: "status",
@@ -73,7 +73,7 @@ export default function ProgramsView({ locale, messages }) {
     {
       key: "updated",
       label: t(messages, "admin.table.updated"),
-      render: (row) => <span className="text-xs text-slate-500" dir="ltr">{row.updatedAt || "—"}</span>,
+      render: (row) => <span className="text-xs text-muted" dir="ltr">{row.updatedAt || "—"}</span>,
     },
     {
       key: "actions",
@@ -85,14 +85,14 @@ export default function ProgramsView({ locale, messages }) {
               href={`/${locale}/admin/programs/${row.id}`}
               title={t(messages, "common.edit")}
               aria-label={t(messages, "common.edit")}
-              className="grid size-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-brand-300 hover:text-brand-800"
+              className="grid size-11 place-items-center rounded-lg border border-line text-muted hover:border-gold-400 hover:text-brand-950"
             >
               <Pencil aria-hidden="true" className="size-3.5" />
             </Link>
             <StatusActions collection="programs" record={row} messages={messages} />
           </div>
         ) : (
-          <span className="text-[11px] text-slate-400">{t(messages, "admin.noPermission")}</span>
+          <span className="text-[11px] text-muted/75">{t(messages, "admin.noPermission")}</span>
         ),
     },
   ];
@@ -104,7 +104,7 @@ export default function ProgramsView({ locale, messages }) {
           value={department}
           onChange={(event) => setDepartment(event.target.value)}
           aria-label={t(messages, "common.department")}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700"
+          className="min-h-11 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink"
         >
           <option value="">{t(messages, "common.allDepartments")}</option>
           {data.departments.map((item) => (
@@ -116,7 +116,7 @@ export default function ProgramsView({ locale, messages }) {
       ) : null}
       <Link
         href={`/${locale}/admin/programs/new`}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-gold-500 px-3 py-1.5 text-xs font-semibold text-brand-950 transition-colors hover:bg-gold-400"
       >
         <Plus aria-hidden="true" className="size-3.5" />
         {t(messages, "admin.newProgram")}
@@ -139,10 +139,10 @@ export default function ProgramsView({ locale, messages }) {
             onClick={() => setStatus(item)}
             aria-pressed={status === item}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs font-semibold",
+              "inline-flex min-h-11 items-center rounded-full border px-3 py-1 text-xs font-semibold",
               status === item
-                ? "border-brand-700 bg-brand-700 text-white"
-                : "border-slate-300 bg-white text-slate-600 hover:border-brand-300",
+                ? "focus-on-gold border-gold-500 bg-gold-500 text-brand-950"
+                : "border-line bg-surface text-muted hover:border-gold-400",
             )}
           >
             {item === "all" ? t(messages, "common.all") : t(messages, `common.${item === "pending_review" ? "pendingReview" : item}`)}

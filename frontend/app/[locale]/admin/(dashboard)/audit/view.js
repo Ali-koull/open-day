@@ -21,7 +21,7 @@ const tones = {
 
 export default function AuditView({ locale, messages }) {
   const { ready, data } = useAdmin();
-  if (!ready || !data) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const rows = data.audit.slice().sort((a, b) => b.date.localeCompare(a.date));
 
@@ -30,16 +30,16 @@ export default function AuditView({ locale, messages }) {
       key: "date",
       label: t(messages, "admin.audit.date"),
       render: (row) => (
-        <div className="text-xs text-slate-600">
+        <div className="text-xs text-muted">
           {formatDate(row.date, locale)}
-          <span className="ms-1 text-slate-400" dir="ltr">{formatTime(row.date)}</span>
+          <span className="ms-1 text-muted/75" dir="ltr">{formatTime(row.date)}</span>
         </div>
       ),
     },
     {
       key: "user",
       label: t(messages, "admin.audit.user"),
-      render: (row) => <span className="text-xs font-semibold text-slate-700">{row.user}</span>,
+      render: (row) => <span className="text-xs font-semibold text-ink">{row.user}</span>,
     },
     {
       key: "action",
@@ -49,7 +49,7 @@ export default function AuditView({ locale, messages }) {
     {
       key: "resource",
       label: t(messages, "admin.audit.resource"),
-      render: (row) => <span className="text-xs text-slate-600">{row.resource}</span>,
+      render: (row) => <span className="text-xs text-muted">{row.resource}</span>,
     },
   ];
 

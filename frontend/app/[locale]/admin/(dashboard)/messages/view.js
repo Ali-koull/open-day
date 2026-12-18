@@ -21,7 +21,7 @@ export default function MessagesView({ locale, messages }) {
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState(null);
 
-  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const scoped = data.messages.filter(
     (message) => isAdmin || !message.department || message.department === user.department,
@@ -76,10 +76,10 @@ export default function MessagesView({ locale, messages }) {
             onClick={() => setFilter(item)}
             aria-pressed={filter === item}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs font-semibold",
+              "inline-flex min-h-11 items-center rounded-full border px-3 py-1 text-xs font-semibold",
               filter === item
-                ? "border-brand-700 bg-brand-700 text-white"
-                : "border-slate-300 bg-white text-slate-600 hover:border-brand-300",
+                ? "focus-on-gold border-gold-500 bg-gold-500 text-brand-950"
+                : "border-line bg-surface text-muted hover:border-gold-400",
             )}
           >
             {item === "all" ? t(messages, "common.all") : t(messages, `admin.messages.${item}`)}
@@ -97,30 +97,30 @@ export default function MessagesView({ locale, messages }) {
                 type="button"
                 onClick={() => openMessage(message)}
                 className={cn(
-                  "flex w-full flex-col gap-2 rounded-2xl border bg-white p-4 text-start transition-colors hover:border-brand-300 sm:flex-row sm:items-center sm:justify-between",
-                  message.status === "new" ? "border-brand-200" : "border-slate-200",
+                  "flex w-full flex-col gap-2 rounded-2xl border bg-surface p-4 text-start transition-colors hover:border-gold-400 sm:flex-row sm:items-center sm:justify-between",
+                  message.status === "new" ? "border-gold-300 bg-gold-50/40" : "border-line",
                 )}
               >
                 <div className="flex min-w-0 items-start gap-3">
                   <span
                     className={cn(
-                      "mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg",
-                      message.status === "new" ? "bg-brand-50 text-brand-700" : "bg-slate-100 text-slate-500",
+                      "mt-0.5 grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-ivory",
+                      message.status === "new" ? "border-gold-200 bg-gold-50 text-gold-700" : "bg-surface-muted text-muted",
                     )}
                   >
                     <Mail aria-hidden="true" className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-800">
+                    <p className="truncate text-sm font-semibold text-ink">
                       {message.name || t(messages, "common.notAvailable")}
                       {message.email ? (
-                        <span className="ms-2 text-[11px] font-normal text-slate-400" dir="ltr">
+                        <span className="ms-2 text-[11px] font-normal text-muted/75" dir="ltr">
                           {message.email}
                         </span>
                       ) : null}
                     </p>
-                    <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">{message.message}</p>
-                    <p className="mt-1 text-[11px] text-slate-400">
+                    <p className="mt-0.5 line-clamp-1 text-xs text-muted">{message.message}</p>
+                    <p className="mt-1 text-[11px] text-muted/75">
                       {departmentName(message.department)} · {formatDate(message.receivedAt, locale)}
                     </p>
                   </div>
@@ -146,7 +146,7 @@ export default function MessagesView({ locale, messages }) {
               {selected.email ? (
                 <a
                   href={`mailto:${selected.email}?subject=${encodeURIComponent(t(messages, "admin.title"))}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand-300"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-gold-400"
                 >
                   <MailOpen aria-hidden="true" className="size-4" />
                   {selected.email}
@@ -168,9 +168,9 @@ export default function MessagesView({ locale, messages }) {
         }
       >
         {selected ? (
-          <div className="space-y-3 text-sm leading-relaxed text-slate-700">
-            <p className="whitespace-pre-line rounded-xl bg-slate-50 p-4">{selected.message}</p>
-            <p className="text-[11px] text-slate-400">
+          <div className="space-y-3 text-sm leading-relaxed text-ink">
+            <p className="whitespace-pre-line rounded-xl bg-ivory p-4">{selected.message}</p>
+            <p className="text-[11px] text-muted/75">
               {t(messages, "admin.messages.received")} {formatDate(selected.receivedAt, locale)}
             </p>
           </div>

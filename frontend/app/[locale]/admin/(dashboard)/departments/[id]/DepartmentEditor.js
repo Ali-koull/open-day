@@ -21,7 +21,7 @@ export default function DepartmentEditor({ locale, messages, departmentId }) {
   const [form, setForm] = useState(null);
   const [errors, setErrors] = useState({});
 
-  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-white" />;
+  if (!ready || !data || !user) return <div className="h-64 animate-pulse rounded-2xl bg-surface" />;
 
   const department = data.departments.find(
     (item) => item.id === departmentId || item.slug === departmentId,
@@ -29,9 +29,9 @@ export default function DepartmentEditor({ locale, messages, departmentId }) {
 
   if (!department) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-        <p className="text-sm font-semibold text-slate-700">{t(messages, "common.notFoundTitle")}</p>
-        <Link href={`/${locale}/admin/departments`} className="mt-3 inline-block text-sm font-semibold text-brand-700">
+      <div className="rounded-2xl border border-line bg-surface p-8 text-center">
+        <p className="text-sm font-semibold text-ink">{t(messages, "common.notFoundTitle")}</p>
+        <Link href={`/${locale}/admin/departments`} className="mt-3 inline-block text-sm font-semibold text-gold-700">
           {t(messages, "common.back")}
         </Link>
       </div>
@@ -72,7 +72,7 @@ export default function DepartmentEditor({ locale, messages, departmentId }) {
     <>
       <Link
         href={`/${locale}/admin/departments`}
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-brand-800"
+        className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted hover:text-brand-950"
       >
         <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
         {t(messages, "admin.departments")}
@@ -93,7 +93,7 @@ export default function DepartmentEditor({ locale, messages, departmentId }) {
       />
 
       <div className="space-y-5">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <LocalizedField id="dept-name" label={t(messages, "common.name")} value={value.name} onChange={update("name")} required error={errors.nameFr} />
@@ -115,7 +115,7 @@ export default function DepartmentEditor({ locale, messages, departmentId }) {
                   type="color"
                   value={value.accentColor}
                   onChange={(event) => update("accentColor")(event.target.value)}
-                  className="h-9 w-12 rounded border border-slate-300 bg-white p-0.5"
+                  className="h-9 w-12 rounded border border-line bg-surface p-0.5"
                 />
                 <input
                   type="text"

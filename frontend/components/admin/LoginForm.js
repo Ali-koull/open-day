@@ -9,6 +9,12 @@ import Alert from "@/components/ui/Alert";
 import Button from "@/components/ui/Button";
 import { t } from "@/lib/i18n";
 
+const inputClass =
+  "min-h-11 w-full rounded-xl border border-line bg-surface py-2.5 ps-9 pe-3 text-sm text-ink transition-colors hover:border-gold-400";
+
+const labelClass =
+  "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-gold-700 rtl:tracking-normal rtl:normal-case";
+
 export default function LoginForm({ locale, messages }) {
   const { ready, user, login } = useAdmin();
   const [values, setValues] = useState({ email: "", password: "" });
@@ -42,14 +48,20 @@ export default function LoginForm({ locale, messages }) {
   };
 
   return (
-    <div className="grid min-h-screen bg-slate-100 lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-brand-950 p-12 text-brand-100 lg:flex">
-        <Link href={`/${locale}`} className="inline-flex items-center gap-2.5 text-white">
-          <span className="grid size-10 place-items-center rounded-xl bg-white/10 text-sm font-black">OD</span>
-          <span className="text-sm font-extrabold">{t(messages, "meta.siteName")}</span>
+    <div className="grid min-h-screen bg-ivory lg:grid-cols-2">
+      <div className="on-dark relative hidden flex-col justify-between overflow-hidden bg-brand-950 p-12 text-brand-100 lg:flex">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -end-24 -top-24 size-96 rounded-full border-[36px] border-gold-500/10"
+        />
+        <Link href={`/${locale}`} className="relative inline-flex min-h-11 items-center gap-2.5 text-white">
+          <span className="grid size-11 place-items-center rounded-xl bg-gold-500 font-serif text-sm font-bold text-brand-950">
+            OD
+          </span>
+          <span className="font-serif text-base font-bold">{t(messages, "meta.siteName")}</span>
         </Link>
-        <div className="max-w-md">
-          <h1 className="text-3xl font-extrabold leading-tight text-white">
+        <div className="relative max-w-md">
+          <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-white">
             {t(messages, "admin.loginTitle")}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-brand-200">
@@ -61,30 +73,36 @@ export default function LoginForm({ locale, messages }) {
             <li>· {t(messages, "admin.messages.new")} · {t(messages, "admin.stats.visits")}</li>
           </ul>
         </div>
-        <p className="text-xs text-brand-300">{t(messages, "footer.noCookies")}</p>
+        <p className="relative text-xs text-brand-300">{t(messages, "footer.noCookies")}</p>
       </div>
 
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-md">
           <Link
             href={`/${locale}`}
-            className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-brand-800"
+            className="mb-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gold-700 transition-colors hover:text-brand-950"
           >
             <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
             {t(messages, "admin.backToSite")}
           </Link>
 
-          <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
-            <h1 className="text-xl font-extrabold text-brand-950">{t(messages, "admin.loginTitle")}</h1>
-            <p className="mt-1 text-sm text-slate-500">{t(messages, "admin.loginSubtitle")}</p>
+          <form
+            onSubmit={onSubmit}
+            noValidate
+            className="rounded-3xl border border-line bg-surface p-7 shadow-[var(--shadow-elevated)]"
+          >
+            <h1 className="font-serif text-2xl font-bold tracking-tight text-brand-950">
+              {t(messages, "admin.loginTitle")}
+            </h1>
+            <p className="mt-1 text-sm text-muted">{t(messages, "admin.loginSubtitle")}</p>
 
             <div className="mt-6 space-y-4">
               <div>
-                <label htmlFor="admin-email" className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">
+                <label htmlFor="admin-email" className={labelClass}>
                   {t(messages, "admin.email")}
                 </label>
                 <div className="relative">
-                  <Mail aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                  <Mail aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted/75" />
                   <input
                     id="admin-email"
                     type="email"
@@ -93,16 +111,16 @@ export default function LoginForm({ locale, messages }) {
                     required
                     value={values.email}
                     onChange={(event) => setValues((current) => ({ ...current, email: event.target.value }))}
-                    className="w-full rounded-xl border border-slate-300 bg-white py-2.5 ps-9 pe-3 text-sm"
+                    className={inputClass}
                   />
                 </div>
               </div>
               <div>
-                <label htmlFor="admin-password" className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">
+                <label htmlFor="admin-password" className={labelClass}>
                   {t(messages, "admin.password")}
                 </label>
                 <div className="relative">
-                  <LockKeyhole aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                  <LockKeyhole aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted/75" />
                   <input
                     id="admin-password"
                     type="password"
@@ -111,7 +129,7 @@ export default function LoginForm({ locale, messages }) {
                     required
                     value={values.password}
                     onChange={(event) => setValues((current) => ({ ...current, password: event.target.value }))}
-                    className="w-full rounded-xl border border-slate-300 bg-white py-2.5 ps-9 pe-3 text-sm"
+                    className={inputClass}
                   />
                 </div>
               </div>
@@ -127,7 +145,7 @@ export default function LoginForm({ locale, messages }) {
               {pending ? t(messages, "admin.signingIn") : t(messages, "admin.signIn")}
             </Button>
 
-            <p className="mt-4 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-500">
+            <p className="mt-4 rounded-xl border border-line bg-ivory p-3 text-xs leading-relaxed text-muted">
               {t(messages, "admin.demoHint")}
             </p>
           </form>
