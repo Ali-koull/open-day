@@ -17,7 +17,7 @@ export default function PublicChrome({ locale, messages, faculty, children }) {
 
   return (
     <>
-      <Header locale={locale} messages={messages} />
+      <Header locale={locale} messages={messages} faculty={faculty} />
       <main id="main-content" className="flex-1">
         {children}
       </main>

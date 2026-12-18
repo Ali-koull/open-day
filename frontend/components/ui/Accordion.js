@@ -8,7 +8,7 @@ export default function Accordion({ items, defaultOpenId = null }) {
   const [openId, setOpenId] = useState(defaultOpenId);
 
   return (
-    <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
       {items.map((item) => {
         const isOpen = openId === item.id;
         return (
@@ -19,13 +19,13 @@ export default function Accordion({ items, defaultOpenId = null }) {
                 onClick={() => setOpenId(isOpen ? null : item.id)}
                 aria-expanded={isOpen}
                 aria-controls={`panel-${item.id}`}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-base font-semibold text-brand-950 transition-colors hover:bg-brand-50"
+                className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-start font-serif text-base font-bold text-brand-950 transition-colors hover:bg-ivory"
               >
                 <span>{item.question}</span>
                 <ChevronDown
                   aria-hidden="true"
                   className={cn(
-                    "size-5 shrink-0 text-brand-500 transition-transform rtl:rotate-180",
+                    "size-5 shrink-0 text-gold-700 transition-transform rtl:rotate-180",
                     isOpen && "rotate-180",
                   )}
                 />
@@ -35,7 +35,7 @@ export default function Accordion({ items, defaultOpenId = null }) {
               id={`panel-${item.id}`}
               role="region"
               hidden={!isOpen}
-              className="px-5 pb-5 text-sm leading-relaxed text-slate-600"
+              className="border-t border-line/60 bg-ivory/60 px-5 py-4 text-sm leading-relaxed text-muted"
             >
               {item.answer}
             </div>

@@ -37,22 +37,24 @@ export default function ErrorPage({ error, reset }) {
 
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center gap-4 px-4 py-24 text-center">
-      <span className="grid size-14 place-items-center rounded-2xl bg-red-50 text-red-600">
-        <AlertTriangle aria-hidden="true" className="size-7" />
+      <span className="grid size-14 place-items-center rounded-2xl border border-red-200 bg-red-50 text-red-700">
+        <AlertTriangle aria-hidden="true" className="size-6" />
       </span>
-      <h1 className="text-2xl font-extrabold text-brand-950">{labels.title}</h1>
-      <p className="text-sm leading-relaxed text-slate-600">{labels.text}</p>
+      <h1 className="font-serif text-2xl font-bold tracking-tight text-brand-950 sm:text-3xl">
+        {labels.title}
+      </h1>
+      <p className="text-sm leading-relaxed text-muted">{labels.text}</p>
       <div className="mt-2 flex flex-wrap justify-center gap-3">
         <button
           type="button"
           onClick={reset}
-          className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800"
+          className="focus-on-gold inline-flex min-h-11 items-center rounded-lg bg-gold-500 px-5 text-sm font-bold text-brand-950 transition-colors hover:bg-gold-400"
         >
           {labels.retry}
         </button>
         <Link
           href={`/${locale}`}
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand-300"
+          className="inline-flex min-h-11 items-center rounded-lg border border-line bg-white px-5 text-sm font-semibold text-brand-900 transition-colors hover:border-brand-400 hover:bg-brand-50"
         >
           {labels.home}
         </Link>

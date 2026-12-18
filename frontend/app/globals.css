@@ -84,7 +84,7 @@
 html {
   background: var(--background);
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -123,9 +123,14 @@ html[dir="rtl"] h6 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-gold-500);
+  outline: 3px solid var(--color-gold-700);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+.on-dark :focus-visible,
+.focus-on-dark:focus-visible {
+  outline-color: var(--color-gold-400);
 }
 
 .skip-link {

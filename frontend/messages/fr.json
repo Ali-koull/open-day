@@ -11,7 +11,7 @@
     "faculty": "La Faculté",
     "departments": "Départements",
     "programs": "Formations",
-    "openDay": "Journée portes ouvertes",
+    "openDay": "Portes ouvertes",
     "orientation": "Orientation",
     "access": "Accès",
     "news": "Actualités",
@@ -22,6 +22,14 @@
     "mainMenu": "Menu principal",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
+  },
+  "topBar": {
+    "hours": "Sam. – Jeu. · 08h00 – 18h00",
+    "hoursLabel": "Horaires d'ouverture",
+    "location": "Boumerdès, Algérie",
+    "call": "Appeler la Faculté",
+    "utility": "Liens utiles",
+    "contactCta": "Nous contacter"
   },
   "common": {
     "loading": "Chargement…",

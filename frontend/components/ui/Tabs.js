@@ -13,7 +13,7 @@ export default function Tabs({ tabs, initialId, className, panelClassName }) {
       <div
         role="tablist"
         aria-label="Sections"
-        className="flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-1"
+        className="flex gap-1 overflow-x-auto rounded-xl border border-line bg-surface-muted p-1"
       >
         {tabs.map((tab) => {
           const selected = tab.id === active?.id;
@@ -27,10 +27,10 @@ export default function Tabs({ tabs, initialId, className, panelClassName }) {
               aria-controls={`${baseId}-panel-${tab.id}`}
               onClick={() => setActiveId(tab.id)}
               className={cn(
-                "whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
+                "min-h-11 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
                 selected
-                  ? "bg-white text-brand-800 shadow-sm"
-                  : "text-slate-600 hover:text-brand-700",
+                  ? "bg-white text-brand-900 shadow-sm"
+                  : "text-muted hover:text-brand-900",
               )}
             >
               {tab.label}

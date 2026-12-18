@@ -1,12 +1,14 @@
 import { cn } from "@/lib/utils";
 
 const tones = {
-  brand: "bg-brand-50 text-brand-800 border-brand-100",
-  neutral: "bg-slate-100 text-slate-700 border-slate-200",
-  success: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  warning: "bg-amber-50 text-amber-800 border-amber-200",
-  danger: "bg-red-50 text-red-800 border-red-200",
-  accent: "bg-[color-mix(in_srgb,var(--accent)_12%,white)] text-[var(--accent)] border-[color-mix(in_srgb,var(--accent)_30%,white)]",
+  brand: "border-brand-200/80 bg-brand-50 text-brand-900",
+  neutral: "border-line bg-surface-muted text-muted",
+  gold: "border-gold-200 bg-gold-50 text-gold-700",
+  success: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  warning: "border-gold-200 bg-gold-50 text-brand-950",
+  danger: "border-red-200 bg-red-50 text-red-800",
+  accent:
+    "border-[color-mix(in_srgb,var(--accent)_30%,white)] bg-[color-mix(in_srgb,var(--accent)_12%,white)] text-[var(--accent)]",
 };
 
 export default function Badge({ tone = "brand", className, children, ...props }) {

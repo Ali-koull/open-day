@@ -16,16 +16,12 @@ export default function SectionHeading({
         className,
       )}
     >
-      {eyebrow ? (
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
-          {eyebrow}
-        </p>
-      ) : null}
-      <h2 className="text-2xl font-extrabold tracking-tight text-brand-950 sm:text-3xl">
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+      <h2 className="font-serif text-2xl font-bold tracking-tight text-brand-950 sm:text-3xl">
         {title}
       </h2>
       {subtitle ? (
-        <p className="max-w-3xl text-base leading-relaxed text-slate-600">{subtitle}</p>
+        <p className="max-w-3xl text-base leading-relaxed text-muted">{subtitle}</p>
       ) : null}
       {children}
     </div>

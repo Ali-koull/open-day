@@ -4,7 +4,7 @@ export default function Card({ as: Tag = "div", className, children, ...props })
   return (
     <Tag
       className={cn(
-        "rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]",
+        "rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]",
         className,
       )}
       {...props}
@@ -20,6 +20,13 @@ export function CardBody({ className, children }) {
 
 export function CardTitle({ as: Tag = "h3", className, children }) {
   return (
-    <Tag className={cn("text-lg font-bold text-brand-950", className)}>{children}</Tag>
+    <Tag
+      className={cn(
+        "font-serif text-lg font-bold leading-snug tracking-tight text-brand-950",
+        className,
+      )}
+    >
+      {children}
+    </Tag>
   );
 }

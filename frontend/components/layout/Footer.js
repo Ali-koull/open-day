@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Mail, Phone, MapPin } from "lucide-react";
-import { t } from "@/lib/i18n";
-import { localized } from "@/lib/i18n";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import Logo from "@/components/layout/Logo";
+import { localized, t } from "@/lib/i18n";
 
 function FacebookIcon(props) {
   return (
@@ -30,7 +30,11 @@ function YoutubeIcon(props) {
   );
 }
 
-const socialIcons = { facebook: FacebookIcon, linkedin: LinkedinIcon, youtube: YoutubeIcon };
+const socialIcons = {
+  facebook: FacebookIcon,
+  linkedin: LinkedinIcon,
+  youtube: YoutubeIcon,
+};
 
 export default function Footer({ locale, messages, faculty }) {
   const [year, setYear] = useState(null);
@@ -41,6 +45,11 @@ export default function Footer({ locale, messages, faculty }) {
   }, []);
 
   const displayYear = year || 2026;
+  const contacts = faculty?.contacts || {};
+  const social = faculty?.social || [];
+  const address = localized(contacts.address, locale);
+  const hours = localized(faculty?.access?.hours, locale);
+
   const quickLinks = [
     { key: "faculty", path: "/faculty" },
     { key: "departments", path: "/departments" },
@@ -57,43 +66,50 @@ export default function Footer({ locale, messages, faculty }) {
   ];
 
   return (
-    <footer className="mt-auto border-t border-brand-900/10 bg-brand-950 text-brand-100">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    <footer className="on-dark mt-auto bg-brand-950 text-brand-100">
+      <div aria-hidden="true" className="h-1 bg-gradient-to-r from-gold-700 via-gold-500 to-gold-300" />
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_1fr_1.25fr] lg:px-8">
         <div>
-          <p className="text-lg font-extrabold text-white">{t(messages, "meta.faculty")}</p>
-          <p className="mt-1 text-sm text-brand-200">{t(messages, "meta.university")}</p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-200/90">
+          <Logo locale={locale} messages={messages} tone="onDark" />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-200">
             {t(messages, "footer.about")}
           </p>
-          <div className="mt-5 flex gap-2">
-            {faculty.social.map((item) => {
-              const Icon = socialIcons[item.icon] || Facebook;
-              return (
-                <a
-                  key={item.label}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  className="grid size-9 place-items-center rounded-lg bg-white/10 text-brand-100 transition-colors hover:bg-white/20"
-                >
-                  <Icon aria-hidden="true" className="size-4" />
-                </a>
-              );
-            })}
-          </div>
+          {social.length ? (
+            <div className="mt-6">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
+                {t(messages, "footer.follow")}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {social.map((item) => {
+                  const Icon = socialIcons[item.icon] || FacebookIcon;
+                  return (
+                    <a
+                      key={`${item.label}-${item.url}`}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      className="grid size-11 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-100 transition-colors hover:border-gold-400 hover:bg-gold-500 hover:text-brand-950"
+                    >
+                      <Icon aria-hidden="true" className="size-4" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <nav aria-label={t(messages, "footer.quickLinks")}>
-          <p className="text-sm font-bold uppercase tracking-wider text-white">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
             {t(messages, "footer.quickLinks")}
           </p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-3">
             {quickLinks.map((item) => (
               <li key={item.key}>
                 <Link
                   href={`/${locale}${item.path}`}
-                  className="text-brand-200 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center text-sm text-brand-200 transition-colors hover:text-white"
                 >
                   {t(messages, `nav.${item.key}`)}
                 </Link>
@@ -103,15 +119,15 @@ export default function Footer({ locale, messages, faculty }) {
         </nav>
 
         <nav aria-label={t(messages, "footer.practical")}>
-          <p className="text-sm font-bold uppercase tracking-wider text-white">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
             {t(messages, "footer.practical")}
           </p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-3">
             {practicalLinks.map((item) => (
               <li key={item.key}>
                 <Link
                   href={`/${locale}${item.path}`}
-                  className="text-brand-200 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center text-sm text-brand-200 transition-colors hover:text-white"
                 >
                   {t(messages, `nav.${item.key}`)}
                 </Link>
@@ -121,44 +137,73 @@ export default function Footer({ locale, messages, faculty }) {
         </nav>
 
         <div>
-          <p className="text-sm font-bold uppercase tracking-wider text-white">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
             {t(messages, "common.contacts")}
           </p>
-          <ul className="mt-4 space-y-3 text-sm text-brand-200">
-            <li className="flex items-start gap-2.5">
-              <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              <span>{localized(faculty.contacts.address, locale)}</span>
-            </li>
-            <li>
-              <a href={`mailto:${faculty.contacts.email}`} className="flex items-center gap-2.5 hover:text-white">
-                <Mail aria-hidden="true" className="size-4 shrink-0" />
-                <span dir="ltr">{faculty.contacts.email}</span>
-              </a>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Phone aria-hidden="true" className="size-4 shrink-0" />
-              <span dir="ltr">{faculty.contacts.phone}</span>
+          <ul className="mt-3 space-y-1 text-sm text-brand-200">
+            {address ? (
+              <li className="flex items-start gap-2.5 py-2">
+                <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold-400" />
+                <span className="leading-relaxed">{address}</span>
+              </li>
+            ) : null}
+            {contacts.phone ? (
+              <li>
+                <a
+                  href={`tel:${String(contacts.phone).replace(/[^\d+]/g, "")}`}
+                  className="inline-flex min-h-11 items-center gap-2.5 transition-colors hover:text-white"
+                >
+                  <Phone aria-hidden="true" className="size-4 shrink-0 text-gold-400" />
+                  <span dir="ltr">{contacts.phone}</span>
+                </a>
+              </li>
+            ) : null}
+            {contacts.email ? (
+              <li>
+                <a
+                  href={`mailto:${contacts.email}`}
+                  className="inline-flex min-h-11 items-center gap-2.5 break-all transition-colors hover:text-white"
+                >
+                  <Mail aria-hidden="true" className="size-4 shrink-0 text-gold-400" />
+                  <span dir="ltr">{contacts.email}</span>
+                </a>
+              </li>
+            ) : null}
+            <li className="flex items-start gap-2.5 py-2">
+              <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold-400" />
+              <span className="leading-relaxed">
+                {hours || t(messages, "topBar.hours")}
+              </span>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-xs text-brand-300 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-xs text-brand-300 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
             © {displayYear} {t(messages, "meta.faculty")}. {t(messages, "footer.rights")}
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Link href={`/${locale}/legal`} className="hover:text-white">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Link
+              href={`/${locale}/legal`}
+              className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+            >
               {t(messages, "footer.legal")}
             </Link>
-            <Link href={`/${locale}/accessibility`} className="hover:text-white">
+            <Link
+              href={`/${locale}/accessibility`}
+              className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+            >
               {t(messages, "footer.accessibility")}
             </Link>
-            <Link href={`/${locale}/privacy`} className="hover:text-white">
+            <Link
+              href={`/${locale}/privacy`}
+              className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+            >
               {t(messages, "footer.privacy")}
             </Link>
-            <span className="rounded-full bg-white/10 px-2.5 py-0.5">
+            <span className="inline-flex min-h-11 items-center rounded-full border border-white/10 bg-white/5 px-3">
               {t(messages, "footer.noCookies")}
             </span>
           </div>

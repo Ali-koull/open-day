@@ -20,7 +20,7 @@ export default function BackToTop({ label = "Back to top" }) {
       aria-label={label}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={cn(
-        "fixed bottom-5 end-5 z-30 grid size-11 place-items-center rounded-full bg-brand-800 text-white shadow-lg transition-all hover:bg-brand-700",
+        "focus-on-gold fixed bottom-5 end-5 z-30 grid size-11 place-items-center rounded-full bg-gold-500 text-brand-950 shadow-[var(--shadow-elevated)] transition-all hover:bg-gold-400",
         visible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0",
       )}
     >
