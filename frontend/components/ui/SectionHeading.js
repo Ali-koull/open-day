@@ -6,6 +6,7 @@ export default function SectionHeading({
   subtitle,
   align = "start",
   className,
+  titleId,
   children,
 }) {
   return (
@@ -17,7 +18,10 @@ export default function SectionHeading({
       )}
     >
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <h2 className="font-serif text-2xl font-bold tracking-tight text-brand-950 sm:text-3xl">
+      <h2
+        id={titleId}
+        className="font-serif text-2xl font-bold tracking-tight text-brand-950 sm:text-3xl"
+      >
         {title}
       </h2>
       {subtitle ? (

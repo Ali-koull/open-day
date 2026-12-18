@@ -22,13 +22,23 @@ export default async function HomePage({ params }) {
     getNewsData(locale),
   ]);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
   return (
     <>
-      <HeroBanner faculty={faculty} locale={locale} messages={messages} />
-      <div className="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-6 sm:py-20 lg:space-y-24 lg:px-8">
-        <FacultyHub departments={departments} locale={locale} messages={messages} />
+      <HeroBanner
+        faculty={faculty}
+        departmentCount={departments.length}
+        locale={locale}
+        messages={messages}
+      />
+      <div className="mx-auto max-w-7xl space-y-20 px-4 py-16 sm:px-6 sm:py-20 lg:space-y-28 lg:px-8">
+        <FacultyHub
+          departments={departments}
+          faculty={faculty}
+          locale={locale}
+          messages={messages}
+        />
         <QuickAccess locale={locale} messages={messages} />
         <InstitutionalZone faculty={faculty} locale={locale} messages={messages} />
         <NewsHighlights
@@ -40,11 +50,11 @@ export default async function HomePage({ params }) {
         />
         <QrBlock
           url={`${siteUrl}/${locale}`}
-          locale={locale}
           messages={messages}
           title={t(messages, "home.qrTitle")}
           text={t(messages, "home.qrText")}
           cta={t(messages, "home.qrCta")}
+          ariaLabel={t(messages, "home.qrAlt")}
         />
       </div>
     </>

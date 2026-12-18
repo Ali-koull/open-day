@@ -5,37 +5,50 @@ import { localized } from "@/lib/i18n";
 import { formatShortDate } from "@/lib/utils";
 
 export default function NewsCard({ item, locale, href, readMoreLabel }) {
+  const title = localized(item.title, locale);
+  const summary = localized(item.summary, locale);
+  const date = item.publishDate ? formatShortDate(item.publishDate, locale) : "";
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5">
-      <Link href={href} className="relative block aspect-[16/9] overflow-hidden bg-slate-100">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hub)]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-surface-muted">
         <Image
           src={item.coverImage}
-          alt={localized(item.title, locale)}
+          alt=""
           fill
           unoptimized
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-      </Link>
+      </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
-          <CalendarDays aria-hidden="true" className="size-3.5" />
-          {formatShortDate(item.publishDate, locale)}
-        </p>
-        <h3 className="mt-2 text-base font-bold leading-snug text-brand-950">
-          <Link href={href} className="hover:text-brand-700">
-            {localized(item.title, locale)}
+        {date ? (
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-gold-700">
+            <CalendarDays aria-hidden="true" className="size-3.5" />
+            {date}
+          </p>
+        ) : null}
+        <h3 className="mt-2.5 font-serif text-lg font-bold leading-snug text-brand-950">
+          <Link href={href} className="transition-colors hover:text-brand-700">
+            {title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
-          {localized(item.summary, locale)}
-        </p>
+        {summary ? (
+          <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
+            {summary}
+          </p>
+        ) : (
+          <span className="flex-1" />
+        )}
         <Link
           href={href}
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900"
+          className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand-700 transition-colors hover:text-brand-950"
         >
           {readMoreLabel}
-          <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+          />
         </Link>
       </div>
     </article>

@@ -240,6 +240,10 @@ html[dir="rtl"] .eyebrow {
   outline-color: var(--color-brand-950);
 }
 
+.on-dark .focus-on-gold:focus-visible {
+  outline-color: var(--color-gold-100);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

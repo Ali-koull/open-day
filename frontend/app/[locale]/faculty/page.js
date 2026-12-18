@@ -127,7 +127,10 @@ export default async function FacultyPage({ params }) {
         })()}
 
         {localized(faculty.deanMessage, locale) || faculty.deanName ? (
-          <section className="rounded-3xl border border-brand-100 bg-brand-50 p-6 sm:p-8">
+          <section
+            id="dean-message"
+            className="scroll-mt-28 rounded-3xl border border-brand-100 bg-brand-50 p-6 sm:p-8"
+          >
             <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
               {t(messages, "faculty.deanTitle")}
             </h2>

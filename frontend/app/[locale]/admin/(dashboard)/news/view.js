@@ -17,12 +17,14 @@ import { localized, t } from "@/lib/i18n";
 import { formatDate, slugify } from "@/lib/utils";
 
 const images = [
-  "/images/news-open-day.svg",
-  "/images/news-energy.svg",
-  "/images/news-clubs.svg",
-  "/images/news-registration.svg",
-  "/images/news-seminar.svg",
-  "/images/hero.svg",
+  "/images/news/calendrier.jpg",
+  "/images/news/mobilite.jpg",
+  "/images/news/seminaire.jpg",
+  "/images/news/examens.jpg",
+  "/images/news/ats.jpg",
+  "/images/news/enseignants.jpg",
+  "/images/news/etudiants.jpg",
+  "/images/news/confia.jpg",
 ];
 
 const emptyLocalized = () => ({ fr: "", ar: "", en: "" });
@@ -33,7 +35,7 @@ const emptyNews = () => ({
   summary: emptyLocalized(),
   body: emptyLocalized(),
   coverImage: images[0],
-  publishDate: "2026-11-11",
+  publishDate: new Date().toISOString().slice(0, 10),
   author: "",
   status: "draft",
 });
