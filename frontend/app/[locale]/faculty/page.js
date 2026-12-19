@@ -30,6 +30,7 @@ export default async function FacultyPage({ params }) {
   const history = localized(faculty.history, locale);
   const studentLife = localized(faculty.studentLife, locale);
   const deanMessage = localized(faculty.deanMessage, locale);
+  const deanName = localized(faculty.deanName, locale);
   const infrastructures = localized(faculty.infrastructures, locale)
     .split(" · ")
     .map((item) => item.trim())
@@ -227,10 +228,10 @@ export default async function FacultyPage({ params }) {
                 <div aria-hidden="true" className="mt-5 h-1 w-14 rounded-full bg-gold-500" />
                 <div className="mt-7 flex items-center gap-3">
                   <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-gold-400/50 bg-gold-500 font-serif text-base font-bold text-brand-950">
-                    {initials(faculty.deanName)}
+                    {initials(deanName)}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-white">{faculty.deanName}</p>
+                    <p className="text-sm font-bold text-white">{deanName}</p>
                     <p className="text-xs text-gold-200">{t(messages, "home.deanRole")}</p>
                   </div>
                 </div>

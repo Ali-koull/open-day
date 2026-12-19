@@ -14,6 +14,7 @@ import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import StatusBadge from "@/components/admin/StatusBadge";
 import Badge from "@/components/ui/Badge";
 import { useAdmin } from "@/components/admin/AdminProvider";
+import { auditActionLabel, auditDetail, auditResourceLabel } from "@/lib/audit";
 import { localized, t } from "@/lib/i18n";
 import { formatDate } from "@/lib/utils";
 
@@ -136,17 +137,24 @@ export default function DashboardView({ locale, messages }) {
       <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
         <h2 className="text-sm font-extrabold text-brand-950">{t(messages, "admin.recentActivity")}</h2>
         <ul className="mt-3 divide-y divide-line/70">
-          {data.audit.slice(0, 6).map((entry) => (
-            <li key={entry.id} className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <p className="truncate text-sm text-ink">
-                  <span className="font-semibold">{entry.user}</span> · {entry.action} ·{" "}
-                  <span className="text-muted">{entry.resource}</span>
-                </p>
-              </div>
-              <span className="shrink-0 text-[11px] text-muted/75">{formatDate(entry.date, locale)}</span>
-            </li>
-          ))}
+          {data.audit.slice(0, 6).map((entry) => {
+            const detail = auditDetail(entry, messages, locale, data);
+            return (
+              <li key={entry.id} className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="truncate text-sm text-ink">
+                    <span className="font-semibold">{entry.user || t(messages, "admin.audit.system")}</span> ·{" "}
+                    {auditActionLabel(entry.action, messages)} ·{" "}
+                    <span className="text-muted">
+                      {auditResourceLabel(entry.resourceType || entry.resource, messages)}
+                    </span>
+                    {detail ? <span className="text-muted"> · {detail}</span> : null}
+                  </p>
+                </div>
+                <span className="shrink-0 text-[11px] text-muted/75">{formatDate(entry.date, locale)}</span>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </>

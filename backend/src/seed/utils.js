@@ -5,6 +5,13 @@ const User = require("../models/User");
 const logger = require("../config/logger");
 
 function localized(fr, ar = "", en = "") {
+  if (fr && typeof fr === "object" && !Array.isArray(fr)) {
+    return {
+      fr: typeof fr.fr === "string" ? fr.fr : "",
+      ar: typeof fr.ar === "string" ? fr.ar : "",
+      en: typeof fr.en === "string" ? fr.en : "",
+    };
+  }
   return { fr, ar, en };
 }
 

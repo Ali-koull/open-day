@@ -70,7 +70,7 @@ export default function LoginForm({ locale, messages }) {
           <ul className="mt-6 space-y-2 text-sm text-brand-200">
             <li>· {t(messages, "admin.programs")} · {t(messages, "admin.departments")}</li>
             <li>· {t(messages, "admin.news")} · {t(messages, "admin.events")} · {t(messages, "admin.resources")}</li>
-            <li>· {t(messages, "admin.messages.new")} · {t(messages, "admin.stats.visits")}</li>
+            <li>· {t(messages, "admin.messages.title")} · {t(messages, "admin.stats.visits")}</li>
           </ul>
         </div>
         <p className="relative text-xs text-brand-300">{t(messages, "footer.noCookies")}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
@@ -59,7 +60,7 @@ export default function ResourcesView({ locale, messages }) {
       toast.success(t(messages, "common.saved"));
       setOpen(false);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -69,7 +70,7 @@ export default function ResourcesView({ locale, messages }) {
       await deleteRecord("resources", resource.id);
       toast.success(t(messages, "common.delete"));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -77,6 +78,16 @@ export default function ResourcesView({ locale, messages }) {
     if (!slug) return "—";
     const found = data.departments.find((item) => item.slug === slug);
     return found ? localized(found.name, locale) : slug;
+  };
+
+  const typeLabel = (type) => {
+    const keys = {
+      pdf: "resources.typePdf",
+      video: "resources.typeVideo",
+      link: "resources.typeLink",
+      gallery: "resources.typeGallery",
+    };
+    return keys[type] ? t(messages, keys[type]) : type;
   };
 
   const columns = [
@@ -102,7 +113,7 @@ export default function ResourcesView({ locale, messages }) {
     {
       key: "type",
       label: t(messages, "admin.form.type"),
-      render: (row) => <span className="text-xs uppercase text-muted">{row.type}</span>,
+      render: (row) => <span className="text-xs uppercase text-muted">{typeLabel(row.type)}</span>,
     },
     {
       key: "department",

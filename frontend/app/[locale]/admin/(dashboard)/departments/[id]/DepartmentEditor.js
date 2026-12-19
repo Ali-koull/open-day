@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -46,7 +47,7 @@ export default function DepartmentEditor({ locale, messages, departmentId }) {
   const update = (field) => (next) => setForm({ ...value, [field]: next });
 
   const save = async () => {
-    const parsed = departmentSchema.safeParse({
+    const parsed = departmentSchema(messages).safeParse({
       nameFr: value.name.fr,
       slug: value.slug,
       taglineFr: value.tagline.fr,
@@ -64,7 +65,7 @@ export default function DepartmentEditor({ locale, messages, departmentId }) {
       toast.success(t(messages, "common.saved"));
       router.push(`/${locale}/admin/departments`);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 

@@ -9,25 +9,25 @@ import Badge from "@/components/ui/Badge";
 import { t } from "@/lib/i18n";
 
 const assets = [
-  { src: "/brand/fs-mark.png", name: "fs-mark.png", alt: "Logo de la Faculté des Sciences" },
-  { src: "/images/campus/campus-hero.jpg", name: "campus-hero.jpg", alt: "Vue du campus de la Faculté des Sciences" },
-  { src: "/images/campus/campus-dean.jpg", name: "campus-dean.jpg", alt: "Bâtiment de la Faculté des Sciences" },
-  { src: "/images/departments/informatique-card.jpg", name: "informatique-card.jpg", alt: "Département Informatique" },
-  { src: "/images/departments/mathematiques-card.jpg", name: "mathematiques-card.jpg", alt: "Département de Mathématiques" },
-  { src: "/images/departments/tronc-commun-card.jpg", name: "tronc-commun-card.jpg", alt: "Tronc Commun" },
-  { src: "/images/departments/physique-card.jpg", name: "physique-card.jpg", alt: "Département de Physique" },
-  { src: "/images/departments/chimie-card.jpg", name: "chimie-card.jpg", alt: "Département de Chimie" },
-  { src: "/images/departments/biologie-card.jpg", name: "biologie-card.jpg", alt: "Département de Biologie" },
-  { src: "/images/departments/agronomie-card.jpg", name: "agronomie-card.jpg", alt: "Département Agronomie" },
-  { src: "/images/departments/staps-card.jpg", name: "staps-card.jpg", alt: "Département de STAPS" },
-  { src: "/images/news/calendrier.jpg", name: "calendrier.jpg", alt: "Calendrier universitaire 2025/2026 S2" },
-  { src: "/images/news/mobilite.jpg", name: "mobilite.jpg", alt: "Programme de mobilité international 2026" },
-  { src: "/images/news/seminaire.jpg", name: "seminaire.jpg", alt: "Séminaire NSBH" },
-  { src: "/images/news/examens.jpg", name: "examens.jpg", alt: "Planning des examens des dettes" },
-  { src: "/images/news/ats.jpg", name: "ats.jpg", alt: "Avis aux ATS de la faculté des sciences" },
-  { src: "/images/news/enseignants.jpg", name: "enseignants.jpg", alt: "Avis aux enseignants de la faculté des sciences" },
-  { src: "/images/news/etudiants.jpg", name: "etudiants.jpg", alt: "Avis aux étudiants de la faculté des sciences" },
-  { src: "/images/news/confia.jpg", name: "confia.jpg", alt: "National Conference on Applications of Artificial Intelligence" },
+  { src: "/brand/fs-mark.png", name: "fs-mark.png", altKey: "logo" },
+  { src: "/images/campus/campus-hero.jpg", name: "campus-hero.jpg", altKey: "campusHero" },
+  { src: "/images/campus/campus-dean.jpg", name: "campus-dean.jpg", altKey: "campusDean" },
+  { src: "/images/departments/informatique-card.jpg", name: "informatique-card.jpg", altKey: "informatique" },
+  { src: "/images/departments/mathematiques-card.jpg", name: "mathematiques-card.jpg", altKey: "mathematiques" },
+  { src: "/images/departments/tronc-commun-card.jpg", name: "tronc-commun-card.jpg", altKey: "troncCommun" },
+  { src: "/images/departments/physique-card.jpg", name: "physique-card.jpg", altKey: "physique" },
+  { src: "/images/departments/chimie-card.jpg", name: "chimie-card.jpg", altKey: "chimie" },
+  { src: "/images/departments/biologie-card.jpg", name: "biologie-card.jpg", altKey: "biologie" },
+  { src: "/images/departments/agronomie-card.jpg", name: "agronomie-card.jpg", altKey: "agronomie" },
+  { src: "/images/departments/staps-card.jpg", name: "staps-card.jpg", altKey: "staps" },
+  { src: "/images/news/calendrier.jpg", name: "calendrier.jpg", altKey: "calendrier" },
+  { src: "/images/news/mobilite.jpg", name: "mobilite.jpg", altKey: "mobilite" },
+  { src: "/images/news/seminaire.jpg", name: "seminaire.jpg", altKey: "seminaire" },
+  { src: "/images/news/examens.jpg", name: "examens.jpg", altKey: "examens" },
+  { src: "/images/news/ats.jpg", name: "ats.jpg", altKey: "ats" },
+  { src: "/images/news/enseignants.jpg", name: "enseignants.jpg", altKey: "enseignants" },
+  { src: "/images/news/etudiants.jpg", name: "etudiants.jpg", altKey: "etudiants" },
+  { src: "/images/news/confia.jpg", name: "confia.jpg", altKey: "confia" },
 ];
 
 export default function MediaView({ locale, messages }) {
@@ -39,7 +39,7 @@ export default function MediaView({ locale, messages }) {
     const next = files.map((file) => ({
       id: `${file.name}-${file.size}`,
       name: file.name,
-      size: `${Math.round(file.size / 1024)} Ko`,
+      size: `${Math.max(1, Math.round(file.size / 1024))} ${t(messages, "admin.kb")}`,
       src: URL.createObjectURL(file),
     }));
     setUploads((current) => [...next, ...current]);
@@ -120,12 +120,14 @@ export default function MediaView({ locale, messages }) {
         {t(messages, "admin.media")} <Badge tone="neutral">{assets.length}</Badge>
       </h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {assets.map((asset) => (
+        {assets.map((asset) => {
+          const alt = t(messages, `admin.mediaAlts.${asset.altKey}`);
+          return (
           <li key={asset.src} className="overflow-hidden rounded-xl border border-line bg-surface">
             <div className="relative aspect-[4/3] bg-surface-muted">
               <Image
                 src={asset.src}
-                alt={asset.alt}
+                alt={alt}
                 fill
                 unoptimized
                 sizes="(max-width: 768px) 50vw, 240px"
@@ -134,7 +136,7 @@ export default function MediaView({ locale, messages }) {
             </div>
             <div className="p-2.5">
               <p className="truncate text-[11px] font-semibold text-ink" dir="ltr">{asset.name}</p>
-              <p className="mt-0.5 line-clamp-1 text-[10px] text-muted/75">{asset.alt}</p>
+              <p className="mt-0.5 line-clamp-1 text-[10px] text-muted/75">{alt}</p>
               <button
                 type="button"
                 onClick={() => copy(asset.src)}
@@ -145,7 +147,8 @@ export default function MediaView({ locale, messages }) {
               </button>
             </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </>
   );

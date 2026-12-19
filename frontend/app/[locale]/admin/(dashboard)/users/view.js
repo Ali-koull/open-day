@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import { KeyRound, Pencil, Plus, Power } from "lucide-react";
 import { toast } from "sonner";
@@ -46,7 +47,7 @@ export default function UsersView({ locale, messages }) {
   };
 
   const save = async () => {
-    const parsed = userSchema.safeParse({
+    const parsed = userSchema(messages).safeParse({
       name: draft.name,
       email: draft.email,
       role: draft.role,
@@ -65,7 +66,7 @@ export default function UsersView({ locale, messages }) {
       toast.success(t(messages, "common.saved"));
       setOpen(false);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -74,7 +75,7 @@ export default function UsersView({ locale, messages }) {
       await setUserActive(item.id, !item.active);
       toast.success(t(messages, "common.saved"));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -84,7 +85,7 @@ export default function UsersView({ locale, messages }) {
       await resetUserPassword(item.id);
       toast.success(`${t(messages, "admin.users.resetPassword")} · ${item.email}`);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -157,7 +158,7 @@ export default function UsersView({ locale, messages }) {
   return (
     <>
       <AdminPageHeader
-        title={t(messages, "admin.users.role")}
+        title={t(messages, "admin.users.title")}
         subtitle={t(messages, "admin.dashboard")}
         actions={
           <Button

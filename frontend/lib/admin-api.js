@@ -1,7 +1,29 @@
 import { apiFetch } from "@/lib/api";
-import { mediaUrl } from "@/lib/content";
+import { durationLabel, localizeRightsPart, mediaUrl } from "@/lib/content";
 
 const emptyLocalized = () => ({ fr: "", ar: "", en: "" });
+
+function localizedValue(value) {
+  if (!value) return emptyLocalized();
+  if (typeof value === "string") return { fr: value, ar: value, en: value };
+  const fr = value.fr || "";
+  return { fr, ar: value.ar || fr, en: value.en || fr };
+}
+
+function joinLocalizedField(items = [], pick = (item) => item) {
+  const buckets = { fr: [], ar: [], en: [] };
+  for (const item of items) {
+    const value = localizedValue(pick(item));
+    for (const lang of Object.keys(buckets)) {
+      if (value[lang]) buckets[lang].push(value[lang]);
+    }
+  }
+  return {
+    fr: buckets.fr.join(" · "),
+    ar: buckets.ar.join(" · "),
+    en: buckets.en.join(" · "),
+  };
+}
 const categoriesFromApi = {
   new_students: "newStudents",
   parents: "parents",
@@ -65,13 +87,9 @@ function toLocalizedArray(value) {
 
 function durationToLocalized(duration) {
   if (!duration || !duration.value) return emptyLocalized();
-  const value = duration.value;
-  const unit = duration.unit === "semesters" ? (value === 1 ? "semester" : "semesters") : value === 1 ? "year" : "years";
-  return {
-    fr: `${value} ${duration.unit === "semesters" ? (value === 1 ? "semestre" : "semestres") : value === 1 ? "an" : "ans"}`,
-    ar: `${value} ${duration.unit === "semesters" ? "فصل" : value === 1 ? "سنة" : "سنوات"}`,
-    en: `${value} ${unit}`,
-  };
+  const label = durationLabel(duration);
+  if (!label || typeof label === "string") return { ...emptyLocalized(), fr: label || "" };
+  return { ...emptyLocalized(), ...label };
 }
 
 function durationFromLocalized(value) {
@@ -155,8 +173,11 @@ function eventPayload(record, departments) {
 }
 
 function eventStand(record) {
+  if (record.stand && typeof record.stand === "object") {
+    return { ...emptyLocalized(), ...record.stand };
+  }
   if (typeof record.stand === "string") {
-    return { ...(record.standLocalized || {}), fr: record.stand };
+    return { ...emptyLocalized(), ...(record.standLocalized || {}), fr: record.stand };
   }
   return record.stand || emptyLocalized();
 }
@@ -224,10 +245,11 @@ export function mapFaculty(remote) {
       url: link.url,
       icon: String(link.platform || "").toLowerCase(),
     })),
-    infrastructures: (remote.infrastructures || [])
-      .map((item) => item.description?.fr || item.description?.en || item.title?.fr || "")
-      .filter(Boolean)
-      .join(" "),
+    infrastructures: joinLocalizedField(remote.infrastructures || [], (item) =>
+      item.description?.fr || item.description?.ar || item.description?.en
+        ? item.description
+        : item.title,
+    ),
   };
 }
 
@@ -295,8 +317,10 @@ export function mapEvent(remote) {
     status: remote.status || "draft",
     date: dateOnly(remote.date),
     department: slugOf(remote.department) || null,
-    stand: typeof remote.stand === "object" ? remote.stand?.fr || "" : remote.stand || "",
-    standLocalized: typeof remote.stand === "object" ? remote.stand : null,
+    stand:
+      remote.stand && typeof remote.stand === "object"
+        ? { ...emptyLocalized(), ...remote.stand }
+        : { ...emptyLocalized(), fr: remote.stand || "" },
   };
 }
 
@@ -310,7 +334,7 @@ export function mapResource(remote) {
     department: slugOf(remote.department) || null,
     url: remote.url || mediaUrl(remote.file, ""),
     fileId: idOf(remote.file),
-    usageRights: holder ? { fr: holder, ar: holder, en: holder } : emptyLocalized(),
+    usageRights: holder ? localizeRightsPart(holder) : emptyLocalized(),
     updatedAt: dateOnly(remote.updatedDate || remote.updatedAt),
   };
 }
@@ -364,13 +388,18 @@ export function mapMessage(remote) {
 
 export function mapAudit(remote) {
   if (!remote) return null;
+  const resourceType = remote.resource || "";
+  const summary = remote.summary || "";
   return {
     ...remote,
     id: idOf(remote),
     date: remote.createdAt || remote.date || "",
-    user: remote.userId?.name || remote.user || "Système",
+    user: remote.userId?.name || remote.user || "",
     action: remote.action || "update",
-    resource: remote.summary || remote.resource || "",
+    resource: summary || resourceType,
+    resourceType,
+    summary,
+    meta: remote.meta || {},
   };
 }
 

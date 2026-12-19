@@ -10,15 +10,41 @@ import {
 } from "@/lib/official-faculty-data";
 
 // Portal-authored fallback data mirroring the official backend seed
-// (backend/src/seed/seedFaculty.js). Official French facts are kept as-is and
-// ar/en are intentionally left empty so the interface falls back to French
-// instead of inventing translations. Missing official information is left
-// empty / null (see TODO items reported with the project).
+// (backend/src/seed/seedFaculty.js). Localizable fields mirror the backend
+// `{fr, ar, en}` objects; missing official information is left empty / null
+// (see TODO items reported with the project).
 const L = (fr, ar = "", en = "") => ({ fr, ar, en });
 
-const NEWS_AUTHOR = "Site officiel de la Faculté des Sciences";
-const RESOURCE_RIGHTS =
-  "Université M’Hamed Bougara de Boumerdès — Faculté des Sciences — Source officielle, droits à confirmer";
+function joinLocalized(items = [], separator = " · ") {
+  const buckets = { fr: [], ar: [], en: [] };
+  for (const item of items) {
+    if (!item) continue;
+    if (typeof item === "string") {
+      for (const lang of Object.keys(buckets)) buckets[lang].push(item);
+    } else if (typeof item === "object") {
+      for (const lang of Object.keys(buckets)) {
+        const text = item[lang] || item.fr || "";
+        if (text) buckets[lang].push(text);
+      }
+    }
+  }
+  return {
+    fr: buckets.fr.join(separator),
+    ar: buckets.ar.join(separator),
+    en: buckets.en.join(separator),
+  };
+}
+
+const NEWS_AUTHOR = L(
+  "Site officiel de la Faculté des Sciences",
+  "الموقع الرسمي لكلية العلوم",
+  "Official website of the Faculty of Sciences",
+);
+const RESOURCE_RIGHTS = L(
+  "Université M’Hamed Bougara de Boumerdès — Faculté des Sciences — Source officielle, droits à confirmer",
+  "جامعة محمد بوغرة ببومرداس — كلية العلوم — المصدر الرسمي، الحقوق بحاجة إلى تأكيد",
+  "University M'Hamed Bougara of Boumerdès — Faculty of Sciences — Official source, rights to be confirmed",
+);
 const FAQ_CATEGORIES = {
   new_students: "newStudents",
   parents: "parents",
@@ -26,12 +52,27 @@ const FAQ_CATEGORIES = {
   practical: "practical",
 };
 
-const DEAN_ROLE = "Doyen de la Faculté des Sciences";
-const DEAN_NAME = "Pr. Abdelhakim DAOUI";
+const DEAN_ROLE = L(
+  "Doyen de la Faculté des Sciences",
+  "عميد كلية العلوم",
+  "Dean of the Faculty of Sciences",
+);
+const DEAN_NAME = L(
+  "Pr. Abdelhakim DAOUI",
+  "الأستاذ عبد الحكيم داوي",
+  "Prof. Abdelhakim DAOUI",
+);
 // Official founding fact (decree 98-189 of 2 June 1998).
-const HISTORY =
-  "La Faculté des Sciences a été créée en 1998 par le décret n° 98-189 du 2 juin 1998.";
-const OPENING_HOURS = "Samedi - Jeudi : 08:00 - 18:00";
+const HISTORY = L(
+  "La Faculté des Sciences a été créée en 1998 par le décret n° 98-189 du 2 juin 1998.",
+  "أُنشئت كلية العلوم سنة 1998 بموجب المرسوم رقم 98-189 المؤرخ في 2 جوان 1998.",
+  "The Faculty of Sciences was established in 1998 by decree No. 98-189 of 2 June 1998.",
+);
+const OPENING_HOURS = L(
+  "Samedi - Jeudi : 08:00 - 18:00",
+  "السبت - الخميس: 08:00 - 18:00",
+  "Saturday - Thursday: 08:00 - 18:00",
+);
 
 export const siteConfig = {
   name: "Portail Portes Ouvertes",
@@ -40,41 +81,45 @@ export const siteConfig = {
 };
 
 export const faculty = {
-  name: L(officialFaculty.name.fr, "", "Faculty of Sciences"),
-  university: L("Université M’Hamed Bougara de Boumerdès"),
+  name: officialFaculty.name,
+  university: L(
+    "Université M’Hamed Bougara de Boumerdès",
+    "جامعة محمد بوغرة ببومرداس",
+    "University M'Hamed Bougara of Boumerdès",
+  ),
   subtitle: L(""),
-  slogan: L(officialFaculty.slogan.fr),
-  intro: L(officialFaculty.presentation.fr),
+  slogan: officialFaculty.slogan,
+  intro: officialFaculty.presentation,
   // No official mission statement exists → empty and hidden by the UI (TODO).
   mission: L(""),
-  deanMessage: L(officialFaculty.deanMessage.fr),
+  deanMessage: officialFaculty.deanMessage,
   deanName: DEAN_NAME,
-  deanRole: L(DEAN_ROLE),
+  deanRole: DEAN_ROLE,
   logo: officialFaculty.logoUrl,
   heroImage: officialFaculty.heroImageUrl,
   buildingImage: officialFaculty.buildingImageUrl,
-  history: L(HISTORY),
+  history: HISTORY,
   // No official values statement was found → empty (TODO).
   values: [],
   figures: officialFigures.map((figure) => ({
-    label: L(figure.label),
+    label: figure.label,
     value: figure.value,
   })),
   // The official Faculty page lists six laboratories (no descriptions yet).
-  infrastructures: L(officialFaculty.infrastructureTitles.join(" · ")),
-  studentLife: L(officialFaculty.studentLife.fr),
+  infrastructures: joinLocalized(officialFaculty.infrastructureTitles),
+  studentLife: officialFaculty.studentLife,
   contacts: {
     // No official faculty e-mail address was found → empty (TODO).
     email: officialFaculty.contacts.email || "",
     phone: officialFaculty.contacts.phone,
-    address: L(officialFaculty.contacts.address.fr),
+    address: officialFaculty.contacts.address,
   },
   access: {
     // Directions, transport and parking are not published officially → empty (TODO).
-    directions: L(officialFaculty.access.directions.fr),
-    transport: L(officialFaculty.access.transport.fr),
-    parking: L(officialFaculty.access.parking.fr),
-    hours: L(OPENING_HOURS),
+    directions: officialFaculty.access.directions,
+    transport: officialFaculty.access.transport,
+    parking: officialFaculty.access.parking,
+    hours: OPENING_HOURS,
     mapUrl: officialFaculty.access.mapUrl,
     mapEmbed: officialFaculty.access.mapUrl,
   },
@@ -91,7 +136,7 @@ export const departments = officialDepartments.map((item) => ({
   status: "published",
   updatedAt: "",
   slug: item.slug,
-  name: L(item.name),
+  name: item.name,
   // Official department pages contain no tagline, description, domains,
   // skills, organisation, contacts or manager names → empty / null (TODO).
   tagline: L(""),
@@ -105,7 +150,7 @@ export const departments = officialDepartments.map((item) => ({
   domains: [],
   organization: L(""),
   skills: [],
-  labs: item.labs.map((title) => L(title)),
+  labs: item.labs,
   activities: [],
   contacts: { email: "", phone: "", office: "" },
   manager: null,
@@ -114,10 +159,13 @@ export const departments = officialDepartments.map((item) => ({
 export const programs = officialPrograms.map((item, index) => ({
   id: `prog-${index + 1}`,
   slug: item.slug,
-  title: L(item.title),
+  title: item.title,
   department: item.department,
   level: item.level,
-  duration: L(item.level === "master" ? "2 ans" : "3 ans"),
+  duration:
+    item.level === "master"
+      ? L("2 ans", "سنتان", "2 years")
+      : L("3 ans", "3 سنوات", "3 years"),
   // Official offer pages do not publish credits, objectives, access conditions,
   // outlines, skills, careers or further studies → empty (TODO).
   credits: "",
@@ -145,9 +193,9 @@ export const news = officialNews
   .map((item, index) => ({
     id: `news-${index + 1}`,
     slug: item.slug,
-    title: L(item.title),
-    summary: L(item.summary),
-    body: L(item.body),
+    title: item.title,
+    summary: item.summary,
+    body: item.body,
     coverImage: item.coverImage,
     publishDate: item.publishDate,
     author: NEWS_AUTHOR,
@@ -157,8 +205,8 @@ export const news = officialNews
 
 export const faqs = officialFaqs.map((item, index) => ({
   id: `faq-${index + 1}`,
-  question: L(item.question),
-  answer: L(item.answer),
+  question: item.question,
+  answer: item.answer,
   category: FAQ_CATEGORIES[item.category] || item.category,
   order: index + 1,
   status: "published",
@@ -166,11 +214,11 @@ export const faqs = officialFaqs.map((item, index) => ({
 
 export const resources = officialResources.map((item, index) => ({
   id: `res-${index + 1}`,
-  title: L(item.title),
+  title: item.title,
   type: "link",
   url: item.url,
   department: item.department || null,
-  usageRights: L(RESOURCE_RIGHTS),
+  usageRights: RESOURCE_RIGHTS,
   // The official links have no publication date in the source data.
   updatedAt: "",
   status: "published",
@@ -178,17 +226,23 @@ export const resources = officialResources.map((item, index) => ({
 
 export const questionnaire = {
   id: "q-2026",
-  title: L("Questionnaire d'aide à l'orientation"),
+  title: L(
+    "Questionnaire d'aide à l'orientation",
+    "استبيان المساعدة على التوجيه",
+    "Orientation helper questionnaire",
+  ),
   intro: L(
     "Répondez à quelques questions pour découvrir les départements et formations qui correspondent à vos centres d'intérêt.",
+    "أجب عن بعض الأسئلة لاكتشاف الأقسام والتكوينات التي تناسب اهتماماتك.",
+    "Answer a few questions to discover the departments and programs that match your interests.",
   ),
   questions: officialQuestionnaire.map((spec, questionIndex) => ({
     id: `q${questionIndex + 1}`,
     type: spec.type,
-    question: L(spec.text),
+    question: spec.text,
     options: spec.options.map((option, optionIndex) => ({
       id: `q${questionIndex + 1}-${String.fromCharCode(97 + optionIndex)}`,
-      label: L(option.label),
+      label: option.label,
       weights: option.weights,
     })),
   })),

@@ -31,7 +31,7 @@ export default function ContactForm({ departments, locale, messages }) {
   const onSubmit = async (event) => {
     event.preventDefault();
     setFormError("");
-    const parsed = contactSchema.safeParse(values);
+    const parsed = contactSchema(messages).safeParse(values);
     if (!parsed.success) {
       setErrors(flattenZodErrors(parsed.error));
       return;
@@ -165,7 +165,7 @@ export default function ContactForm({ departments, locale, messages }) {
 
       {/* Honeypot: hidden from humans, tempting for bots */}
       <div className="hidden" aria-hidden="true">
-        <label htmlFor="contact-website">Website</label>
+        <label htmlFor="contact-website">{t(messages, "contact.websiteLabel")}</label>
         <input
           id="contact-website"
           type="text"

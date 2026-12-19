@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Pencil, Plus, Trash2 } from "lucide-react";
@@ -27,7 +28,7 @@ const emptyEvent = (department) => ({
   startTime: "09:00",
   endTime: "10:00",
   location: emptyLocalized(),
-  stand: "",
+  stand: emptyLocalized(),
   department: department || "",
   featured: false,
   status: "draft",
@@ -58,7 +59,7 @@ export default function EventsView({ locale, messages }) {
   };
 
   const save = async () => {
-    const parsed = eventSchema.safeParse({
+    const parsed = eventSchema(messages).safeParse({
       titleFr: draft.title.fr,
       type: draft.type,
       date: draft.date,
@@ -79,7 +80,7 @@ export default function EventsView({ locale, messages }) {
       toast.success(t(messages, "common.saved"));
       setOpen(false);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -89,7 +90,7 @@ export default function EventsView({ locale, messages }) {
       await deleteRecord("events", event.id);
       toast.success(t(messages, "common.delete"));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -234,9 +235,16 @@ export default function EventsView({ locale, messages }) {
             <Field id="event-date" label={t(messages, "admin.form.date")} required error={errors.date}>
               <input id="event-date" type="date" dir="ltr" value={draft.date} onChange={(event) => update("date")(event.target.value)} className={inputClass(errors.date)} />
             </Field>
-            <Field id="event-stand" label={t(messages, "admin.form.stand")}>
-              <input id="event-stand" type="text" value={draft.stand} onChange={(event) => update("stand")(event.target.value)} className={inputClass()} />
-            </Field>
+            <LocalizedField
+              id="event-stand"
+              label={t(messages, "admin.form.stand")}
+              value={
+                draft.stand && typeof draft.stand === "object"
+                  ? draft.stand
+                  : emptyLocalized()
+              }
+              onChange={update("stand")}
+            />
             <Field id="event-start" label={t(messages, "admin.form.startTime")} required error={errors.startTime}>
               <input id="event-start" type="time" dir="ltr" value={draft.startTime} onChange={(event) => update("startTime")(event.target.value)} className={inputClass(errors.startTime)} />
             </Field>

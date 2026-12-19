@@ -1,4 +1,5 @@
 const { localized } = require("./utils");
+const T = require("./facultyTranslations");
 const MEDIA_META = require("./official-media-meta.json");
 
 const OFFICIAL_URL = "https://fs.univ-boumerdes.dz/";
@@ -13,15 +14,56 @@ const MEDIA_RIGHTS = {
   license: "Source officielle — droits à confirmer",
 };
 
+// Per-asset attribution/licence overrides for third-party photographs used on
+// the portal. Wikimedia Commons CC BY-SA images are resized/cropped here and
+// must keep their author, source and licence attribution.
+const MEDIA_RIGHTS_OVERRIDES = {
+  "/images/departments/biologie-card.jpg": {
+    holder: "Sunday Orbih — « Veritas University.Biology Lab » (Wikimedia Commons)",
+    license: "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  "/images/departments/biologie-cover.jpg": {
+    holder: "Sunday Orbih — « Veritas University.Biology Lab » (Wikimedia Commons)",
+    license: "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  "/images/departments/agronomie-card.jpg": {
+    holder: "J.Owens / VOA — « Ali Shehadeh at ICARDA » (Wikimedia Commons)",
+    license: "Public domain — Voice of America (VOA)",
+  },
+  "/images/departments/agronomie-cover.jpg": {
+    holder: "J.Owens / VOA — « Ali Shehadeh at ICARDA » (Wikimedia Commons)",
+    license: "Public domain — Voice of America (VOA)",
+  },
+  "/images/departments/staps-card.jpg": {
+    holder: "Apfriesen — « Exercise physiology lab » (Wikimedia Commons)",
+    license: "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  "/images/departments/staps-cover.jpg": {
+    holder: "Apfriesen — « Exercise physiology lab » (Wikimedia Commons)",
+    license: "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0",
+  },
+};
+
+function mediaRights(url) {
+  return MEDIA_RIGHTS_OVERRIDES[url] || MEDIA_RIGHTS;
+}
+
+function departmentName(fr, slug) {
+  const translation = T.departmentNames[slug];
+  return localized(fr, translation?.ar || "", translation?.en || "");
+}
+
+const FACULTY_NAME = T.faculty.name;
+
 const DEPARTMENT_NAMES = {
-  informatique: "Département Informatique",
-  mathematiques: "Département de Mathématiques",
-  "tronc-commun": "Tronc Commun",
-  physique: "Département de Physique",
-  chimie: "Département de Chimie",
-  biologie: "Département de Biologie",
-  agronomie: "Département Agronomie",
-  staps: "Département de STAPS",
+  informatique: departmentName("Département Informatique", "informatique"),
+  mathematiques: departmentName("Département de Mathématiques", "mathematiques"),
+  "tronc-commun": departmentName("Tronc Commun", "tronc-commun"),
+  physique: departmentName("Département de Physique", "physique"),
+  chimie: departmentName("Département de Chimie", "chimie"),
+  biologie: departmentName("Département de Biologie", "biologie"),
+  agronomie: departmentName("Département Agronomie", "agronomie"),
+  staps: departmentName("Département de STAPS", "staps"),
 };
 
 const NEWS_ALT = {
@@ -37,20 +79,54 @@ const NEWS_ALT = {
 };
 
 function mediaAlt(url) {
-  if (url === "/brand/fs-mark.png") return "Logo de la Faculté des Sciences";
+  const custom = T.mediaAlt[url];
+  if (custom?.fr) {
+    return localized(custom.fr, custom.ar || "", custom.en || "");
+  }
+  if (url === "/brand/fs-mark.png") {
+    const alt = T.mediaAlt[url];
+    return localized("Logo de la Faculté des Sciences", alt?.ar || "", alt?.en || "");
+  }
   if (url === "/images/campus/campus-hero.jpg") {
-    return "Vue du campus de la Faculté des Sciences, Université M'Hamed Bougara de Boumerdès";
+    const alt = T.mediaAlt[url];
+    return localized(
+      "Vue du campus de la Faculté des Sciences, Université M'Hamed Bougara de Boumerdès",
+      alt?.ar || "",
+      alt?.en || ""
+    );
   }
   if (url === "/images/campus/campus-dean.jpg") {
-    return "Bâtiment de la Faculté des Sciences, Université M'Hamed Bougara de Boumerdès";
+    const alt = T.mediaAlt[url];
+    return localized(
+      "Bâtiment de la Faculté des Sciences, Université M'Hamed Bougara de Boumerdès",
+      alt?.ar || "",
+      alt?.en || ""
+    );
   }
-  if (NEWS_ALT[url]) return NEWS_ALT[url];
+  if (NEWS_ALT[url]) {
+    const alt = T.mediaAlt[url];
+    return localized(NEWS_ALT[url], alt?.ar || "", alt?.en || "");
+  }
   const departmentMatch = /^\/images\/departments\/([a-z-]+)-(card|cover)\.jpg$/.exec(url);
   if (departmentMatch) {
-    const name = DEPARTMENT_NAMES[departmentMatch[1]] || "Département";
-    return `${name} — Faculté des Sciences`;
+    const slug = departmentMatch[1];
+    const name = DEPARTMENT_NAMES[slug] || localized("Département");
+    const translation = T.departmentNames[slug];
+    if (translation) {
+      return localized(
+        `${name.fr} — Faculté des Sciences`,
+        `${translation.ar} — ${FACULTY_NAME.ar}`,
+        `${translation.en} — ${FACULTY_NAME.en}`
+      );
+    }
+    return localized(`${name.fr} — Faculté des Sciences`);
   }
-  return "Illustration de la Faculté des Sciences";
+  return localized("Illustration de la Faculté des Sciences");
+}
+
+function labTitle(fr) {
+  const translation = T.labs[fr];
+  return localized(fr, translation?.ar || "", translation?.en || "");
 }
 
 // Official laboratories listed on https://fs.univ-boumerdes.dz/laboratoires-de-recherches/
@@ -58,35 +134,38 @@ function mediaAlt(url) {
 // from the laboratory name where the official page gives no explicit affiliation.
 const LABS = [
   {
-    title:
-      "Laboratoire Informatique de Modélisation d’Optimisation et des Systèmes Électroniques",
+    title: labTitle(
+      "Laboratoire Informatique de Modélisation d’Optimisation et des Systèmes Électroniques"
+    ),
     url: "https://fs.univ-boumerdes.dz/laboratoire-informatique-de-modelisation-doptimisation-et-des-systemes-electroniques/",
     department: "informatique",
   },
   {
-    title: "Laboratoire Bio-informatique et Microbiologie appliquée et Biomolécules",
+    title: labTitle("Laboratoire Bio-informatique et Microbiologie appliquée et Biomolécules"),
     url: "https://lbmab.univ-boumerdes.dz/about-us/",
     department: "biologie",
   },
   {
-    title: "Laboratoire Conservation et Valorisation des Ressources Biologiques",
+    title: labTitle("Laboratoire Conservation et Valorisation des Ressources Biologiques"),
     url: "https://fs.univ-boumerdes.dz/laboratoire-conservation-et-valorisation-des-ressources-biologiques/",
     department: "biologie",
   },
   {
-    title:
-      "Laboratoire Biodiversité, Biotechnologie, Environnement et Développement durable",
+    title: labTitle(
+      "Laboratoire Biodiversité, Biotechnologie, Environnement et Développement durable"
+    ),
     url: "https://fs.univ-boumerdes.dz/laboratoire-biodiversite-biotechnologie-environnement-et-developpement-durable/",
     department: "biologie",
   },
   {
-    title:
-      "Laboratoire Technologies Douces, Valorisation, Physico-chimie des Matériaux Biologiques et Biodiversité",
+    title: labTitle(
+      "Laboratoire Technologies Douces, Valorisation, Physico-chimie des Matériaux Biologiques et Biodiversité"
+    ),
     url: "https://fs.univ-boumerdes.dz/laboratoire-technologies-douces-valorisation-physico-chimie-des-materiaux-biologiques-et-biodiversite/",
     department: "biologie",
   },
   {
-    title: "Laboratoire de Chimie Appliquée et Matériaux",
+    title: labTitle("Laboratoire de Chimie Appliquée et Matériaux"),
     url: "https://fs.univ-boumerdes.dz/laboratoire-de-chimie-appliquee-et-materiaux/",
     department: "chimie",
   },
@@ -198,12 +277,17 @@ const DEPARTMENTS = [
 ];
 
 function program(department, level, title, options = {}) {
+  const translation = T.programs[title];
+  const filiere = options.filiere || "";
+  const filiereTranslation = filiere ? T.filieres[filiere] : null;
   return {
     department,
     level,
-    title,
+    title: localized(title, translation?.ar || "", translation?.en || ""),
     accreditation: options.accreditation || "A",
-    filiere: options.filiere || "",
+    filiere: filiere
+      ? localized(filiere, filiereTranslation?.ar || "", filiereTranslation?.en || "")
+      : localized(""),
     filiereTag: options.filiereTag || "",
     national: Boolean(options.national),
   };
@@ -393,9 +477,11 @@ const PROGRAMS = [
 ];
 
 const FACULTY = {
-  name: localized("Faculté des Sciences"),
+  name: localized("Faculté des Sciences", T.faculty.name.ar, T.faculty.name.en),
   presentation: localized(
     "La Faculté des Sciences de l’Université M’Hamed Bougara de Boumerdès propose des formations LMD (licence et master) à travers sept départements disciplinaires et un tronc commun, ainsi que six laboratoires de recherche.",
+    T.faculty.presentation.ar,
+    T.faculty.presentation.en,
   ),
   deanMessage: localized(
     [
@@ -407,6 +493,8 @@ const FACULTY = {
       "Parce qu’ils croient que construire des générations est une noble mission et que le centre du processus éducatif est l’étudiant, ils ne ménagent aucun effort pour pousser les étudiants vers l’excellence, la créativité et être des étoiles brillantes dans le ciel de l’Algérie.Avec mes collaborateurs, on mettra non seulement en équilibre tout mais en plus l’harmonie y régnera, il y va de l’avenir de nos étudiants.",
       "Le Doyen de la faculté des Sciences\nLe Professeur Abdelhakim DAOUI",
     ].join("\n\n"),
+    T.faculty.deanMessage.ar,
+    T.faculty.deanMessage.en,
   ),
   // No official slogan or student-life description was found → left empty (TODO).
   slogan: localized(""),
@@ -418,7 +506,7 @@ const FACULTY = {
   contacts: {
     phone: "024799005",
     email: "",
-    address: localized("QF2C+W7H, Boumerdès"),
+    address: localized("QF2C+W7H, Boumerdès", T.faculty.address.ar, T.faculty.address.en),
   },
   access: {
     // Directions, transport and parking are not published officially → empty (TODO).
@@ -430,7 +518,7 @@ const FACULTY = {
   socialLinks: [{ platform: "facebook", url: FACEBOOK_URL }],
 };
 
-const RESOURCES = [
+const RESOURCE_ITEMS = [
   { title: "Site officiel de la Faculté des Sciences", url: OFFICIAL_URL },
   { title: "Université M’Hamed Bougara de Boumerdès", url: "https://www.univ-boumerdes.dz/" },
   { title: "Offres de formations de la Faculté des Sciences", url: OFFERS_URL },
@@ -469,12 +557,12 @@ const RESOURCES = [
   ...DEPARTMENTS.filter((department) => department.slug !== "tronc-commun").flatMap(
     (department) => [
       {
-        title: `Page officielle — ${department.name}`,
+        title: `Page officielle — ${department.name.fr}`,
         url: department.pageUrl,
         department: department.slug,
       },
       {
-        title: `Offres de formations — ${department.name}`,
+        title: `Offres de formations — ${department.name.fr}`,
         url: department.offerUrl,
         department: department.slug,
       },
@@ -508,13 +596,21 @@ const RESOURCES = [
   },
   // Official research laboratories
   ...LABS.map((lab) => ({
-    title: lab.title,
+    title: lab.title.fr,
     url: lab.url,
     department: lab.department,
   })),
 ];
 
-const NEWS = [
+const RESOURCES = RESOURCE_ITEMS.map((item) => {
+  const translation = T.resources[item.url];
+  return {
+    ...item,
+    title: localized(item.title, translation?.ar || "", translation?.en || ""),
+  };
+});
+
+const NEWS_ITEMS = [
   {
     slug: "calendrier-universitaire-2025-2026-s2",
     title: "Calendrier universitaire 2025/2026 S2",
@@ -589,7 +685,17 @@ const NEWS = [
   },
 ];
 
-const FAQS = [
+const NEWS = NEWS_ITEMS.map((item) => {
+  const translation = T.news[item.slug];
+  return {
+    ...item,
+    title: localized(item.title, translation?.title.ar || "", translation?.title.en || ""),
+    summary: localized(item.summary, translation?.summary.ar || "", translation?.summary.en || ""),
+    body: localized(item.body, translation?.body.ar || "", translation?.body.en || ""),
+  };
+});
+
+const FAQ_ITEMS = [
   {
     question: "Où se situe la Faculté des Sciences ?",
     answer:
@@ -643,6 +749,19 @@ const FAQS = [
   },
 ];
 
+const FAQS = FAQ_ITEMS.map((item, index) => {
+  const translation = T.faqs[index];
+  return {
+    ...item,
+    question: localized(
+      item.question,
+      translation?.question.ar || "",
+      translation?.question.en || ""
+    ),
+    answer: localized(item.answer, translation?.answer.ar || "", translation?.answer.en || ""),
+  };
+});
+
 // Legacy demonstration questionnaire texts (seedDemo.js) → deactivated, never deleted.
 const LEGACY_DEMO_QUESTIONS = [
   "Quel domaine vous attire le plus ?",
@@ -653,7 +772,7 @@ const LEGACY_DEMO_QUESTIONS = [
 
 // Portal-authored orientation aid (NOT an official Faculty statement). Options only use
 // official department and programme names; weights target the 8 published department slugs.
-const QUESTION_SPECS = [
+const QUESTION_ITEM_SPECS = [
   {
     text: "Quel domaine scientifique vous attire le plus ?",
     type: "single",
@@ -823,13 +942,40 @@ const QUESTION_SPECS = [
   },
 ];
 
-const OFFICIAL_FIGURES = [
+const QUESTION_SPECS = QUESTION_ITEM_SPECS.map((spec, specIndex) => {
+  const translation = T.questions[specIndex];
+  return {
+    ...spec,
+    text: localized(spec.text, translation?.text.ar || "", translation?.text.en || ""),
+    options: spec.options.map((option, optionIndex) => {
+      const optionTranslation = translation?.options?.[optionIndex];
+      return {
+        ...option,
+        label: localized(
+          option.label,
+          optionTranslation?.ar || "",
+          optionTranslation?.en || ""
+        ),
+      };
+    }),
+  };
+});
+
+const FIGURE_ITEMS = [
   { label: "Spécialités", value: "59" },
   { label: "Étudiants (2025)", value: "12 819" },
   { label: "Enseignants", value: "475" },
   { label: "Diplômes délivrés", value: "2 483" },
   { label: "Doctorants", value: "213" },
 ];
+
+const OFFICIAL_FIGURES = FIGURE_ITEMS.map((figure) => {
+  const translation = T.figures[figure.label];
+  return {
+    ...figure,
+    label: localized(figure.label, translation?.ar || "", translation?.en || ""),
+  };
+});
 
 module.exports = {
   OFFICIAL_URL,
@@ -839,6 +985,8 @@ module.exports = {
   MAP_URL,
   MEDIA_META,
   MEDIA_RIGHTS,
+  MEDIA_RIGHTS_OVERRIDES,
+  mediaRights,
   mediaAlt,
   OFFICIAL_FIGURES,
   FACULTY,

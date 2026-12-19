@@ -19,6 +19,7 @@ const ranges = [
 export default function StatsView({ locale, messages }) {
   const { data } = useAdmin();
   const [range, setRange] = useState("last7");
+  const numberLocale = locale === "ar" ? "ar-DZ" : locale === "en" ? "en-GB" : "fr-FR";
 
   const active = ranges.find((item) => item.key === range) || ranges[0];
   const daily = useMemo(() => {
@@ -95,11 +96,11 @@ export default function StatsView({ locale, messages }) {
         <StatCard
           icon={TrendingUp}
           label={t(messages, "admin.stats.visits")}
-          value={statistics.totals.visits.toLocaleString("fr-FR")}
+          value={statistics.totals.visits.toLocaleString(numberLocale)}
           hint={statistics.totals.visitsChange ? `+${statistics.totals.visitsChange}%` : undefined}
         />
-        <StatCard icon={Sparkles} label={t(messages, "admin.stats.orientationCompletions")} value={statistics.totals.orientation.toLocaleString("fr-FR")} />
-        <StatCard icon={QrCode} label={t(messages, "admin.stats.qrScans")} value={statistics.totals.qrScans.toLocaleString("fr-FR")} />
+        <StatCard icon={Sparkles} label={t(messages, "admin.stats.orientationCompletions")} value={statistics.totals.orientation.toLocaleString(numberLocale)} />
+        <StatCard icon={QrCode} label={t(messages, "admin.stats.qrScans")} value={statistics.totals.qrScans.toLocaleString(numberLocale)} />
         <StatCard icon={Smartphone} label={t(messages, "admin.stats.mobile")} value={`${devices.mobile}%`} />
       </div>
 

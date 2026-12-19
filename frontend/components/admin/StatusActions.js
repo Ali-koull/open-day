@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { Archive, Check, RotateCcw, Send, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAdmin } from "@/components/admin/AdminProvider";
@@ -18,7 +19,7 @@ export default function StatusActions({ collection, record, messages }) {
       await setStatus(collection, record.id, status);
       toast.success(t(messages, key));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 

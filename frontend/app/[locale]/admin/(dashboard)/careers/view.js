@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -71,7 +72,7 @@ export default function CareersView({ locale, messages }) {
       toast.success(t(messages, "common.saved"));
       setOpen(false);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -81,7 +82,7 @@ export default function CareersView({ locale, messages }) {
       await deleteRecord("careers", career.id);
       toast.success(t(messages, "common.delete"));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 

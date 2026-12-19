@@ -87,7 +87,7 @@ async function upsertMedia(admin) {
           width: meta.width,
           height: meta.height,
           alt: localized(data.mediaAlt(url)),
-          rights: data.MEDIA_RIGHTS,
+          rights: data.mediaRights(url),
           uploadedBy: admin._id,
           path: `seed/official${url}`,
         },
@@ -146,7 +146,7 @@ async function upsertPrograms(admin, departmentsBySlug) {
   for (const item of data.PROGRAMS) {
     const department = departmentsBySlug.get(item.department);
     if (!department) throw new Error(`Unknown seed department "${item.department}".`);
-    const slug = programSlug(item.level, item.title);
+    const slug = programSlug(item.level, item.title.fr);
     const program = await Program.findOneAndUpdate(
       { slug },
       {
@@ -230,7 +230,7 @@ async function upsertResources(admin, departmentsBySlug) {
   for (const item of data.RESOURCES) {
     const department = item.department ? departmentsBySlug.get(item.department) : null;
     await Resource.findOneAndUpdate(
-      { "title.fr": item.title, url: item.url },
+      { "title.fr": item.title.fr, url: item.url },
       {
         $set: {
           title: localized(item.title),
@@ -292,7 +292,7 @@ async function upsertFaqs(admin) {
   let count = 0;
   for (const [index, item] of data.FAQS.entries()) {
     await Faq.findOneAndUpdate(
-      { "question.fr": item.question },
+      { "question.fr": item.question.fr },
       {
         $set: {
           question: localized(item.question),
@@ -326,7 +326,7 @@ async function upsertQuestions(admin, departmentsBySlug) {
       }),
     }));
     await Question.findOneAndUpdate(
-      { "text.fr": spec.text },
+      { "text.fr": spec.text.fr },
       {
         $set: {
           text: localized(spec.text),

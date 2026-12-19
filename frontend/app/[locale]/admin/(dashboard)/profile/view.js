@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
@@ -8,10 +9,10 @@ import { Field, inputClass } from "@/components/admin/Field";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import Button from "@/components/ui/Button";
 import { flattenZodErrors, profileSchema } from "@/lib/validators";
-import { t } from "@/lib/i18n";
+import { localized, t } from "@/lib/i18n";
 
 export default function ProfileView({ locale, messages }) {
-  const { ready, user, updateProfile, changePassword } = useAdmin();
+  const { ready, user, data, updateProfile, changePassword } = useAdmin();
   const [info, setInfo] = useState(null);
   const [passwords, setPasswords] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
   const [errors, setErrors] = useState({});
@@ -20,6 +21,14 @@ export default function ProfileView({ locale, messages }) {
 
   const value = info || { name: user.name, email: user.email };
   const update = (field) => (event) => setInfo({ ...value, [field]: event.target.value });
+  const department = user.department
+    ? data?.departments?.find((item) => item.slug === user.department)
+    : null;
+  const departmentLabel = user.department
+    ? department
+      ? localized(department.name, locale)
+      : user.department
+    : "";
 
   const saveInfo = async () => {
     if (value.name.trim().length < 2) {
@@ -35,12 +44,12 @@ export default function ProfileView({ locale, messages }) {
       await updateProfile({ name: value.name.trim(), email: value.email.trim() });
       toast.success(t(messages, "common.saved"));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
   const savePassword = async () => {
-    const parsed = profileSchema.safeParse(passwords);
+    const parsed = profileSchema(messages).safeParse(passwords);
     if (!parsed.success) {
       setErrors(flattenZodErrors(parsed.error));
       return;
@@ -74,7 +83,7 @@ export default function ProfileView({ locale, messages }) {
                 {t(messages, "admin.users.role")} :{" "}
                 {user.role === "admin" ? t(messages, "admin.roleAdmin") : t(messages, "admin.roleManager")}
               </p>
-              {user.department ? <p className="mt-0.5">{t(messages, "admin.users.department")} : {user.department}</p> : null}
+              {user.department ? <p className="mt-0.5">{t(messages, "admin.users.department")} : {departmentLabel}</p> : null}
             </div>
             <Button size="sm" onClick={saveInfo}>
               <Save aria-hidden="true" className="size-4" />

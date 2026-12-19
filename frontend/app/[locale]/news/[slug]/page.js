@@ -55,7 +55,7 @@ export default async function NewsDetailPage({ params }) {
           {item.author ? (
             <span className="inline-flex items-center gap-1.5">
               <User aria-hidden="true" className="size-3.5 text-gold-700" />
-              {item.author}
+              {localized(item.author, locale)}
             </span>
           ) : null}
         </div>

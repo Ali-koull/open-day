@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
@@ -26,7 +27,7 @@ export default function FacultyView({ locale, messages }) {
     setForm({ ...value, access: { ...value.access, [field]: next } });
 
   const save = async () => {
-    const parsed = facultySchema.safeParse({
+    const parsed = facultySchema(messages).safeParse({
       nameFr: value.name.fr,
       sloganFr: value.slogan.fr,
       introFr: value.intro.fr,
@@ -45,7 +46,7 @@ export default function FacultyView({ locale, messages }) {
       await updateFaculty(value);
       toast.success(t(messages, "common.saved"));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -69,14 +70,14 @@ export default function FacultyView({ locale, messages }) {
             <LocalizedField id="faculty-university" label={t(messages, "meta.university")} value={value.university} onChange={update("university")} />
             <LocalizedField id="faculty-slogan" label={t(messages, "admin.form.tagline")} value={value.slogan} onChange={update("slogan")} error={errors.sloganFr} />
             <LocalizedField id="faculty-intro" label={t(messages, "admin.form.description")} value={value.intro} onChange={update("intro")} multiline error={errors.introFr} />
-            <LocalizedField id="faculty-mission" label="Mission" value={value.mission} onChange={update("mission")} multiline />
+            <LocalizedField id="faculty-mission" label={t(messages, "faculty.missionTitle")} value={value.mission} onChange={update("mission")} multiline />
           </div>
         </section>
 
         <section className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="mb-4 text-sm font-extrabold text-brand-950">{t(messages, "home.deanTitle")}</h2>
           <div className="space-y-4">
-            <Field id="faculty-dean-name" label={t(messages, "admin.form.title")}>
+            <Field id="faculty-dean-name" label={t(messages, "common.name")}>
               <input
                 id="faculty-dean-name"
                 type="text"
@@ -85,7 +86,7 @@ export default function FacultyView({ locale, messages }) {
                 className={inputClass()}
               />
             </Field>
-            <LocalizedField id="faculty-dean-role" label={t(messages, "admin.users.role")} value={value.deanRole} onChange={update("deanRole")} />
+            <LocalizedField id="faculty-dean-role" label={t(messages, "admin.form.deanRole")} value={value.deanRole} onChange={update("deanRole")} />
             <LocalizedField id="faculty-dean-message" label={t(messages, "home.deanTitle")} value={value.deanMessage} onChange={update("deanMessage")} multiline rows={5} error={errors.deanMessageFr} />
           </div>
         </section>

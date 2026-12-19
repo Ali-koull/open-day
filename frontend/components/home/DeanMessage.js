@@ -11,6 +11,7 @@ export default function DeanMessage({ faculty, locale, messages }) {
     .filter(Boolean);
   const excerpt = paragraphs[0] || "";
   const hasMore = paragraphs.length > 1 || message.length > excerpt.length;
+  const deanName = localized(faculty.deanName, locale);
 
   if (!excerpt) return null;
 
@@ -44,10 +45,10 @@ export default function DeanMessage({ faculty, locale, messages }) {
       <div className="relative mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
         <div className="flex items-center gap-3">
           <span className="grid size-12 shrink-0 place-items-center rounded-full border border-gold-400/50 bg-gold-500 font-serif text-sm font-bold text-brand-950">
-            {initials(faculty.deanName)}
+            {initials(deanName)}
           </span>
           <div>
-            <p className="text-sm font-bold text-white">{faculty.deanName}</p>
+            <p className="text-sm font-bold text-white">{deanName}</p>
             <p className="text-xs text-gold-200">{t(messages, "home.deanRole")}</p>
           </div>
         </div>

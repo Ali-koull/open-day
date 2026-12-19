@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -43,7 +44,7 @@ export default function FaqsView({ locale, messages }) {
   };
 
   const save = async () => {
-    const parsed = faqSchema.safeParse({
+    const parsed = faqSchema(messages).safeParse({
       questionFr: draft.question.fr,
       answerFr: draft.answer.fr,
       category: draft.category,
@@ -59,7 +60,7 @@ export default function FaqsView({ locale, messages }) {
       toast.success(t(messages, "common.saved"));
       setOpen(false);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -69,7 +70,7 @@ export default function FaqsView({ locale, messages }) {
       await deleteRecord("faqs", faq.id);
       toast.success(t(messages, "common.delete"));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 

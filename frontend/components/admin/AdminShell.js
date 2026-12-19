@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
-import { t } from "@/lib/i18n";
+import { localized, t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export default function AdminShell({ locale, messages, children }) {
@@ -82,9 +82,9 @@ export default function AdminShell({ locale, messages, children }) {
       ],
     },
     {
-      label: t(messages, "admin.messages.new"),
+      label: t(messages, "admin.messages.title"),
       items: [
-        { key: "messages", label: t(messages, "admin.messages.new"), icon: Mail, href: `/${locale}/admin/messages`, badge: unread },
+        { key: "messages", label: t(messages, "admin.messages.title"), icon: Mail, href: `/${locale}/admin/messages`, badge: unread },
         { key: "stats", label: t(messages, "admin.stats.visits"), icon: BarChart3, href: `/${locale}/admin/stats` },
         { key: "qr", label: t(messages, "admin.qr.title"), icon: QrCode, href: `/${locale}/admin/qr` },
       ],
@@ -94,14 +94,21 @@ export default function AdminShell({ locale, messages, children }) {
       items: [
         ...(isAdmin
           ? [
-              { key: "users", label: t(messages, "admin.users.role"), icon: Users, href: `/${locale}/admin/users` },
-              { key: "audit", label: "Audit", icon: ScrollText, href: `/${locale}/admin/audit` },
+              { key: "users", label: t(messages, "admin.users.title"), icon: Users, href: `/${locale}/admin/users` },
+              { key: "audit", label: t(messages, "admin.audit.title"), icon: ScrollText, href: `/${locale}/admin/audit` },
             ]
           : []),
         { key: "profile", label: t(messages, "admin.profile.title"), icon: UserCircle, href: `/${locale}/admin/profile` },
       ],
     },
   ];
+
+  const departmentName = user.department
+    ? (() => {
+        const found = data.departments.find((item) => item.slug === user.department);
+        return found ? localized(found.name, locale) : user.department;
+      })()
+    : "";
 
   const isActive = (href) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -171,7 +178,7 @@ export default function AdminShell({ locale, messages, children }) {
             <p className="truncate text-xs font-bold text-ink">{user.name}</p>
             <p className="truncate text-[11px] text-muted">
               {isAdmin ? t(messages, "admin.roleAdmin") : t(messages, "admin.roleManager")}
-              {user.department ? ` · ${user.department}` : ""}
+              {departmentName ? ` · ${departmentName}` : ""}
             </p>
           </div>
           <div className="flex min-h-11 items-center justify-between gap-2 px-2.5">

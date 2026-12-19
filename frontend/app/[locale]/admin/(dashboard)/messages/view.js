@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useMemo, useState } from "react";
 import { CheckCheck, Mail, MailOpen } from "lucide-react";
 import { toast } from "sonner";
@@ -45,7 +46,7 @@ export default function MessagesView({ locale, messages }) {
     try {
       await updateMessage(message.id, "read");
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -56,16 +57,16 @@ export default function MessagesView({ locale, messages }) {
       setSelected({ ...selected, status });
       toast.success(label);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
   return (
     <>
       <AdminPageHeader
-        title={t(messages, "admin.messages.new")}
-        subtitle={`${scoped.length} ${t(messages, "admin.messages.from").toLowerCase()}`}
-        actions={<Badge tone={unread ? "brand" : "neutral"}>{unread} {t(messages, "admin.messages.new").toLowerCase()}</Badge>}
+        title={t(messages, "admin.messages.title")}
+        subtitle={t(messages, "admin.messages.subtitle", { count: scoped.length })}
+        actions={<Badge tone={unread ? "brand" : "neutral"}>{t(messages, "admin.messages.unread", { count: unread })}</Badge>}
       />
 
       <div className="mb-4 flex flex-wrap gap-1.5" role="group" aria-label={t(messages, "common.filters")}>

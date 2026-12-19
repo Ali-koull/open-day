@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -13,7 +14,7 @@ import { useAdmin } from "@/components/admin/AdminProvider";
 import Alert from "@/components/ui/Alert";
 import Button from "@/components/ui/Button";
 import { programSchema, flattenZodErrors } from "@/lib/validators";
-import { t } from "@/lib/i18n";
+import { localized, t } from "@/lib/i18n";
 import { slugify } from "@/lib/utils";
 
 const emptyLocalized = () => ({ fr: "", ar: "", en: "" });
@@ -76,7 +77,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
       slug: value.slug || slugify(value.title.fr),
       status,
     };
-    const parsed = programSchema.safeParse({
+    const parsed = programSchema(messages).safeParse({
       titleFr: payload.title.fr,
       slug: payload.slug,
       department: payload.department,
@@ -104,7 +105,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
       );
       router.push(`/${locale}/admin/programs`);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -115,7 +116,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
       toast.success(t(messages, "common.delete"));
       router.push(`/${locale}/admin/programs`);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -193,7 +194,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
                 <option value="">—</option>
                 {data.departments.map((department) => (
                   <option key={department.slug} value={department.slug}>
-                    {department.name.fr}
+                    {localized(department.name, locale)}
                   </option>
                 ))}
               </select>
@@ -257,7 +258,7 @@ export default function ProgramEditor({ locale, messages, programId }) {
                         active ? "border-gold-500 bg-gold-50 text-brand-950" : "border-line text-muted hover:border-gold-400"
                       }`}
                     >
-                      {career.title?.fr || career.title?.en || career.title}
+                      {localized(career.title, locale)}
                     </button>
                   );
                 })}

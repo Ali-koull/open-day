@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/errors";
 import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -59,7 +60,7 @@ export default function NewsView({ locale, messages }) {
 
   const save = async () => {
     const payload = { ...draft, slug: draft.slug || slugify(draft.title.fr) };
-    const parsed = newsSchema.safeParse({
+    const parsed = newsSchema(messages).safeParse({
       titleFr: payload.title.fr,
       slug: payload.slug,
       summaryFr: payload.summary.fr,
@@ -77,7 +78,7 @@ export default function NewsView({ locale, messages }) {
       toast.success(t(messages, "common.saved"));
       setOpen(false);
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -87,7 +88,7 @@ export default function NewsView({ locale, messages }) {
       await deleteRecord("news", item.id);
       toast.success(t(messages, "common.delete"));
     } catch (error) {
-      toast.error(error?.message || t(messages, "common.error"));
+      toast.error(apiErrorMessage(messages, error));
     }
   };
 
@@ -197,7 +198,7 @@ export default function NewsView({ locale, messages }) {
             <Field id="news-date" label={t(messages, "admin.form.publishDate")}>
               <input id="news-date" type="date" dir="ltr" value={draft.publishDate} onChange={(event) => update("publishDate")(event.target.value)} className={inputClass()} />
             </Field>
-            <Field id="news-author" label="Auteur">
+            <Field id="news-author" label={t(messages, "admin.form.author")}>
               <input id="news-author" type="text" value={draft.author} onChange={(event) => update("author")(event.target.value)} className={inputClass()} />
             </Field>
             <Field id="news-cover" label={t(messages, "admin.form.coverImage")}>

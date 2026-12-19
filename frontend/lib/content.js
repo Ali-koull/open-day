@@ -55,16 +55,88 @@ function joinLocalizedList(value) {
   return value || "";
 }
 
-function durationLabel(duration) {
+export function durationLabel(duration) {
   if (!duration) return "";
   if (typeof duration === "string") return duration;
+  if (duration.fr || duration.ar || duration.en) {
+    return {
+      fr: duration.fr || "",
+      ar: duration.ar || "",
+      en: duration.en || "",
+    };
+  }
   if (!duration.value) return "";
   const value = Number(duration.value);
-  if (duration.unit === "semesters") {
-    return { fr: `${value} ${value === 1 ? "semestre" : "semestres"}`, ar: "", en: "" };
-  }
-  return { fr: `${value} ${value === 1 ? "an" : "ans"}`, ar: "", en: "" };
+  if (!Number.isFinite(value) || value <= 0) return "";
+  const semesters = duration.unit === "semesters";
+  return {
+    fr: `${value} ${semesters ? (value === 1 ? "semestre" : "semestres") : value === 1 ? "an" : "ans"}`,
+    ar: semesters ? arabicSemesters(value) : arabicYears(value),
+    en: `${value} ${semesters ? (value === 1 ? "semester" : "semesters") : value === 1 ? "year" : "years"}`,
+  };
 }
+
+function arabicYears(value) {
+  if (value === 1) return "سنة واحدة";
+  if (value === 2) return "سنتان";
+  if (value >= 3 && value <= 10) return `${value} سنوات`;
+  return `${value} سنة`;
+}
+
+function arabicSemesters(value) {
+  if (value === 1) return "فصل واحد";
+  if (value === 2) return "فصلان";
+  if (value >= 3 && value <= 10) return `${value} فصول`;
+  return `${value} فصلًا`;
+}
+
+// Backend resource rights are plain French strings; localize known official
+// values for display while keeping the original French for API payloads.
+const RIGHTS_PARTS = [
+  {
+    fr: "Université M'Hamed Bougara de Boumerdès — Faculté des Sciences",
+    ar: "جامعة محمد بوغرة ببومرداس — كلية العلوم",
+    en: "University M'Hamed Bougara of Boumerdès — Faculty of Sciences",
+  },
+  {
+    fr: "Source officielle — droits à confirmer",
+    ar: "مصدر رسمي — الحقوق بحاجة إلى تأكيد",
+    en: "Official source — rights to be confirmed",
+  },
+];
+
+function normalizeRightsKey(value) {
+  return String(value || "")
+    .replace(/[’‘]/g, "'")
+    .trim();
+}
+
+export function localizeRightsPart(value) {
+  const fr = String(value || "");
+  if (!fr) return { fr: "", ar: "", en: "" };
+  const key = normalizeRightsKey(fr);
+  const known = RIGHTS_PARTS.find((item) => normalizeRightsKey(item.fr) === key);
+  return known ? { ...known } : { fr, ar: fr, en: fr };
+}
+
+function localizeResourceRights(rights) {
+  const parts = [rights?.holder, rights?.license].filter(Boolean);
+  if (parts.length) {
+    const localizedParts = parts.map(localizeRightsPart);
+    return {
+      fr: localizedParts.map((item) => item.fr).join(" — "),
+      ar: localizedParts.map((item) => item.ar).join(" — "),
+      en: localizedParts.map((item) => item.en).join(" — "),
+    };
+  }
+  return rights?.notes ? localizeRightsPart(rights.notes) : { fr: "", ar: "", en: "" };
+}
+
+const DEFAULT_NEWS_AUTHOR = {
+  fr: "Site officiel de la Faculté des Sciences",
+  ar: "الموقع الرسمي لكلية العلوم",
+  en: "Official website of the Faculty of Sciences",
+};
 
 export function mapFaculty(remote) {
   if (!remote) return null;
@@ -146,13 +218,13 @@ export function mapEvent(remote) {
 
 export function mapResource(remote) {
   if (!remote) return null;
-  const usageRights = [remote.rights?.holder, remote.rights?.license].filter(Boolean).join(" — ");
+  const usageRights = localizeResourceRights(remote.rights);
   return {
     ...remote,
     status: "published",
     department: remote.department?.slug || remote.department || null,
     url: remote.url || mediaUrl(remote.file),
-    usageRights: usageRights || remote.rights?.notes || "",
+    usageRights,
     updatedAt: remote.updatedDate ? String(remote.updatedDate).slice(0, 10) : "",
   };
 }
@@ -164,7 +236,7 @@ export function mapNews(remote) {
     status: "published",
     coverImage: mediaUrl(remote.coverImage, fallbackImages.news),
     publishDate: remote.publishedAt ? String(remote.publishedAt).slice(0, 10) : "",
-    author: remote.author || "Site officiel de la Faculté des Sciences",
+    author: remote.author || DEFAULT_NEWS_AUTHOR,
   };
 }
 
