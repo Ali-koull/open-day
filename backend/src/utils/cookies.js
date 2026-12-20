@@ -7,7 +7,7 @@ function baseCookieOptions() {
   return {
     httpOnly: true,
     secure: env.isProd,
-    sameSite: "lax",
+    sameSite: env.isProd ? "none" : "lax",
     path: "/",
     ...(env.COOKIE_DOMAIN ? { domain: env.COOKIE_DOMAIN } : {}),
   };

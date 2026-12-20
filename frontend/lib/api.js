@@ -1,5 +1,8 @@
 export class ApiError extends Error {
-  constructor(message, { status = 500, code = "unknown_error", details = null } = {}) {
+  constructor(
+    message,
+    { status = 500, code = "unknown_error", details = null } = {},
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -36,10 +39,19 @@ async function parseEnvelope(response) {
 }
 
 export async function apiFetch(path, options = {}) {
-  const { method = "GET", body, headers, auth = false, retry = true, lang } = options;
+  const {
+    method = "GET",
+    body,
+    headers,
+    auth = false,
+    retry = true,
+    lang,
+  } = options;
 
   const url = new URL(
-    path.startsWith("http") ? path : `${API_URL}${path.startsWith("/") ? path : `/${path}`}`,
+    path.startsWith("http")
+      ? path
+      : `${API_URL}${path.startsWith("/") ? path : `/${path}`}`,
   );
   if (lang) url.searchParams.set("lang", lang);
 
@@ -76,7 +88,10 @@ export async function apiFetch(path, options = {}) {
       if (!refreshed.ok) throw new Error("Refresh rejected");
       return apiFetch(path, { ...options, retry: false });
     } catch {
-      throw new ApiError("Session expired", { status: 401, code: "session_expired" });
+      throw new ApiError("Session expired", {
+        status: 401,
+        code: "session_expired",
+      });
     }
   }
 
@@ -141,7 +156,10 @@ export async function recordPageView({ path, locale, device }) {
   try {
     await fetch(`${API_URL}/stats/pageview`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Requested-With": "portal" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Requested-With": "portal",
+      },
       body: JSON.stringify({ path, locale, device }),
       keepalive: true,
     });
