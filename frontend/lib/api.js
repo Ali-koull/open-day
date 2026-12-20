@@ -14,6 +14,14 @@ export class ApiError extends Error {
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1";
 
+  // In the browser, call the API through our own domain (Vercel rewrite)
+// so that HttpOnly cookies are first-party.
+function fetchBase() {
+  return typeof window !== "undefined"
+    ? `${window.location.origin}/api/v1`
+    : API_URL;
+}
+
 function isConfigured() {
   return Boolean(process.env.NEXT_PUBLIC_API_URL);
 }
@@ -51,7 +59,7 @@ export async function apiFetch(path, options = {}) {
   const url = new URL(
     path.startsWith("http")
       ? path
-      : `${API_URL}${path.startsWith("/") ? path : `/${path}`}`,
+      : `${fetchBase()}${path.startsWith("/") ? path : `/${path}`}`,
   );
   if (lang) url.searchParams.set("lang", lang);
 
@@ -80,7 +88,7 @@ export async function apiFetch(path, options = {}) {
 
   if (response.status === 401 && auth && retry) {
     try {
-      const refreshed = await fetch(`${API_URL}/auth/refresh`, {
+      const refreshed = await fetch(`${fetchBase()}/auth/refresh`, {
         method: "POST",
         credentials: "include",
         headers: { "X-Requested-With": "portal" },
@@ -154,7 +162,7 @@ export async function postOrientation(answers, lang) {
 export async function recordPageView({ path, locale, device }) {
   if (!isConfigured()) return;
   try {
-    await fetch(`${API_URL}/stats/pageview`, {
+    await fetch(`${fetchBase()}/stats/pageview`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -171,7 +179,7 @@ export async function recordPageView({ path, locale, device }) {
 export async function recordQrScan() {
   if (!isConfigured()) return;
   try {
-    await fetch(`${API_URL}/qr?src=qr&format=png&size=64`, { keepalive: true });
+    await fetch(`${fetchBase()}/qr?src=qr&format=png&size=64`, { keepalive: true });
   } catch {
     // Ignore counter failures.
   }
